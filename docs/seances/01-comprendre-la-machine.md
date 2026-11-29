@@ -261,8 +261,6 @@ taille maximale, la **fenêtre de contexte**.
    d'exécution.
 2. Passez à 128 000. Combien d'éléments pouvez-vous ajouter avant le premier débordement ?
 3. Regardez le compteur « Tokens envoyés au total ». Pourquoi une longue conversation coûte-t-elle de plus en plus cher ?
-4. Avec 32 000 tokens, quel élément vous fait entrer dans la dumb zone ? Avec 128 000, la solution Jumelo complète vous
-   y fait-elle entrer ? Et le journal d'exécution ?
 
 ### La dumb zone
 
@@ -289,7 +287,11 @@ Quand une tâche est finie, commencez une nouvelle conversation pour la suivante
 pas **tout** le contexte.
 :::
 
-::: details Réponse à la question 4
+**Mini-exercice (2 min)** : retournez à la démo de la fenêtre de contexte. Avec 32 000 tokens, quel élément vous fait
+entrer dans la dumb zone ? Avec 128 000, la solution Jumelo complète vous y fait-elle entrer ? Et le journal
+d'exécution ?
+
+::: details Réponse
 Avec 32 000 tokens, la dumb zone commence vers 12 800 tokens : c'est la documentation d'EF Core qui vous y fait
 entrer. Avec 128 000, elle commence vers 51 200 : la solution Jumelo complète (environ 20 500 tokens) n'y suffit pas,
 mais le journal d'exécution (60 000), oui.
