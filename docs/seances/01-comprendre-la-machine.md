@@ -205,9 +205,41 @@ en anglais. Tout se compte en tokens : ce que le modèle peut lire, ce qu'il peu
 
 <TokenExplorer />
 
-- Pourquoi le français coûte-t-il plus de tokens que l'anglais ?
-- Comment le nombre `12345678` est-il découpé ? Qu'est-ce que ça laisse deviner sur la capacité d'un modèle à calculer ?
-- Changez de découpeur (GPT-4 au lieu de GPT-4o) sur la phrase en français et sur les émojis. Que remarquez-vous ?
+**Questions**
+
+1. Pourquoi le français coûte-t-il plus de tokens que l'anglais ?
+2. Avec le bouton **Nombre**, regardez comment `12345678` est découpé. Qu'est-ce que ça laisse deviner sur la capacité
+   d'un modèle à calculer ?
+3. Changez de découpeur (GPT-4 au lieu de GPT-4o) sur la phrase en français et sur les émojis. Que remarquez-vous ?
+
+::: details Réponse 1 : le français et l'anglais
+Le découpeur est construit à partir des textes d'entraînement du modèle, surtout en anglais. Les suites de lettres les
+plus fréquentes deviennent un seul token : `internship` et `coordinator` sont chacun un token. Les mots français, moins
+fréquents dans ces textes, sont coupés en morceaux : `coord` `onn` `atrice`, `jum` `elle`.
+
+Même idée, 16 tokens en français contre 9 en anglais. En français, vos requêtes coûtent donc plus cher, remplissent la
+fenêtre de contexte plus vite et prennent un peu plus de temps à générer. Ce n'est pas une raison pour écrire en
+anglais, mais c'est un coût à connaître.
+:::
+
+::: details Réponse 2 : les nombres
+`12345678` devient `123` `456` `78` : des blocs d'au plus trois chiffres. L'année `2026` devient `202` `6`.
+
+Le modèle ne voit ni les chiffres un par un ni leur position (unités, dizaines, centaines). Pour lui, `456` est un
+symbole, comme un mot. Quand il « calcule », il prédit une suite plausible au lieu d'appliquer l'algorithme de
+l'addition. Il réussit souvent avec de petits nombres courants, mais peut se tromper avec assurance sur de longs
+nombres.
+
+En pratique : pour un calcul, demandez à l'agent d'**écrire et d'exécuter du code**, plutôt que de calculer de tête.
+:::
+
+::: details Réponse 3 : deux découpeurs
+Avec le découpeur de GPT-4, la phrase en français passe de 16 à 20 tokens, et les émojis de 8 à 12. Le découpeur plus
+récent connaît environ deux fois plus de tokens (environ 200 000 au lieu de 100 000) : il peut garder plus de mots et de
+caractères entiers, surtout dans les langues autres que l'anglais.
+
+Chaque modèle a son propre découpeur : le même texte n'a pas le même coût d'un modèle à l'autre.
+:::
 
 ::: info À retenir
 Chaque modèle a son propre découpeur. Le nombre exact change, mais l'ordre de grandeur reste : environ 4 caractères
