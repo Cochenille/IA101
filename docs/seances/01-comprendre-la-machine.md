@@ -197,18 +197,13 @@ Il ne cherche pas la bonne réponse, il **prédit la suite la plus vraisemblable
 Le modèle ne lit pas des lettres ni des mots, mais des **tokens** : des morceaux de texte d'environ 3 à 4 caractères
 en anglais. Tout se compte en tokens : ce que le modèle peut lire, ce qu'il peut écrire, et ce que ça coûte.
 
+**Mini-exercice : devinez (3 min)**
+
+<TokenGuess />
+
+**Explorez (3 min)** : tapez ce que vous voulez dans le découpeur, ou essayez les exemples.
+
 <TokenExplorer />
-
-**Mini-exercice : devinez avant de cliquer (5 min)**
-
-| Texte | Votre estimation | Résultat |
-|---|---|---|
-| La phrase en français (bouton « Français ») | | |
-| La même phrase en anglais | | |
-| `anticonstitutionnellement` | | |
-| La ligne de code C# | | |
-
-Ensuite :
 
 - Pourquoi le français coûte-t-il plus de tokens que l'anglais ?
 - Comment le nombre `12345678` est-il découpé ? Qu'est-ce que ça laisse deviner sur la capacité d'un modèle à calculer ?
