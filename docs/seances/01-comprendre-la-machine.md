@@ -34,7 +34,7 @@ const quelElementManque = [
   },
 ];
 
-const billetDeSortie = [
+const bilan = [
   {
     question: "Vous posez deux fois exactement la même question à Copilot et obtenez deux réponses différentes. Pourquoi ?",
     choix: [
@@ -122,7 +122,7 @@ const billetDeSortie = [
 | 10 min | Pause |
 | 30 min | [**Anatomie d'une bonne demande**](#_3-anatomie-d-une-bonne-demande), à partir de vos propres requêtes. |
 | 50 min | [**Activité**](#_4-activite-copilot-en-mode-agent-sur-jumelo) : Copilot en mode Agent sur Jumelo. |
-| 10 min | [**Billet de sortie**](#_5-billet-de-sortie) |
+| 10 min | [**Bilan**](#_5-bilan) |
 
 ## 1. Diagnostic : comme d'habitude
 
@@ -406,9 +406,9 @@ Reprenez le problème de Geneviève. Ce coup-ci : un commit avant de commencer, 
 le diff relu et **l'application lancée** pour vérifier à l'écran. Notez dans `diagnostic.md` ce qui a changé dans
 votre façon de faire.
 
-## 5. Billet de sortie
+## 5. Bilan
 
-<QuizRapide titre="Billet de sortie" :questions="billetDeSortie" />
+<QuizRapide titre="Bilan de la séance" :questions="bilan" />
 
 ## Notions à retenir
 
