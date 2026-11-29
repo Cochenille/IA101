@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 
-type Reponse = "existe" | "invente" | "pasIci";
+type Reponse = "existe" | "invente";
 
 const choix: { id: Reponse; label: string }[] = [
   { id: "existe", label: "Existe" },
   { id: "invente", label: "N'existe pas" },
-  { id: "pasIci", label: "Existe, mais pas dans Jumelo" },
 ];
 
 const cartes: { code: string; reponse: Reponse; explication: string }[] = [
@@ -27,10 +26,10 @@ const cartes: { code: string; reponse: Reponse; explication: string }[] = [
     explication: "MaxBy fait partie de LINQ depuis .NET 6.",
   },
   {
-    code: "[ObservableProperty]\nprivate string nom;",
-    reponse: "pasIci",
+    code: "if (string.IsNullOrBlank(nom)) { ... }",
+    reponse: "invente",
     explication:
-      "Cet attribut vient du paquet CommunityToolkit.Mvvm. Jumelo utilise les classes maison du cours (ObservableObject) : ce code ne compile pas dans le projet.",
+      "En C#, c'est string.IsNullOrWhiteSpace. « isBlank » existe en Java et en Kotlin : le modèle a mélangé les langages.",
   },
   {
     code: "etudiants.RemoveWhere(e => e.Moyenne < 60);",
@@ -44,10 +43,10 @@ const cartes: { code: string; reponse: Reponse; explication: string }[] = [
     explication: "Méthode WPF qui force la réévaluation de CanExecute de toutes les commandes.",
   },
   {
-    code: 'MessageBox.Show("Jumelage créé");\n// dans JumelageViewModel',
-    reponse: "pasIci",
+    code: "var lea = etudiants.FirstOrNull(e => e.Prenom == \"Léa\");",
+    reponse: "invente",
     explication:
-      "MessageBox existe dans WPF, mais un ViewModel de Jumelo passe par IServiceDialogue. Un MessageBox dans un ViewModel le rend impossible à tester.",
+      "LINQ propose FirstOrDefault. FirstOrNull vient de Kotlin. Le nom est si naturel qu'on l'accepte sans y penser.",
   },
   {
     code: "var moyenne = Math.Clamp(valeur, 0, 100);",
