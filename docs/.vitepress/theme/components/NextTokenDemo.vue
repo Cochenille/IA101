@@ -27,11 +27,11 @@ const phrases = [
     debut: "Le meilleur langage de programmation est",
     suites: [
       ["Python", 0.3],
-      ["celui", 0.2],
+      ["JavaScript", 0.2],
       ["C#", 0.16],
-      ["JavaScript", 0.14],
-      ["Rust", 0.12],
-      ["le", 0.08],
+      ["subjectif", 0.14],
+      ["Java", 0.12],
+      ["Rust", 0.08],
     ],
   },
   {

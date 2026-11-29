@@ -4,7 +4,7 @@ title: IA101 — Développer avec l'IA
 hero:
   name: IA101
   text: Développer avec l'IA, de façon professionnelle
-  tagline: Du bon usage d'un agent jusqu'à l'orchestration, en quatre séances sur un vrai projet.
+  tagline: Bien utiliser un agent d'IA, sur un vrai projet.
   actions:
     - theme: brand
       text: Séance 1
