@@ -367,9 +367,6 @@ Demandez à l'agent d'expliquer l'architecture **sans modifier aucun fichier**. 
 > Explique-moi l'architecture de Jumelo : les couches, comment l'écran Jumelage obtient ses données, et où sont les
 > règles qui décident si un étudiant peut être jumelé à une offre. Ne modifie aucun fichier. Cite les fichiers.
 
-**Point de contrôle** : sur une feuille, dessinez le chemin d'une donnée, de la base SQLite jusqu'à l'écran Jumelage.
-Ouvrez deux des fichiers cités pour vérifier que l'agent n'a rien inventé.
-
 ### Étape 2 : un test rouge (20 min)
 
 Dans un terminal, à la racine du dépôt :
