@@ -1,10 +1,21 @@
 import { defineConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
 
+// Séances du cours. Passer « publiee » à true pour rendre une séance visible sur le site.
+// Une séance non publiée n'est pas générée du tout : aucun lien, aucune page, rien dans la recherche.
+const seances = [
+  { fichier: "01-comprendre-la-machine", court: "1 — Comprendre la machine", long: "1 — Comprendre la machine et bien formuler sa demande", publiee: true },
+  { fichier: "02-contexte-et-boucle-agentique", court: "2 — Contexte et boucle agentique", long: "2 — Contexte et boucle agentique", publiee: false },
+  { fichier: "03-developpement-guide-par-la-spec", court: "3 — Développement guidé par la spec", long: "3 — Développement guidé par la spécification", publiee: false },
+  { fichier: "04-orchestration-et-pratique-pro", court: "4 — Orchestration et pratique pro", long: "4 — Orchestration et pratique professionnelle", publiee: false },
+];
+const publiees = seances.filter((s) => s.publiee);
+
 // https://vitepress.dev/reference/site-config
 export default withMermaid(
   defineConfig({
     base: "/IA101/",
+    srcExclude: seances.filter((s) => !s.publiee).map((s) => `seances/${s.fichier}.md`),
     lang: "fr-CA",
     cleanUrls: true,
     title: "IA101",
@@ -18,12 +29,7 @@ export default withMermaid(
         { text: "Calendrier", link: "/plan-cours/calendrier" },
         {
           text: "Séances",
-          items: [
-            { text: "1 — Comprendre la machine", link: "/seances/01-comprendre-la-machine" },
-            { text: "2 — Contexte et boucle agentique", link: "/seances/02-contexte-et-boucle-agentique" },
-            { text: "3 — Développement guidé par la spec", link: "/seances/03-developpement-guide-par-la-spec" },
-            { text: "4 — Orchestration et pratique pro", link: "/seances/04-orchestration-et-pratique-pro" },
-          ],
+          items: publiees.map((s) => ({ text: s.court, link: `/seances/${s.fichier}` })),
         },
         { text: "Jumelo", link: "https://github.com/Cochenille/Jumelo" },
       ],
@@ -39,12 +45,7 @@ export default withMermaid(
         {
           text: "Séances",
           collapsed: false,
-          items: [
-            { text: "1 — Comprendre la machine et bien formuler sa demande", link: "/seances/01-comprendre-la-machine" },
-            { text: "2 — Contexte et boucle agentique", link: "/seances/02-contexte-et-boucle-agentique" },
-            { text: "3 — Développement guidé par la spécification", link: "/seances/03-developpement-guide-par-la-spec" },
-            { text: "4 — Orchestration et pratique professionnelle", link: "/seances/04-orchestration-et-pratique-pro" },
-          ],
+          items: publiees.map((s) => ({ text: s.long, link: `/seances/${s.fichier}` })),
         },
         {
           text: "Projet fil rouge",

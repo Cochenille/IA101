@@ -17,9 +17,9 @@ Quatre séances de 3 heures, du plus fondamental au plus avancé :
 | Séance | Date | Thème |
 |---|---|---|
 | [1](/seances/01-comprendre-la-machine) | Lundi 30 novembre | Comprendre la machine et bien formuler sa demande |
-| [2](/seances/02-contexte-et-boucle-agentique) | Jeudi 3 décembre | Contexte et boucle agentique |
-| [3](/seances/03-developpement-guide-par-la-spec) | Lundi 7 décembre | Développement guidé par la spécification |
-| [4](/seances/04-orchestration-et-pratique-pro) | Jeudi 10 décembre | Orchestration et pratique professionnelle |
+| 2 | Jeudi 3 décembre | Contexte et boucle agentique |
+| 3 | Lundi 7 décembre | Développement guidé par la spécification |
+| 4 | Jeudi 10 décembre | Orchestration et pratique professionnelle |
 
 Chaque séance alterne une courte partie théorique avec démonstration et une longue activité pratique.
 
