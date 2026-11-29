@@ -60,13 +60,13 @@ const billetDeSortie = [
   {
     question: "Après deux heures dans la même conversation, l'agent ne respecte plus une consigne donnée au début. L'explication la plus probable ?",
     choix: [
-      "La consigne est sortie de la fenêtre de contexte, ou s'est noyée dans tout le reste.",
+      "Le contexte est trop rempli : la consigne a été noyée dans le reste ou est sortie de la fenêtre.",
       "Le modèle se fatigue après un certain temps.",
       "Une consigne ne vaut que pour la réponse suivante.",
       "Votre licence Copilot a atteint sa limite.",
     ],
     bonne: 0,
-    explication: "Tout ce que le modèle « sait » est dans la fenêtre. Une conversation neuve, avec un fichier d'instructions, règle souvent le problème (séance 2).",
+    explication: "Une longue conversation vous fait entrer dans la dumb zone, ou fait sortir la consigne de la fenêtre. Une conversation neuve, avec la consigne dans la demande, règle souvent le problème.",
   },
   {
     question: "Qu'est-ce qui distingue un agent d'un chat ?",
@@ -261,10 +261,38 @@ taille maximale, la **fenêtre de contexte**.
    d'exécution.
 2. Passez à 128 000. Combien d'éléments pouvez-vous ajouter avant le premier débordement ?
 3. Regardez le compteur « Tokens envoyés au total ». Pourquoi une longue conversation coûte-t-elle de plus en plus cher ?
+4. Avec 32 000 tokens, quel élément vous fait entrer dans la dumb zone ? Avec 128 000, la solution Jumelo complète vous
+   y fait-elle entrer ? Et le journal d'exécution ?
 
-::: warning Plus de contexte n'est pas toujours mieux
-Même sans déborder, un modèle noyé sous des milliers de lignes inutiles repère moins bien ce qui compte. Donnez-lui
-**le bon** contexte, pas **tout** le contexte.
+### La dumb zone
+
+Un modèle n'attend pas que la fenêtre soit pleine pour se dégrader. Plus elle se remplit, moins il est fiable : il
+suit moins bien vos consignes, oublie des détails, répète une erreur déjà corrigée ou tourne en rond. Les praticiens
+appellent cette zone la **dumb zone**. La règle empirique la plus répandue la situe **à partir d'environ 40 %** de la
+fenêtre. Ce n'est pas une limite exacte : elle varie selon le modèle et la tâche.
+
+Pourquoi ?
+
+- Le modèle doit répartir son **attention** sur tout ce qu'il a reçu. Plus il y a de texte, moins chaque consigne pèse.
+- Ce qui est **au milieu** d'un long contexte est moins bien utilisé que ce qui est au début ou à la fin.
+- Une longue conversation accumule les **essais ratés**, les erreurs collées et les consignes qui se contredisent. Le
+  modèle prend tout ça au sérieux.
+
+| Symptôme | Ce qu'il faut faire |
+|---|---|
+| L'agent oublie une consigne donnée au début. | Recommencer dans une **conversation neuve**, avec la consigne dans la demande. |
+| Il refait une erreur déjà corrigée, ou tourne en rond. | Demander un **résumé** de ce qui est acquis, puis repartir à neuf avec ce résumé. |
+| Il s'égare dans des fichiers sans rapport. | Lui donner **les bons fichiers**, pas toute la solution. |
+
+::: tip Une conversation, une tâche
+Quand une tâche est finie, commencez une nouvelle conversation pour la suivante. Donnez à l'agent **le bon** contexte,
+pas **tout** le contexte.
+:::
+
+::: details Réponse à la question 4
+Avec 32 000 tokens, la dumb zone commence vers 12 800 tokens : c'est la documentation d'EF Core qui vous y fait
+entrer. Avec 128 000, elle commence vers 51 200 : la solution Jumelo complète (environ 20 500 tokens) n'y suffit pas,
+mais le journal d'exécution (60 000), oui.
 :::
 
 ### Quand le modèle invente

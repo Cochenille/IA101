@@ -55,6 +55,11 @@ function changerTaille(v: number) {
   vider();
 }
 
+// Règle empirique répandue chez les praticiens : au-delà d'environ 40 % de la fenêtre, la qualité baisse.
+const SEUIL_DUMB_ZONE = 0.4;
+const remplissage = computed(() => Math.min(1, utilise.value / taille.value));
+const dansDumbZone = computed(() => remplissage.value > SEUIL_DUMB_ZONE);
+
 const fmt = (n: number) => n.toLocaleString("fr-CA");
 const pct = (n: number) => Math.min(100, (n / taille.value) * 100) + "%";
 </script>
@@ -74,18 +79,25 @@ const pct = (n: number) => Math.min(100, (n / taille.value) * 100) + "%";
       </span>
     </div>
 
-    <div class="fenetre" role="img" :aria-label="`Fenêtre remplie à ${Math.round((utilise / taille) * 100)} %`">
-      <span class="bloc" :style="{ width: pct(consignes.tokens), background: consignes.couleur }" :title="consignes.nom"></span>
-      <span
-        v-for="(e, i) in contenu"
-        :key="i"
-        class="bloc"
-        :style="{ width: pct(e.tokens), background: e.couleur }"
-        :title="`${e.nom} : ${fmt(e.tokens)} tokens`"
-      ></span>
+    <div class="cadre">
+      <div class="fenetre" role="img" :aria-label="`Fenêtre remplie à ${Math.round(remplissage * 100)} %`">
+        <span class="bloc" :style="{ width: pct(consignes.tokens), background: consignes.couleur }" :title="consignes.nom"></span>
+        <span
+          v-for="(e, i) in contenu"
+          :key="i"
+          class="bloc"
+          :style="{ width: pct(e.tokens), background: e.couleur }"
+          :title="`${e.nom} : ${fmt(e.tokens)} tokens`"
+        ></span>
+      </div>
+      <div class="dumb" :style="{ left: SEUIL_DUMB_ZONE * 100 + '%' }" aria-hidden="true">
+        <span>dumb zone</span>
+      </div>
     </div>
     <div class="jauge">
-      <strong>{{ fmt(utilise) }}</strong> / {{ fmt(taille) }} tokens
+      <strong>{{ fmt(utilise) }}</strong> / {{ fmt(taille) }} tokens ({{ Math.round(remplissage * 100) }} %)
+      <span v-if="dansDumbZone" class="alerte">Dans la dumb zone : le modèle devient moins fiable</span>
+      <span v-else class="ok">Zone efficace</span>
       <span v-if="oublies.length" class="alerte">Débordement : {{ oublies.length }} élément(s) sorti(s) de la fenêtre</span>
     </div>
     <p v-if="refus" class="alerte refus">{{ refus }}</p>
@@ -162,10 +174,40 @@ const pct = (n: number) => Math.min(100, (n / taille.value) * 100) + "%";
   color: var(--vp-c-brand-1);
   font-weight: 600;
 }
+.cadre {
+  position: relative;
+  margin-top: 30px;
+}
+.dumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-left: 2px dashed #dc2626;
+  border-radius: 0 8px 8px 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.18) 0 6px,
+    transparent 6px 12px
+  );
+  pointer-events: none;
+}
+.dumb span {
+  position: absolute;
+  top: -22px;
+  left: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #dc2626;
+  white-space: nowrap;
+}
+.ok {
+  color: #16a34a;
+  font-weight: 600;
+}
 .fenetre {
   display: flex;
   height: 36px;
-  margin-top: 14px;
   border: 2px solid var(--vp-c-text-2);
   border-radius: 8px;
   overflow: hidden;
