@@ -47,6 +47,29 @@ const visibles = computed(() => etapes.slice(0, index.value + 1));
 
 const noms: Record<Acteur, string> = { vous: "Vous", modele: "Modèle", outil: "Outils" };
 
+// Schéma : Vous en haut à gauche, Modèle en bas à gauche, Outils en bas à droite.
+const noeuds: { id: Acteur; x: number; y: number }[] = [
+  { id: "vous", x: 60, y: 40 },
+  { id: "modele", x: 60, y: 160 },
+  { id: "outil", x: 200, y: 160 },
+];
+
+// Deux flèches parallèles entre chaque paire de nœuds, arrêtées au bord des cercles.
+const fleches = [
+  { id: "vous-modele", x1: 50, y1: 70, x2: 50, y2: 130, texte: "demande", tx: 42, ty: 104, ancre: "end" },
+  { id: "modele-vous", x1: 70, y1: 130, x2: 70, y2: 70, texte: "réponse", tx: 78, ty: 104, ancre: "start" },
+  { id: "modele-outil", x1: 90, y1: 150, x2: 169, y2: 150, texte: "appel", tx: 130, ty: 142, ancre: "middle" },
+  { id: "outil-modele", x1: 170, y1: 170, x2: 91, y2: 170, texte: "résultat", tx: 130, ty: 186, ancre: "middle" },
+];
+
+const flecheActive = computed(() => {
+  const avant = etapes[index.value - 1]?.acteur;
+  const maintenant = etape.value.acteur;
+  if (!avant) return "";
+  if (avant === maintenant && maintenant === "outil") return "modele-outil";
+  return `${avant}-${maintenant}`;
+});
+
 const tours = computed(
   () => visibles.value.filter((e, i) => e.acteur === "outil" && visibles.value[i - 1]?.acteur === "modele").length
 );
@@ -56,32 +79,41 @@ const tours = computed(
   <div class="demo">
     <div class="titre">La boucle d'un agent, pas à pas</div>
     <div class="corps">
-      <svg viewBox="0 0 240 210" class="schema" role="img" aria-label="Schéma de la boucle agentique">
+      <svg viewBox="-15 0 265 215" class="schema" role="img" aria-label="Schéma de la boucle agentique">
         <defs>
-          <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+          <marker
+            v-for="m in ['gris', 'actif']"
+            :id="'fleche-' + m"
+            :key="m"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="9"
+            markerHeight="9"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
+          >
+            <path d="M0,1 L10,5 L0,9 z" :class="'pointe-' + m" />
           </marker>
         </defs>
-        <g class="liens" stroke="currentColor" fill="none" stroke-width="1.5" marker-end="url(#fleche)">
-          <path d="M100,52 L62,118" />
-          <path d="M88,160 C110,176 130,176 152,160" />
-          <path d="M152,140 C130,124 110,124 88,140" />
-          <path d="M60,150 C30,90 70,40 92,40" stroke-dasharray="4 3" />
-        </g>
-        <g v-for="n in [
-          { id: 'vous', x: 120, y: 34 },
-          { id: 'modele', x: 52, y: 150 },
-          { id: 'outil', x: 188, y: 150 },
-        ]" :key="n.id">
-          <circle
-            :cx="n.x"
-            :cy="n.y"
-            r="30"
-            :class="['noeud', n.id, { actif: etape.acteur === n.id }]"
+        <g v-for="f in fleches" :key="f.id">
+          <line
+            :x1="f.x1"
+            :y1="f.y1"
+            :x2="f.x2"
+            :y2="f.y2"
+            :class="['lien', { actif: flecheActive === f.id }]"
+            :marker-end="`url(#fleche-${flecheActive === f.id ? 'actif' : 'gris'})`"
           />
-          <text :x="n.x" :y="n.y + 5" text-anchor="middle" class="etiquette">{{ noms[n.id as Acteur] }}</text>
+          <text :x="f.tx" :y="f.ty" :text-anchor="f.ancre" :class="['legende', { actif: flecheActive === f.id }]">
+            {{ f.texte }}
+          </text>
         </g>
-        <text x="120" y="200" text-anchor="middle" class="tours">tours de boucle : {{ tours }}</text>
+        <g v-for="n in noeuds" :key="n.id">
+          <circle :cx="n.x" :cy="n.y" r="30" :class="['noeud', n.id, { actif: etape.acteur === n.id }]" />
+          <text :x="n.x" :y="n.y + 5" text-anchor="middle" class="etiquette">{{ noms[n.id] }}</text>
+        </g>
+        <text x="130" y="210" text-anchor="middle" class="tours">tours de boucle : {{ tours }}</text>
       </svg>
 
       <ol ref="liste" class="trace">
@@ -139,6 +171,29 @@ const tours = computed(
 .schema {
   width: 100%;
   color: var(--vp-c-text-2);
+}
+.lien {
+  stroke: var(--vp-c-text-2);
+  stroke-width: 2;
+  transition: stroke 0.25s;
+}
+.lien.actif {
+  stroke: var(--vp-c-brand-1);
+  stroke-width: 3;
+}
+.pointe-gris {
+  fill: var(--vp-c-text-2);
+}
+.pointe-actif {
+  fill: var(--vp-c-brand-1);
+}
+.legende {
+  font-size: 11px;
+  fill: var(--vp-c-text-2);
+}
+.legende.actif {
+  fill: var(--vp-c-brand-1);
+  font-weight: 700;
 }
 .noeud {
   fill: var(--vp-c-bg);
