@@ -127,7 +127,7 @@ const billetDeSortie = [
 ## 1. Diagnostic : comme d'habitude
 
 On commence par vous regarder travailler **sans rien changer à vos habitudes**. Il n'y a pas de bonne ou de mauvaise
-façon de faire : c'est votre point de départ, et on y reviendra à la fin du cours.
+façon de faire : c'est votre point de départ, et on y reviendra à la fin de la séance.
 
 > « Ah, et il y a des petites choses bizarres à l'écran des fois, mais je ne saurais pas vous dire quoi exactement. »
 >
@@ -160,7 +160,7 @@ façon de faire : c'est votre point de départ, et on y reviendra à la fin du c
 4. Faites un commit de `diagnostic.md`, même si vous n'avez pas fini.
 
 ::: tip Pourquoi garder vos requêtes ?
-Vous allez les analyser dans une heure, puis les comparer avec ce que vous ferez à la séance 4.
+Vous allez les analyser dans une heure, puis reprendre le même problème à la fin de la séance pour comparer.
 :::
 
 ## 2. Ce qu'il y a dans la boîte
