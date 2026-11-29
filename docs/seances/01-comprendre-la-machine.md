@@ -6,7 +6,7 @@ outline: [2, 3]
 const quelElementManque = [
   {
     question: "Quel élément manque à cette demande ?",
-    code: "Dans Jumelo, ajoute un filtre par voie à la liste des offres pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet. Le projet compile et un test vérifie le filtre.",
+    code: "Dans Jumelo, ajoute un filtre par profil à la liste des offres pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet. Le projet compile et un test vérifie le filtre.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 1,
     explication: "L'agent ne sait pas où est la liste, ni que le projet utilise des classes MVVM maison. Il va chercher, ou deviner.",
@@ -20,14 +20,14 @@ const quelElementManque = [
   },
   {
     question: "Et à celle-ci ?",
-    code: "Ajoute un filtre par voie dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Un test du ViewModel doit vérifier le filtre.",
+    code: "Ajoute un filtre par profil dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Un test du ViewModel doit vérifier le filtre.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 2,
     explication: "Rien n'interdit le code-behind ni l'ajout d'un paquet. L'agent choisira le chemin le plus court, pas forcément le vôtre.",
   },
   {
     question: "Et à la dernière ?",
-    code: "Ajoute un filtre par voie dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet.",
+    code: "Ajoute un filtre par profil dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 3,
     explication: "Comment l'agent sait-il qu'il a fini ? Sans critère vérifiable (compilation, tests), il s'arrête quand le code « a l'air bon ».",
