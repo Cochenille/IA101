@@ -20,13 +20,11 @@ export default withMermaid(
     cleanUrls: true,
     title: "IA101",
     description:
-      "Développer avec l'IA de façon professionnelle — Plan de cours, séances, calendrier et projet fil rouge",
+      "Développer avec l'IA de façon professionnelle — séances et projet fil rouge",
     themeConfig: {
       // logo: "/logos/logo.png",
 
       nav: [
-        { text: "Plan de cours", link: "/plan-cours/" },
-        { text: "Calendrier", link: "/plan-cours/calendrier" },
         {
           text: "Séances",
           items: publiees.map((s) => ({ text: s.court, link: `/seances/${s.fichier}` })),
@@ -35,13 +33,6 @@ export default withMermaid(
       ],
 
       sidebar: [
-        {
-          text: "Documents généraux",
-          items: [
-            { text: "Plan de cours", link: "/plan-cours/" },
-            { text: "Calendrier", link: "/plan-cours/calendrier" },
-          ],
-        },
         {
           text: "Séances",
           collapsed: false,

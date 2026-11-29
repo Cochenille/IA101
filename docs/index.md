@@ -10,11 +10,8 @@ hero:
       text: Séance 1
       link: /seances/01-comprendre-la-machine
     - theme: alt
-      text: Plan de cours
-      link: /plan-cours/
-    - theme: alt
-      text: Calendrier
-      link: /plan-cours/calendrier
+      text: Jumelo
+      link: https://github.com/Cochenille/Jumelo
 ---
 
 <section id="seance-1">
@@ -39,7 +36,8 @@ hero:
         title: 'Installer Visual Studio 2026 et le SDK .NET 10',
         description: 'Vérifiez avec la commande dotnet --list-sdks.',
         links: [
-          { text: 'Plan de cours', href: '/plan-cours/', variant: 'secondary' }
+          { text: 'Visual Studio', href: 'https://visualstudio.microsoft.com/', variant: 'secondary' },
+          { text: 'SDK .NET', href: 'https://dotnet.microsoft.com/download', variant: 'secondary' }
         ]
       },
       {
