@@ -20,7 +20,7 @@ export default withMermaid(
     cleanUrls: true,
     title: "IA101",
     description:
-      "Développer avec l'IA de façon professionnelle — séances et projet fil rouge",
+      "Développer avec l'IA de façon professionnelle — séances et projet du cours",
     themeConfig: {
       // logo: "/logos/logo.png",
 
@@ -39,7 +39,7 @@ export default withMermaid(
           items: publiees.map((s) => ({ text: s.long, link: `/seances/${s.fichier}` })),
         },
         {
-          text: "Projet fil rouge",
+          text: "Projet du cours",
           items: [{ text: "Jumelo sur GitHub", link: "https://github.com/Cochenille/Jumelo" }],
         },
       ],
