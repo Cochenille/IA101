@@ -3,22 +3,6 @@ outline: [2, 3]
 ---
 
 <script setup>
-const essais = ["Sans instructions", "Avec instructions"];
-
-const observations = [
-  "Où l'agent a-t-il placé le calcul des jours restants avant les stages (XAML, code-behind, ViewModel, modèle) ?",
-  "Comment la date du jour est-elle obtenue ?",
-  "Un test a-t-il été ajouté ? Lequel ?",
-  "L'agent a-t-il lancé dotnet build ? dotnet test ?",
-  "Paquets ajoutés",
-  "Nombre de fichiers modifiés",
-];
-
-const ceQueJeRetiens = [
-  "La ligne de mon AGENTS.md qui a eu le plus d'effet",
-  "Une règle que l'agent n'a pas respectée",
-];
-
 const garderOuRetirer = [
   {
     question: "Cette ligne a-t-elle sa place dans le fichier d'instructions de Jumelo ?",
@@ -208,10 +192,34 @@ Vous allez faire deux fois le même prompt, avant et après avoir écrit un fich
    git switch main
    ```
 
-4. Dans la grille ci-dessous, remplissez la colonne « Sans instructions ». Le reste viendra dans la partie 2.
+4. Dans un fichier `comparaison.md` à la racine du dépôt, copiez ce gabarit et remplissez la section « Sans instructions ». Les deux autres sections viendront plus tard.
 
-<GrilleComparaison id="grille-comparaison" titre="Comparaison — séance 2" cle="seance-2-comparaison"
-  :colonnes="essais" :questions="observations" :retenir="ceQueJeRetiens" />
+```markdown
+# Comparaison — séance 2
+
+## Sans instructions
+
+- Où est le calcul des jours restants (XAML, code-behind, ViewModel, modèle) :
+- Comment la date du jour est obtenue :
+- Test ajouté (lequel) :
+- L'agent a lancé dotnet build ? dotnet test ? :
+- Paquets ajoutés :
+- Nombre de fichiers modifiés :
+
+## Avec instructions
+
+- Où est le calcul des jours restants (XAML, code-behind, ViewModel, modèle) :
+- Comment la date du jour est obtenue :
+- Test ajouté (lequel) :
+- L'agent a lancé dotnet build ? dotnet test ? :
+- Paquets ajoutés :
+- Nombre de fichiers modifiés :
+
+## Ce que je retiens
+
+- La ligne de mon AGENTS.md qui a eu le plus d'effet :
+- Une règle que l'agent n'a pas respectée :
+```
 
 `git show --stat essai-sans-instructions` liste les fichiers modifiés par l'essai.
 
@@ -316,10 +324,10 @@ applyTo: "Jumelo.Tests/**/*.cs"
 
 4. **Nouvelle conversation**, mode Agent, **exactement le même prompt**. Quand l'agent a fini, dépliez la liste des
    **références** de sa réponse : votre `AGENTS.md` doit y apparaître. Commitez, revenez sur `main`, puis remplissez
-   la colonne « Avec instructions » de la [grille de comparaison](#grille-comparaison).
+   la section « Avec instructions » de `comparaison.md`.
 
-5. Comparez avec votre voisin, puis remplissez « Ce que je retiens » au bas de la grille : la ligne de votre
-   `AGENTS.md` qui a eu **le plus d'effet**, et une règle que l'agent n'a **pas** respectée.
+5. Comparez avec votre voisin, puis remplissez la section « Ce que je retiens » : la ligne de votre `AGENTS.md` qui a eu
+   **le plus d'effet**, et une règle que l'agent n'a **pas** respectée.
 
 ::: details Ce qu'on observe souvent
 Sans instructions, l'agent ajoute souvent le calcul dans `Calculer()`, dans le code-behind, avec `DateTime.Today`, et
