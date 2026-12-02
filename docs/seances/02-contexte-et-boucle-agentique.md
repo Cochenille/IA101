@@ -477,7 +477,7 @@ Trois règles :
 
 1. **D'abord les tests, rien d'autre.** Demandez les tests, et seulement les tests, puis **arrêtez-vous** pour les
    relire.
-2. **Vérifier qu'ils échouent sur une assertion.** En C#, un test qui utilise une propriété qui n'existe pas encore ne
+2. **Vérifier qu'ils échouent sur un `Assert`.** En C#, un test qui utilise une propriété qui n'existe pas encore ne
    compile pas : il échoue, mais ça ne prouve rien. Faites ajouter la propriété vide, puis vérifiez que les tests
    compilent et échouent parce que le résultat attendu n'est pas là.
 3. **Ensuite le code, sans toucher aux tests.** Interdisez-le dans le prompt, et vérifiez-le après :
@@ -537,7 +537,7 @@ pour qu'ils compilent (une propriété vide, une méthode qui lance `NotImplemen
 ensuite.
 
 - Relisez chaque test. Décrit-il un comportement que Geneviève reconnaîtrait ?
-- Lancez `dotnet test`. Les nouveaux tests échouent-ils **sur une assertion** ?
+- Lancez `dotnet test`. Les nouveaux tests échouent-ils **sur un `Assert`** ?
 - Commitez : `Tests de « offres qui conviennent » (rouges)`.
 
 ### Étape 4 : vert (15 min)
