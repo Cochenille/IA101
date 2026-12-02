@@ -22,24 +22,6 @@ hero:
 </div>
 <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
   <WeeklyTodo
-    title="Avant la séance"
-    subtitle="À faire de votre côté avant jeudi."
-    :steps="[
-      {
-        title: 'Pousser la correction du test rouge de la séance 1',
-        description: 'Elle doit être sur la branche main de votre dépôt Jumelo.'
-      },
-      {
-        title: 'Installer VS Code et ouvrir votre dépôt Jumelo',
-        description: 'Acceptez les extensions recommandées (C# Dev Kit, GitHub Copilot Chat), puis vérifiez que Ctrl+Maj+B compile et que F5 lance Jumelo.',
-        links: [
-          { text: 'VS Code', href: 'https://code.visualstudio.com/', variant: 'secondary' }
-        ]
-      }
-    ]"
-  />
-
-  <WeeklyTodo
     title="En classe"
     subtitle="Activités réalisées pendant la séance."
     :steps="[

@@ -142,16 +142,6 @@ const bilan = [
 - suivre la séquence **explorer → planifier → coder → vérifier**, et relire un plan avant de laisser l'agent coder ;
 - donner à l'agent **un moyen de vérifier son propre travail** (compilation, tests) et travailler en **TDD** avec lui.
 
-## Avant la séance
-
-- Le test rouge de la séance 1 est corrigé, et la correction est poussée sur `main` dans votre dépôt Jumelo.
-- **VS Code** est installé. Ouvrez votre dépôt Jumelo (`code .` à la racine) et acceptez les extensions recommandées :
-  **C# Dev Kit** et **GitHub Copilot Chat**. Connectez-vous à GitHub dans VS Code pour activer Copilot.
-- `Ctrl+Maj+B` compile la solution et `F5` lance l'application.
-
-À partir de cette séance, **VS Code devient votre poste de pilotage de l'agent**. Visual Studio reste utile pour
-retoucher les vues XAML avec le designer.
-
 ## Déroulement
 
 | Durée | Activité |
