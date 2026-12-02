@@ -220,13 +220,13 @@ Vous allez faire deux fois le même prompt, avant et après avoir écrit un fich
 Rappel de la séance 1 : le modèle n'a aucune mémoire. À chaque requête, l'outil assemble un contexte et le lui envoie.
 Dans Copilot, ce contexte contient, dans l'ordre :
 
-| Couche | D'où elle vient | Qui la contrôle |
-|---|---|---|
-| Consignes de l'outil | Copilot : comment utiliser ses outils, comment répondre. | Personne dans le projet |
-| **Fichier d'instructions** | `AGENTS.md` ou `.github/copilot-instructions.md`, envoyé **à chaque requête**. | **Vous, une fois pour le projet** |
-| Votre prompt et la conversation | Ce que vous avez écrit, ce que l'agent a répondu. | Vous, à chaque prompt |
-| Fichiers joints | Ce que vous avez ajouté avec `#` ou le bouton **Add Context**. | Vous, à chaque prompt |
-| Résultats des outils | Les fichiers que l'agent a lus, ses recherches, la sortie des commandes. | L'agent |
+| Couche | D'où elle vient |
+|---|---|
+| Consignes de l'outil | Copilot : comment utiliser ses outils, comment répondre. |
+| **Fichier d'instructions** | `AGENTS.md` ou `.github/copilot-instructions.md`, envoyé **à chaque requête**. |
+| Votre prompt et la conversation | Ce que vous avez écrit, ce que l'agent a répondu. |
+| Fichiers joints | Ce que vous avez ajouté avec `#` ou le bouton **Add Context**. |
+| Résultats des outils | Les fichiers que l'agent a lus, ses recherches, la sortie des commandes. |
 
 Regardez la dernière ligne. Pour ajouter le compteur, l'agent a probablement lu `TableauDeBordView.xaml.cs`, où l'équipe
 précédente a mis tous les calculs dans le code-behind. **Le code qu'il lit devient une partie du contexte**, et la suite
