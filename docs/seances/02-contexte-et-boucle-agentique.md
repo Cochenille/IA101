@@ -264,6 +264,19 @@ Ce qu'on y met : **ce que l'agent ne peut pas deviner en lisant le code**.
 Ce qu'on n'y met pas : ce que l'agent trouve seul (la liste des fichiers), les généralités (« écris du code propre »),
 les secrets. Chaque ligne coûte des tokens à **chaque** requête : visez une page, pas plus.
 
+::: info Diviser les instructions en plusieurs fichiers
+Pour Jumelo, un seul `AGENTS.md` suffit. Dans un plus gros projet, certaines règles ne servent que dans une partie du
+dépôt : les règles des tests sont inutiles quand l'agent modifie une vue XAML, et pourtant elles sont envoyées à chaque
+requête. On peut alors les sortir d'`AGENTS.md` :
+
+- un fichier `.github/instructions/tests.instructions.md` dont l'en-tête `applyTo: "Jumelo.Tests/**/*.cs"` dit à
+  Copilot de ne l'ajouter que quand l'agent travaille sur les tests. Ce format est propre à Copilot ;
+- un autre `AGENTS.md`, placé dans le dossier `Jumelo.Tests/`, que l'agent lit quand il travaille dans ce dossier. Ce
+  format est ouvert, mais tous les outils ne lisent pas encore les fichiers imbriqués.
+
+Dans les deux cas, l'idée est la même : **le contexte d'une règle est la partie du code où elle s'applique**.
+:::
+
 **Exercice : garder ou retirer ? (5 min)**
 
 <QuizRapide titre="Garder ou retirer ?" :questions="garderOuRetirer" />
@@ -290,6 +303,8 @@ Application WPF (.NET 10) du Service des stages. Les règles d'affaires sont dan
 
 ## Tests
 
+- xUnit et Moq. Un fichier de tests par classe, dans le même dossier que dans le projet.
+- Nom des tests : Methode_Situation_ResultatAttendu.
 - …
 
 ## Interdits
@@ -301,32 +316,19 @@ Application WPF (.NET 10) du Service des stages. Les règles d'affaires sont dan
 - …
 ```
 
-2. Les règles des tests ne servent que dans `Jumelo.Tests`. Déplacez-les dans un fichier
-   `.github/instructions/tests.instructions.md` :
-
-```markdown
----
-applyTo: "Jumelo.Tests/**/*.cs"
----
-
-- xUnit et Moq. Un fichier de tests par classe, dans le même dossier que dans le projet.
-- Nom des tests : Methode_Situation_ResultatAttendu.
-- …
-```
-
-3. Faites un commit des deux fichiers sur `main`, puis créez une seconde branche d'essai :
+2. Faites un commit de `AGENTS.md` sur `main`, puis créez une seconde branche d'essai :
 
    ```powershell
-   git add AGENTS.md .github/instructions
+   git add AGENTS.md
    git commit -m "Ajouter les instructions pour les agents"
    git switch -c essai-avec-instructions
    ```
 
-4. **Nouvelle conversation**, mode Agent, **exactement le même prompt**. Quand l'agent a fini, dépliez la liste des
+3. **Nouvelle conversation**, mode Agent, **exactement le même prompt**. Quand l'agent a fini, dépliez la liste des
    **références** de sa réponse : votre `AGENTS.md` doit y apparaître. Commitez, revenez sur `main`, puis remplissez
    la section « Avec instructions » de `comparaison.md`.
 
-5. Comparez avec votre voisin, puis remplissez la section « Ce que je retiens » : la ligne de votre `AGENTS.md` qui a eu
+4. Comparez avec votre voisin, puis remplissez la section « Ce que je retiens » : la ligne de votre `AGENTS.md` qui a eu
    **le plus d'effet**, et une règle que l'agent n'a **pas** respectée.
 
 ::: details Ce qu'on observe souvent
