@@ -101,7 +101,7 @@ const bilan = [
       "Pour augmenter la couverture de code.",
     ],
     bonne: 1,
-    explication: "Des tests écrits après le code, par le même agent, décrivent ce que le code fait, y compris ses erreurs. Un test qui n'a jamais été rouge ne prouve rien.",
+    explication: "Des tests écrits après le code, par le même agent, décrivent ce que le code fait, y compris ses erreurs. Un test qu'on n'a jamais vu échouer ne prouve rien.",
   },
   {
     question: "Quel est l'intérêt principal de planifier avant de coder ?",
@@ -462,8 +462,8 @@ de la **console de débogage** (lignes `System.Windows.Data Error`) copiées dan
 
 ```mermaid
 flowchart LR
-  R[Rouge : écrire les tests, les voir échouer] --> V[Vert : le code minimal pour les faire passer]
-  V --> F[Refactoriser, les tests restent verts]
+  R[D'abord les tests : les voir échouer sur un Assert] --> V[Ensuite le code : le minimum pour les faire passer]
+  V --> F[Refactoriser : les tests passent toujours]
   F --> R
 ```
 
@@ -530,17 +530,16 @@ Relisez le plan avec cette grille avant d'aller plus loin :
 
 Faites corriger le plan, puis enregistrez-le dans `plans/offres-qui-conviennent.md` et commitez-le.
 
-### Étape 3 : rouge (15 min)
+### Étape 3 : d'abord les tests (15 min)
 
 Nouvelle conversation, mode **Agent**. Joignez le plan avec `#` et demandez **seulement les tests**, plus le minimum
-pour qu'ils compilent (une propriété vide, une méthode qui lance `NotImplementedException`). Demandez-lui de s'arrêter
-ensuite.
+pour qu'ils compilent (une propriété ou une méthode qui retourne une liste vide). Demandez-lui de s'arrêter ensuite.
 
 - Relisez chaque test. Décrit-il un comportement que Geneviève reconnaîtrait ?
 - Lancez `dotnet test`. Les nouveaux tests échouent-ils **sur un `Assert`** ?
-- Commitez : `Tests de « offres qui conviennent » (rouges)`.
+- Commitez : `Tests de « offres qui conviennent » (en échec)`.
 
-### Étape 4 : vert (15 min)
+### Étape 4 : ensuite le code (15 min)
 
 Même conversation : demandez le code qui fait passer les tests, **sans modifier aucun test**, et de terminer par
 `dotnet build` et `dotnet test`. Quand il annonce que c'est fini :
@@ -592,5 +591,5 @@ pipeline est vert.
 - Le contexte est une ressource limitée : une conversation par tâche, et un résumé relu quand il faut repartir.
 - Planifier avant de coder, c'est corriger un malentendu quand il ne coûte encore que quelques lignes.
 - Le levier le plus puissant : un critère de réussite que l'agent peut vérifier lui-même. En TDD, ce sont les tests,
-  écrits avant le code et vus en rouge.
+  écrits avant le code et vus en échec.
 - Ce que l'agent ne peut pas observer (une vue WPF, une erreur de binding), c'est à vous de le vérifier.
