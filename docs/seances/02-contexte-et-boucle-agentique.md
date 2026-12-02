@@ -358,8 +358,10 @@ tâche.
 
 - **Une conversation, une tâche.** Une tâche finie et commitée : nouvelle conversation (`Ctrl+N` dans le chat, ou
   `/clear`).
-- **Surveillez le remplissage.** L'indicateur de contexte, dans la zone de saisie du chat, montre la part de la fenêtre
-  utilisée ; survolez-le pour le détail. Au-delà d'environ 40 %, vous approchez de la dumb zone.
+- **Surveillez le remplissage.** Selon la version de VS Code et le type de conversation, un indicateur dans la zone de
+  saisie du chat montre la part de la fenêtre utilisée : survolez-le ou cliquez dessus pour le détail. Au-delà
+  d'environ 40 %, vous approchez de la dumb zone. Sans indicateur, fiez-vous aux symptômes vus à la séance 1 : une
+  consigne oubliée, une erreur qui revient, un agent qui tourne en rond.
 - **Compacter.** `/compact` remplace la conversation par un résumé. Copilot le fait aussi de lui-même quand la fenêtre
   est pleine. Un résumé perd des détails : pour une tâche qui a mal tourné, un résumé **que vous relisez**, collé dans
   une conversation neuve, est plus sûr.
