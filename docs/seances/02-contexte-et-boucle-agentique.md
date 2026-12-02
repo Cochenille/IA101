@@ -6,7 +6,7 @@ outline: [2, 3]
 const essais = ["Sans instructions", "Avec instructions"];
 
 const observations = [
-  "Où est le calcul (vue, code-behind, ViewModel, modèle) ?",
+  "Où l'agent a-t-il placé le calcul des jours restants avant les stages (XAML, code-behind, ViewModel, modèle) ?",
   "Comment la date du jour est-elle obtenue ?",
   "Un test a-t-il été ajouté ? Lequel ?",
   "L'agent a-t-il lancé dotnet build ? dotnet test ?",
