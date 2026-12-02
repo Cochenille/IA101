@@ -7,12 +7,57 @@ hero:
   tagline: Bien utiliser un agent d'IA, sur un vrai projet.
   actions:
     - theme: brand
-      text: Séance 1
-      link: /seances/01-comprendre-la-machine
+      text: Séance 2
+      link: /seances/02-contexte-et-boucle-agentique
     - theme: alt
       text: Jumelo
       link: https://github.com/Cochenille/Jumelo
 ---
+
+<section id="seance-2">
+<div class="relative flex py-5 items-center mt-10">
+   <div class="grow border-t border-gray-400"></div>
+   <span class="shrink mx-4 text-gray-400">Séance 2 — jeudi 3 décembre</span>
+  <div class="grow border-t border-gray-400"></div>
+</div>
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+  <WeeklyTodo
+    title="Avant la séance"
+    subtitle="À faire de votre côté avant jeudi."
+    :steps="[
+      {
+        title: 'Pousser la correction du test rouge de la séance 1',
+        description: 'Elle doit être sur la branche main de votre dépôt Jumelo.'
+      },
+      {
+        title: 'Installer VS Code et ouvrir votre dépôt Jumelo',
+        description: 'Acceptez les extensions recommandées (C# Dev Kit, GitHub Copilot Chat), puis vérifiez que Ctrl+Maj+B compile et que F5 lance Jumelo.',
+        links: [
+          { text: 'VS Code', href: 'https://code.visualstudio.com/', variant: 'secondary' }
+        ]
+      }
+    ]"
+  />
+
+  <WeeklyTodo
+    title="En classe"
+    subtitle="Activités réalisées pendant la séance."
+    :steps="[
+      {
+        title: 'Séance 2 — Contexte et boucle agentique',
+        time: '3 h',
+        links: [
+          { text: 'Plan de la séance', href: '/seances/02-contexte-et-boucle-agentique', variant: 'primary' }
+        ]
+      },
+      {
+        title: 'Les offres qui conviennent, en TDD',
+        description: 'Pull request à terminer avant la séance 3.'
+      }
+    ]"
+  />
+</div>
+</section>
 
 <section id="seance-1">
 <div class="relative flex py-5 items-center mt-10">
