@@ -12,6 +12,7 @@ import AgentLoop from "./components/AgentLoop.vue"
 import PromptBuilder from "./components/PromptBuilder.vue"
 import QuizRapide from "./components/QuizRapide.vue"
 import TokenGuess from "./components/TokenGuess.vue"
+import GrilleComparaison from "./components/GrilleComparaison.vue"
 
 
 export default {
@@ -31,6 +32,7 @@ export default {
     app.component("PromptBuilder", PromptBuilder);
     app.component("QuizRapide", QuizRapide);
     app.component("TokenGuess", TokenGuess);
+    app.component("GrilleComparaison", GrilleComparaison);
   }
 }
 
