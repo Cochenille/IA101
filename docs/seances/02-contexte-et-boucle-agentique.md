@@ -557,8 +557,8 @@ Lancez l'application (`F5`), ouvrez l'écran Jumelage et vérifiez ces trois cas
 
 | Étudiant | Ce que vous devez voir |
 |---|---|
-| Léa Morin | L'offre de Logiciels Boréal, et pas celle de Studio Bleu Fleuve (comblée). |
-| Amina Diallo | Deux offres : Logiciels Boréal et Assurances Cap-Diamant. |
+| Léa Morin | « Développement .NET » chez Logiciels Dumont, et pas « Développement Web » chez Agence Web Caron (comblée). |
+| Amina Diallo | Deux offres : « Développement .NET » chez Logiciels Dumont et « Soutien applicatif » chez Assurances Lapointe. |
 | Thomas Gagnon | Aucune offre. Que dit l'écran ? Geneviève comprendra-t-elle pourquoi ? |
 
 Jumelez ensuite Amina à une offre : la liste se met-elle à jour pour l'étudiant suivant ? Si quelque chose cloche,
