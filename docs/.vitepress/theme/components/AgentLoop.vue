@@ -56,7 +56,7 @@ const noeuds: { id: Acteur; x: number; y: number }[] = [
 
 // Deux flèches parallèles entre chaque paire de nœuds, arrêtées au bord des cercles.
 const fleches = [
-  { id: "vous-modele", x1: 50, y1: 70, x2: 50, y2: 130, texte: "demande", tx: 42, ty: 104, ancre: "end" },
+  { id: "vous-modele", x1: 50, y1: 70, x2: 50, y2: 130, texte: "prompt", tx: 42, ty: 104, ancre: "end" },
   { id: "modele-vous", x1: 70, y1: 130, x2: 70, y2: 70, texte: "réponse", tx: 78, ty: 104, ancre: "start" },
   { id: "modele-outil", x1: 90, y1: 150, x2: 169, y2: 150, texte: "appel", tx: 130, ty: 142, ancre: "middle" },
   { id: "outil-modele", x1: 170, y1: 170, x2: 91, y2: 170, texte: "résultat", tx: 130, ty: 186, ancre: "middle" },

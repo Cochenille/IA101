@@ -5,7 +5,7 @@ outline: [2, 3]
 <script setup>
 const quelElementManque = [
   {
-    question: "Quel élément manque à cette demande ?",
+    question: "Quel élément manque à ce prompt ?",
     code: "Dans Jumelo, ajoute un filtre par profil à la liste des offres pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet. Le projet compile et un test vérifie le filtre.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 1,
@@ -66,7 +66,7 @@ const bilan = [
       "Votre licence Copilot a atteint sa limite.",
     ],
     bonne: 0,
-    explication: "Une longue conversation vous fait entrer dans la dumb zone, ou fait sortir la consigne de la fenêtre. Une conversation neuve, avec la consigne dans la demande, règle souvent le problème.",
+    explication: "Une longue conversation vous fait entrer dans la dumb zone, ou fait sortir la consigne de la fenêtre. Une conversation neuve, avec la consigne dans le prompt, règle souvent le problème.",
   },
   {
     question: "Qu'est-ce qui distingue un agent d'un chat ?",
@@ -93,7 +93,7 @@ const bilan = [
 ];
 </script>
 
-# Séance 1 — Comprendre la machine et bien formuler sa demande
+# Séance 1 — Comprendre la machine et bien formuler son prompt
 
 **Lundi 30 novembre · 3 heures**
 
@@ -104,7 +104,7 @@ const bilan = [
 - expliquer ce qu'est un **token**, une **fenêtre de contexte**, et pourquoi un modèle peut répondre avec assurance
   quelque chose de faux ;
 - distinguer un **chat** d'un **agent** (un modèle, des outils et une boucle) ;
-- rédiger une demande qui donne l'**objectif**, le **contexte**, les **contraintes** et les **critères de réussite** ;
+- rédiger un prompt qui donne l'**objectif**, le **contexte**, les **contraintes** et les **critères de réussite** ;
 - utiliser **Git** comme filet de sécurité quand un agent modifie votre code.
 
 ## Avant la séance
@@ -120,7 +120,7 @@ const bilan = [
 | 40 min | [**Diagnostic**](#_1-diagnostic-comme-d-habitude) : régler un problème signalé par la cliente, comme vous le faites d'habitude. |
 | 40 min | [**Ce qu'il y a dans la boîte**](#_2-ce-qu-il-y-a-dans-la-boite) : tokens, contexte, hallucinations, chat ou agent. |
 | 10 min | Pause |
-| 30 min | [**Anatomie d'une bonne demande**](#_3-anatomie-d-une-bonne-demande), à partir de vos propres requêtes. |
+| 30 min | [**Anatomie d'un bon prompt**](#_3-anatomie-d-un-bon-prompt), à partir de vos propres requêtes. |
 | 50 min | [**Activité**](#_4-activite-copilot-en-mode-agent-sur-jumelo) : Copilot en mode Agent sur Jumelo. |
 | 10 min | [**Bilan**](#_5-bilan) |
 
@@ -278,7 +278,7 @@ Pourquoi ?
 
 | Symptôme | Ce qu'il faut faire |
 |---|---|
-| L'agent oublie une consigne donnée au début. | Recommencer dans une **conversation neuve**, avec la consigne dans la demande. |
+| L'agent oublie une consigne donnée au début. | Recommencer dans une **conversation neuve**, avec la consigne dans le prompt. |
 | Il refait une erreur déjà corrigée, ou tourne en rond. | Demander un **résumé** de ce qui est acquis, puis repartir à neuf avec ce résumé. |
 | Il s'égare dans des fichiers sans rapport. | Lui donner **les bons fichiers**, pas toute la solution. |
 
@@ -337,9 +337,9 @@ votre compte GitHub pour connaître votre quota.
 - Une tâche longue en mode Agent, du débogage difficile : un modèle plus puissant vaut la requête premium.
 - Si un modèle tourne en rond, changer de modèle ou repartir d'une conversation neuve aide souvent.
 
-## 3. Anatomie d'une bonne demande
+## 3. Anatomie d'un bon prompt
 
-Une bonne demande répond à quatre questions. Activez-les une à une pour voir la requête se construire :
+Un bon prompt répond à quatre questions. Activez-les une à une pour le voir se construire :
 
 <PromptBuilder />
 
@@ -375,7 +375,7 @@ Dans un terminal, à la racine du dépôt :
 dotnet test
 ```
 
-Un test échoue. Avec l'agent, trouvez **pourquoi**, et corrigez **le code**, pas le test. Rédigez votre demande avec
+Un test échoue. Avec l'agent, trouvez **pourquoi**, et corrigez **le code**, pas le test. Rédigez votre prompt avec
 les quatre éléments : n'oubliez pas les contraintes.
 
 ::: warning Ne jamais affaiblir un test
@@ -397,12 +397,12 @@ Faites un commit avec un message qui explique **ce qui** a changé et **pourquoi
 
 ::: tip Git, votre filet de sécurité
 Faites un commit **avant** de lancer l'agent sur une tâche. S'il part dans la mauvaise direction, `git restore .`
-efface tout et vous recommencez avec une meilleure demande.
+efface tout et vous recommencez avec un meilleur prompt.
 :::
 
 ### Étape 4 : retour au diagnostic (10 min)
 
-Reprenez le problème de Geneviève. Ce coup-ci : un commit avant de commencer, une demande avec les quatre éléments,
+Reprenez le problème de Geneviève. Ce coup-ci : un commit avant de commencer, un prompt avec les quatre éléments,
 le diff relu et **l'application lancée** pour vérifier à l'écran. Notez dans `diagnostic.md` ce qui a changé dans
 votre façon de faire.
 
@@ -416,5 +416,5 @@ votre façon de faire.
 - Tout ce que le modèle « sait » de votre projet est dans sa fenêtre de contexte. Ce qui n'y est pas, il le devine.
 - Un modèle produit du plausible, pas du vrai : le compilateur, les tests et vos yeux vérifient.
 - Un agent, c'est un modèle, des outils et une boucle. Il vous reste toujours la dernière étape : vérifier.
-- Une bonne demande dit **quoi**, **pourquoi**, **avec quelles contraintes** et **comment savoir que c'est réussi**.
+- Un bon prompt dit **quoi**, **pourquoi**, **avec quelles contraintes** et **comment savoir que c'est réussi**.
 - Petits commits fréquents : on peut toujours revenir en arrière.

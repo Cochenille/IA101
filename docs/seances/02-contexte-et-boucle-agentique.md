@@ -44,7 +44,7 @@ const garderOuRetirer = [
     code: "Avant de dire que tu as terminé, exécute dotnet build puis dotnet test. Les deux doivent réussir, sans avertissement.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 0,
-    explication: "C'est la ligne la plus utile du fichier : elle donne à l'agent un critère de réussite qu'il peut vérifier lui-même, pour toutes les demandes.",
+    explication: "C'est la ligne la plus utile du fichier : elle donne à l'agent un critère de réussite qu'il peut vérifier lui-même, pour tous les prompts.",
   },
 ];
 
@@ -147,7 +147,7 @@ const bilan = [
 | Durée | Activité |
 |---|---|
 | 10 min | [**Retour sur la séance 1**](#_1-retour-sur-la-seance-1) |
-| 45 min | [**Ce que l'agent voit**](#_2-ce-que-l-agent-voit) : la même demande sans, puis avec un fichier d'instructions. |
+| 45 min | [**Ce que l'agent voit**](#_2-ce-que-l-agent-voit) : le même prompt sans, puis avec un fichier d'instructions. |
 | 10 min | Pause |
 | 20 min | [**Explorer, planifier, coder, vérifier**](#_3-explorer-planifier-coder-verifier) : le mode Plan. |
 | 15 min | [**La boucle de vérification**](#_4-la-boucle-de-verification) : compilation, tests, TDD avec un agent. |
@@ -160,18 +160,18 @@ Ouvrez votre `diagnostic.md` et votre correction du test rouge.
 
 - Dans votre correction, quels fichiers ont changé ? Le fichier de test est-il intact ?
 - Votre requête réécrite avait les quatre éléments. Lesquels étaient **les mêmes** que ceux de votre voisin ?
-- Lesquels allez-vous devoir **répéter** dans chaque demande, pour toutes les tâches de Jumelo ?
+- Lesquels allez-vous devoir **répéter** dans chaque prompt, pour toutes les tâches de Jumelo ?
 
 ::: tip Le fil de la séance
-Les éléments qui reviennent à chaque demande (le contexte du projet, ses contraintes, comment vérifier) n'ont rien à
-faire dans vos demandes : ils vont dans un fichier que l'agent lit à chaque fois. C'est le sujet de la première heure.
+Les éléments qui reviennent à chaque prompt (le contexte du projet, ses contraintes, comment vérifier) n'ont rien à
+faire dans vos prompts : ils vont dans un fichier que l'agent lit à chaque fois. C'est le sujet de la première heure.
 :::
 
 ## 2. Ce que l'agent voit
 
 ### Expérience, partie 1 : sans instructions (10 min)
 
-Vous allez faire deux fois la même demande, avant et après avoir écrit un fichier d'instructions, puis comparer.
+Vous allez faire deux fois le même prompt, avant et après avoir écrit un fichier d'instructions, puis comparer.
 
 1. Dans le terminal de VS Code, à la racine du dépôt, créez une branche pour l'essai :
 
@@ -180,7 +180,7 @@ Vous allez faire deux fois la même demande, avant et après avoir écrit un fic
    ```
 
 2. Ouvrez le chat de Copilot (`Ctrl+Alt+I`), choisissez le mode **Agent** et commencez une **nouvelle conversation**.
-   Envoyez exactement cette demande, volontairement courte :
+   Envoyez exactement ce prompt, volontairement court :
 
    > Ajoute au tableau de bord le nombre de jours qui restent avant le début des stages.
 
@@ -218,8 +218,8 @@ Dans Copilot, ce contexte contient, dans l'ordre :
 |---|---|---|
 | Consignes de l'outil | Copilot : comment utiliser ses outils, comment répondre. | Personne dans le projet |
 | **Fichier d'instructions** | `AGENTS.md` ou `.github/copilot-instructions.md`, envoyé **à chaque requête**. | **Vous, une fois pour le projet** |
-| Votre demande et la conversation | Ce que vous avez écrit, ce que l'agent a répondu. | Vous, à chaque demande |
-| Fichiers joints | Ce que vous avez ajouté avec `#` ou le bouton **Add Context**. | Vous, à chaque demande |
+| Votre prompt et la conversation | Ce que vous avez écrit, ce que l'agent a répondu. | Vous, à chaque prompt |
+| Fichiers joints | Ce que vous avez ajouté avec `#` ou le bouton **Add Context**. | Vous, à chaque prompt |
 | Résultats des outils | Les fichiers que l'agent a lus, ses recherches, la sortie des commandes. | L'agent |
 
 Regardez la dernière ligne. Pour ajouter le compteur, l'agent a probablement lu `TableauDeBordView.xaml.cs`, où l'équipe
@@ -229,7 +229,7 @@ l'imite.
 
 ### Le fichier d'instructions
 
-Un fichier d'instructions contient ce qui vaut pour **toutes** les demandes du projet. Vous le connaissez déjà : le TP3
+Un fichier d'instructions contient ce qui vaut pour **tous** les prompts du projet. Vous le connaissez déjà : le TP3
 avait un `AGENTS.md`. Jumelo n'en a pas : vous allez l'écrire.
 
 | Fichier | Quand il est envoyé | À quoi il sert |
@@ -308,7 +308,7 @@ applyTo: "Jumelo.Tests/**/*.cs"
    git switch -c essai-avec-instructions
    ```
 
-4. **Nouvelle conversation**, mode Agent, **exactement la même demande**. Quand l'agent a fini, dépliez la liste des
+4. **Nouvelle conversation**, mode Agent, **exactement le même prompt**. Quand l'agent a fini, dépliez la liste des
    **références** de sa réponse : votre `AGENTS.md` doit y apparaître. Commitez, revenez sur `main`, puis remplissez
    la colonne « Avec instructions ».
 
@@ -356,7 +356,7 @@ tâche.
 
 Le modèle a appris jusqu'à une date limite. Ce qui est sorti après (une nouvelle version de .NET ou d'EF Core, une API
 qui a changé), il ne le connaît pas, ou mal, et il comble avec du plausible. Quand une tâche touche une API récente,
-**donnez-lui la documentation** : collez l'adresse de la page dans votre demande et demandez-lui de la lire avant de
+**donnez-lui la documentation** : collez l'adresse de la page dans votre prompt et demandez-lui de la lire avant de
 coder.
 
 ## 3. Explorer, planifier, coder, vérifier
@@ -382,7 +382,7 @@ dans un plan de dix lignes, et beaucoup moins facilement dans 200 lignes de code
 
 ### Le mode Plan
 
-Dans le chat, choisissez **Plan** dans la liste des modes, ou commencez votre demande par `/plan`. L'agent explore le
+Dans le chat, choisissez **Plan** dans la liste des modes, ou commencez votre prompt par `/plan`. L'agent explore le
 code et propose un plan, **sans modifier aucun fichier**. Vous pouvez en discuter et lui faire corriger une étape.
 
 Quand le plan vous convient :
@@ -438,7 +438,7 @@ jusqu'au vert.
 | Relire le diff | Fichiers touchés sans raison, test affaibli, dette ajoutée. | **Non** : c'est vous. |
 
 Ce que l'agent ne voit pas, apportez-le-lui : une **capture d'écran** glissée dans le chat, ou les erreurs de binding
-de la **console de débogage** (lignes `System.Windows.Data Error`) copiées dans votre demande.
+de la **console de débogage** (lignes `System.Windows.Data Error`) copiées dans votre prompt.
 
 ### TDD avec un agent
 
@@ -453,7 +453,7 @@ Le TDD convient particulièrement bien aux agents :
 
 - Les tests écrits **avant** décrivent ce que le code **doit** faire. Écrits **après**, par le même agent, ils
   décrivent ce que le code **fait**, erreurs comprises.
-- Les tests deviennent le critère de réussite de l'agent : « fais passer ces tests » est une demande vérifiable.
+- Les tests deviennent le critère de réussite de l'agent : « fais passer ces tests » est un prompt vérifiable.
 
 Trois règles :
 
@@ -461,7 +461,7 @@ Trois règles :
 2. **Rouge pour la bonne raison.** En C#, un test qui utilise une propriété qui n'existe pas encore ne compile pas :
    c'est rouge, mais ça ne prouve rien. Faites ajouter la propriété vide, puis vérifiez que les tests échouent sur une
    **assertion**.
-3. **Vert sans toucher aux tests.** Interdisez-le dans la demande, et vérifiez-le après :
+3. **Vert sans toucher aux tests.** Interdisez-le dans le prompt, et vérifiez-le après :
 
    ```powershell
    git diff HEAD -- Jumelo.Tests
@@ -496,7 +496,7 @@ git switch -c offres-qui-conviennent
 
 ### Étape 2 : explorer et planifier (15 min)
 
-Nouvelle conversation, mode **Plan**. Rédigez une demande avec les quatre éléments de la séance 1. Votre `AGENTS.md`
+Nouvelle conversation, mode **Plan**. Rédigez un prompt avec les quatre éléments de la séance 1. Votre `AGENTS.md`
 donne déjà les conventions : concentrez-vous sur l'objectif et les critères propres à cette tâche.
 
 Relisez le plan avec cette grille avant d'aller plus loin :
@@ -566,7 +566,7 @@ pipeline est vert.
 
 ## Notions à retenir
 
-- La qualité du résultat dépend surtout de **ce que l'agent voit**, plus que de la tournure de la demande.
+- La qualité du résultat dépend surtout de **ce que l'agent voit**, plus que de la tournure du prompt.
 - L'agent imite le code qu'il lit, dette comprise. Ce qui ne se devine pas en lisant le code va dans le fichier
   d'instructions : conventions, interdits, commandes pour vérifier.
 - Une instruction augmente les chances, elle ne garantit rien : les règles importantes se vérifient.

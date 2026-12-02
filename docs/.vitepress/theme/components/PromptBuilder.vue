@@ -43,7 +43,7 @@ const toutes = computed(() => nb.value === parties.length);
 
 <template>
   <div class="demo">
-    <div class="titre">Anatomie d'une demande</div>
+    <div class="titre">Anatomie d'un prompt</div>
     <div class="interrupteurs">
       <button
         v-for="p in parties"

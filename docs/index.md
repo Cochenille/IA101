@@ -81,7 +81,7 @@ hero:
     subtitle="Activités réalisées pendant la séance."
     :steps="[
       {
-        title: 'Séance 1 — Comprendre la machine et bien formuler sa demande',
+        title: 'Séance 1 — Comprendre la machine et bien formuler son prompt',
         time: '3 h',
         links: [
           { text: 'Plan de la séance', href: '/seances/01-comprendre-la-machine', variant: 'primary' }
