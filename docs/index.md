@@ -7,12 +7,57 @@ hero:
   tagline: Bien utiliser un agent d'IA, sur un vrai projet.
   actions:
     - theme: brand
-      text: Séance 2
-      link: /seances/02-contexte-et-boucle-agentique
+      text: Séance 3
+      link: /seances/03-developpement-guide-par-la-spec
     - theme: alt
       text: Jumelo
       link: https://github.com/Cochenille/Jumelo
 ---
+
+<section id="seance-3">
+<div class="relative flex py-5 items-center mt-10">
+   <div class="grow border-t border-gray-400"></div>
+   <span class="shrink mx-4 text-gray-400">Séance 3 — lundi 7 décembre</span>
+  <div class="grow border-t border-gray-400"></div>
+</div>
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+  <WeeklyTodo
+    title="Avant la séance"
+    subtitle="À faire de votre côté avant lundi."
+    :steps="[
+      {
+        title: 'Terminer la pull request de la séance 2',
+        description: 'Les offres qui conviennent, fusionnées dans main, pipeline vert.'
+      },
+      {
+        title: 'Installer uv, puis GitHub Spec Kit',
+        description: 'Dans un terminal : winget install astral-sh.uv, puis, dans un nouveau terminal, uv tool install specify-cli. Vérifiez avec specify version.',
+        links: [
+          { text: 'Spec Kit sur GitHub', href: 'https://github.com/github/spec-kit', variant: 'secondary' }
+        ]
+      }
+    ]"
+  />
+
+  <WeeklyTodo
+    title="En classe"
+    subtitle="Activités réalisées pendant la séance."
+    :steps="[
+      {
+        title: 'Séance 3 — Développement guidé par la spécification',
+        time: '3 h',
+        links: [
+          { text: 'Plan de la séance', href: '/seances/03-developpement-guide-par-la-spec', variant: 'primary' }
+        ]
+      },
+      {
+        title: 'Choix préférés et jumelage automatique, en équipe de deux',
+        description: 'Spécification, plan, tâches et premier récit implémenté avant la séance 4.'
+      }
+    ]"
+  />
+</div>
+</section>
 
 <section id="seance-2">
 <div class="relative flex py-5 items-center mt-10">
