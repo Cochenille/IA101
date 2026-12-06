@@ -160,14 +160,79 @@ const bilan = [
 
 | Durée | Activité |
 |---|---|
-| 25 min | [**Au feeling ou avec une spécification ?**](#_1-au-feeling-ou-avec-une-specification) Qui prend les décisions ? |
-| 25 min | [**Anatomie d'une spécification**](#_2-anatomie-d-une-specification) : récits, critères, cas limites, hors portée. |
+| 10 min | [**D'où vient le développement guidé par la spécification ?**](#_1-d-ou-vient-le-developpement-guide-par-la-specification) |
+| 20 min | [**Au feeling ou avec une spécification ?**](#_2-au-feeling-ou-avec-une-specification) Qui prend les décisions ? |
+| 20 min | [**Anatomie d'une spécification**](#_3-anatomie-d-une-specification) : récits, critères, cas limites, hors portée. |
 | 10 min | Pause |
-| 20 min | [**Spec Kit**](#_3-spec-kit-de-la-specification-au-code) : spécification, plan et tâches (démonstration). |
-| 90 min | [**Activité en équipe de deux**](#_4-activite-les-frais-de-retard-de-la-bibliotheque) : les frais de retard de la bibliothèque. |
-| 10 min | [**Bilan**](#_5-bilan) |
+| 20 min | [**Spec Kit**](#_4-spec-kit-de-la-specification-au-code) : spécification, plan et tâches (démonstration). |
+| 90 min | [**Activité en équipe de deux**](#_5-activite-les-frais-de-retard-de-la-bibliotheque) : les frais de retard de la bibliothèque. |
+| 10 min | [**Bilan**](#_6-bilan) |
 
-## 1. Au feeling ou avec une spécification ?
+## 1. D'où vient le développement guidé par la spécification ?
+
+Le développement guidé par la spécification (*spec-driven development*, ou SDD) consiste à écrire **ce que le logiciel
+doit faire** avant de demander à qui que ce soit, humain ou agent, de l'écrire. La spécification devient la source de
+vérité : le plan, les tâches, les tests et le code en découlent, et c'est elle qu'on modifie quand le besoin change.
+
+### Une vieille idée
+
+Décrire avant de coder n'a rien de neuf. Chaque génération de développeurs a cherché la bonne quantité de
+spécification : assez pour s'entendre avec le client, pas assez pour s'y noyer.
+
+| Époque | L'idée | Ce que vous en connaissez déjà |
+|---|---|---|
+| Années 1970 | **Cahier des charges** et cycle en cascade : toute la spécification d'abord, tout le code ensuite. | Les documents de centaines de pages, désuets avant la fin du projet. |
+| 1986 | **Programmation par contrat** (Bertrand Meyer) : chaque méthode déclare ce qu'elle exige et ce qu'elle garantit. | Les `ArgumentException` au début d'une méthode. |
+| Fin des années 1990 | **Récits utilisateur** (*Extreme Programming*) : « En tant que…, je veux…, afin de… ». | Les récits de vos projets de session. |
+| 2001 | **Manifeste agile** : des logiciels opérationnels plus qu'une documentation exhaustive. | Les sprints, le backlog. |
+| 2002 | **TDD** (Kent Beck) : le test écrit d'abord est une spécification qu'on peut exécuter. | La séance 2. |
+| 2006 | **BDD** (Dan North) : des scénarios *Given / When / Then* que le client peut lire. | Les critères d'acceptation de cette séance. |
+| 2011 | **Spécification par l'exemple** (Gojko Adzic) ; **Swagger**, devenu OpenAPI, pour décrire une API avant de la coder. | Les exemples chiffrés, la documentation d'une API web. |
+| 2025 | Le *vibe coding*, puis le **SDD** pour les agents : Kiro (Amazon), Spec Kit (GitHub). | Cette séance. |
+
+Le balancier a oscillé entre deux excès : trop de documents avec la cascade, trop peu avec un agilisme mal compris.
+Le SDD d'aujourd'hui garde la leçon de l'agile : une spécification **courte**, par fonctionnalité, qui évolue avec le
+projet.
+
+### Pourquoi ça revient maintenant
+
+En février 2025, Andrej Karpathy, un des fondateurs d'OpenAI, décrit sur X ce qu'il appelle le *vibe coding* : on
+décrit ce qu'on veut, on accepte ce que l'IA produit sans lire le code, et on recommence tant que ça a l'air de
+marcher. Le terme est partout en quelques semaines ; le dictionnaire Collins en fait son mot de l'année 2025.
+
+Pour un prototype de fin de semaine, ça fonctionne. Pour un logiciel qu'on maintient, les problèmes arrivent vite : du
+code que personne n'a lu, des décisions que personne n'a prises, et aucune trace de ce qui était voulu. La réponse de
+l'industrie arrive la même année :
+
+- **juillet 2025** : Amazon lance **Kiro**, un éditeur qui transforme un prompt en exigences, en conception, puis en
+  tâches, avant d'écrire du code ;
+- **septembre 2025** : GitHub publie **Spec Kit**, en logiciel libre, compatible avec Copilot et d'autres agents.
+
+L'idée est vieille, mais trois choses ont changé avec les agents :
+
+1. **Écrire du code ne coûte presque plus rien.** Ce qui reste rare, c'est de savoir **quoi** écrire, et de vérifier
+   que c'est bien ça.
+2. **L'agent n'a pas de mémoire** (séance 1). Une spécification commitée dans le dépôt est ce qui survit d'une
+   conversation à l'autre, d'un agent à l'autre, d'un coéquipier à l'autre.
+3. **L'agent ne pose pas de questions** s'il n'y est pas obligé : il comble les trous avec le plus probable. La
+   spécification est l'endroit où les trous se voient.
+
+### Pourquoi on vous l'enseigne
+
+- **C'est ce qui ne change pas d'un outil à l'autre.** Spec Kit, Kiro ou l'outil de l'an prochain : transformer une
+  demande floue en critères vérifiables a toujours été le travail d'un développeur, et le sera encore.
+- **C'est là que votre valeur se déplace.** Si un agent écrit le code en quelques minutes, ce qu'on attend de vous en
+  stage, c'est de poser les bonnes questions au client, de découper le travail et de vérifier le résultat.
+- **C'est ce qui évite le piège le plus coûteux** : du code qui compile, qui passe ses tests, et qui répond à la
+  mauvaise question.
+
+::: warning Ce n'est pas un retour à la cascade
+Une spécification de 40 pages écrite seul pendant deux semaines a les mêmes défauts qu'en 1975. On vise une page par
+fonctionnalité, relue avec le client, modifiée dès que le besoin change. Et pour un petit changement, on s'en passe :
+c'est le sujet de la section suivante.
+:::
+
+## 2. Au feeling ou avec une spécification ?
 
 ### Ce que fait un agent avec une demande floue
 
@@ -192,7 +257,7 @@ Le code a l'air correct. Pourtant, il a répondu à des questions que **personne
 
 | | Ce que le code a décidé | Le client était-il d'accord ? |
 |---|---|---|
-| ① | `ete10` en minuscules est refusé. | Personne ne lui a demandé. |
+| ① | « ete10 » ne trouve pas « ETE10 ». | Personne ne lui a demandé. |
 | ② | Un code expire à l'heure du serveur, et un code refusé ne donne aucun message. | Personne ne lui a demandé. |
 | ③ | Les codes se cumulent. Le **même** code peut être appliqué deux fois. | Sûrement pas. |
 | ④ | Arrondi au plus proche. Le rabais s'applique sur le total, taxes comprises ou non ? | Personne ne lui a demandé. |
@@ -226,7 +291,7 @@ Pas toujours. La spécification a un coût : elle prend du temps à écrire et �
 | Vous êtes la seule personne concernée. | Un client doit approuver le résultat. |
 | Renommer une propriété, corriger un `<` en `<=`. | Un code promo, un calcul de frais, une règle de réservation. |
 
-## 2. Anatomie d'une spécification
+## 3. Anatomie d'une spécification
 
 Une spécification décrit **quoi** et **pourquoi**, jamais **comment**. Elle doit pouvoir être relue par le client :
 pas de classe, pas de table, pas de nom de méthode.
@@ -348,7 +413,7 @@ Trois règles pour en tirer quelque chose :
 - **La « réponse recommandée » de l'agent n'est qu'une hypothèse.** Elle est plausible, pas forcément juste. Si vous
   l'acceptez, elle va dans les hypothèses de la spécification, pour que le client puisse la contredire.
 
-## 3. Spec Kit : de la spécification au code
+## 4. Spec Kit : de la spécification au code
 
 [GitHub Spec Kit](https://github.com/github/spec-kit) est un outil libre qui organise ce travail en étapes. Chaque étape
 est une commande que vous lancez dans le chat de Copilot, et chaque étape produit un fichier Markdown que vous relisez
@@ -419,7 +484,7 @@ Spec Kit ne prend aucune décision à votre place, il les rend visibles. Un plan
 bâclée est un plan bâclé, bien présenté. Les fichiers de Spec Kit sont longs : la tentation de les accepter sans les
 lire est forte. C'est exactement là que les décisions passent inaperçues.
 
-## 4. Activité : les frais de retard de la bibliothèque
+## 5. Activité : les frais de retard de la bibliothèque
 
 Vous travaillez **en équipe de deux**, sur un petit projet neuf : une bibliothèque de classes C# et ses tests, sans
 interface. La responsable de la bibliothèque du cégep vous écrit :
@@ -563,7 +628,7 @@ spécification ment, et le prochain agent qui la lira refera l'ancienne règle.
 
 Poussez votre projet dans un dépôt GitHub avant de partir.
 
-## 5. Bilan
+## 6. Bilan
 
 <QuizRapide titre="Bilan de la séance" :questions="bilan" />
 
