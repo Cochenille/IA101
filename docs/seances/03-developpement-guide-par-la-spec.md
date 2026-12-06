@@ -5,85 +5,85 @@ outline: [2, 3]
 <script setup>
 const quiDecide = [
   {
-    question: "Amina (91 %) et Rosalie (82 %) ont toutes deux mis « Soutien applicatif » chez Assurances Lapointe en premier choix. Il reste une place. Qui décide laquelle l'obtient ?",
-    choix: ["La cliente", "L'équipe de développement"],
+    question: "Un client peut-il utiliser deux codes promo dans la même commande ?",
+    choix: ["Le client", "L'équipe de développement"],
     bonne: 0,
-    explication: "La moyenne ? L'ordre d'inscription ? Un tirage ? C'est une règle d'affaires qui touche des personnes. Si personne ne la tranche, l'agent choisira la moyenne, parce que c'est la suite la plus probable, et il ne vous le dira pas.",
+    explication: "Deux codes de 50 %, et l'article est gratuit. C'est une décision d'affaires, avec de l'argent en jeu. Si personne ne la tranche, l'agent en prendra une, sans le dire.",
   },
   {
-    question: "Faut-il ranger les choix dans une nouvelle table, ou dans trois colonnes de la table des étudiants ?",
-    choix: ["La cliente", "L'équipe de développement"],
+    question: "Faut-il ranger les codes promo dans une table de la base de données, ou dans un fichier JSON ?",
+    choix: ["Le client", "L'équipe de développement"],
     bonne: 1,
-    explication: "Geneviève ne verra jamais la différence. C'est une décision technique : elle va dans le plan, pas dans la spécification.",
+    explication: "Le client ne verra jamais la différence. C'est une décision technique : elle va dans le plan, pas dans la spécification.",
   },
   {
-    question: "Un étudiant n'a aucun choix compatible. Faut-il lui proposer quand même une autre offre qui lui convient ?",
-    choix: ["La cliente", "L'équipe de développement"],
+    question: "Un étudiant reprend un examen. Garde-t-on la meilleure des deux notes, ou la dernière ?",
+    choix: ["Le client", "L'équipe de développement"],
     bonne: 0,
-    explication: "Placer un étudiant dans un stage qu'il n'a pas demandé, c'est une décision sur sa session d'hiver. Elle revient à la cliente.",
+    explication: "C'est une règle du département, pas du code. Et la réponse change la note d'un étudiant.",
   },
   {
-    question: "Les choix sont-ils saisis par les étudiants eux-mêmes, dans un portail web, ou par Geneviève, dans Jumelo ?",
-    choix: ["La cliente", "L'équipe de développement"],
-    bonne: 0,
-    explication: "Et la réponse décide de la portée : un portail web pour les étudiants, c'est un tout autre projet. Une bonne spécification l'écrit dans « Hors portée ».",
-  },
-  {
-    question: "Le calcul de la proposition est-il une nouvelle classe, ou une méthode de ServiceJumelage ?",
-    choix: ["La cliente", "L'équipe de développement"],
+    question: "La moyenne est-elle calculée avec LINQ ou avec une boucle ?",
+    choix: ["Le client", "L'équipe de développement"],
     bonne: 1,
-    explication: "Décision technique. La spécification dit ce que la proposition doit donner, pas comment on la calcule.",
+    explication: "Même résultat, aucune différence pour l'utilisateur. Décision technique.",
   },
   {
-    question: "Geneviève peut-elle modifier la proposition avant de la confirmer ?",
-    choix: ["La cliente", "L'équipe de développement"],
+    question: "Une réservation de salle peut-elle être annulée la veille ? Le jour même ?",
+    choix: ["Le client", "L'équipe de développement"],
     bonne: 0,
-    explication: "C'est sa façon de travailler qui est en jeu. Et la réponse change beaucoup l'écran à construire.",
+    explication: "C'est la façon de travailler du client qui est en jeu, et la réponse change ce que l'application accepte.",
+  },
+  {
+    question: "Le calcul du rabais est-il une nouvelle classe, ou une méthode du panier ?",
+    choix: ["Le client", "L'équipe de développement"],
+    bonne: 1,
+    explication: "Décision technique. La spécification dit ce que le rabais doit donner, pas où on le calcule.",
   },
 ];
 
 const critereVerifiable = [
   {
     question: "Ce critère a-t-il sa place dans la spécification ?",
-    code: "La proposition de jumelage doit être juste pour tous les étudiants.",
+    code: "Le rabais doit être appliqué correctement.",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 1,
-    explication: "Juste selon qui ? Aucun test ne peut le vérifier. Écrivez la règle qui définit « juste » pour Geneviève, puis un scénario qui la montre.",
+    explication: "Correctement selon qui ? Aucun test ne peut le vérifier. Donnez un exemple chiffré : un panier, un code, le total attendu.",
   },
   {
     question: "Et celui-ci ?",
-    code: "Étant donné qu'Amina (91 %) et Rosalie (82 %) ont « Soutien applicatif » en premier choix et qu'il reste une place, quand Geneviève lance la proposition, alors Amina obtient la place et Rosalie reçoit son deuxième choix.",
+    code: "Étant donné un panier de 80 $ et le code ETE10 (10 %), quand le client entre ETE10, alors le total avant taxes est de 72 $.",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 0,
-    explication: "Un état de départ, une action, un résultat observable, avec de vraies données : c'est déjà un test.",
+    explication: "Un état de départ, une action, un résultat observable, avec de vraies valeurs : c'est déjà un test.",
   },
   {
     question: "Et celui-ci ?",
-    code: "L'écran de proposition doit être convivial et intuitif.",
+    code: "La page de paiement doit être conviviale et intuitive.",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 1,
-    explication: "Tout le monde est d'accord, et personne ne peut le vérifier. Dites ce que Geneviève doit pouvoir faire et voir : « pour chaque étudiant, elle voit l'offre proposée et le rang de ce choix ».",
+    explication: "Tout le monde est d'accord, et personne ne peut le vérifier. Dites ce que l'utilisateur doit pouvoir faire et voir.",
   },
   {
     question: "Et celui-ci ?",
-    code: "La proposition est calculée avec l'algorithme de Gale-Shapley.",
+    code: "Les codes promo sont gardés dans un Dictionary<string, CodePromo>.",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 2,
-    explication: "C'est un choix d'implémentation : il va dans le plan. La spécification décrit le résultat attendu. Si un autre algorithme donne ce résultat, la cliente n'y voit aucune différence.",
+    explication: "C'est un choix d'implémentation : il va dans le plan. Une spécification qui nomme des classes est déjà un plan, et le client ne peut plus la relire.",
   },
   {
     question: "Et celui-ci ?",
-    code: "Un étudiant ne peut pas inscrire deux fois la même offre dans ses choix.",
+    code: "Un code expiré est refusé avec le message « Ce code est expiré ».",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 0,
     explication: "Court, précis, et un test unitaire peut le vérifier.",
   },
   {
     question: "Et le dernier ?",
-    code: "Afficher la proposition dans un DataGrid lié à une ObservableCollection.",
+    code: "Arrondir le rabais avec Math.Round(rabais, 2, MidpointRounding.ToZero).",
     choix: ["Vérifiable", "Trop vague", "C'est du « comment »"],
     bonne: 2,
-    explication: "WPF, DataGrid, ObservableCollection : tout ça est du plan. Une spécification qui nomme des classes est déjà un plan, et elle empêche la cliente de la relire.",
+    explication: "La décision d'affaires, c'est « arrondi en faveur du client ». La façon de l'écrire en C# va dans le plan, ou dans le code.",
   },
 ];
 
@@ -102,16 +102,16 @@ const bilan = [
   {
     question: "Laquelle de ces phrases est un critère d'acceptation ?",
     choix: [
-      "Le jumelage automatique doit bien fonctionner.",
-      "Utiliser LINQ pour trier les étudiants par moyenne.",
-      "Étant donné une offre comblée, quand un étudiant l'inscrit dans ses choix, alors Jumelo refuse ce choix et explique pourquoi.",
+      "Le calcul des frais doit bien fonctionner.",
+      "Utiliser LINQ pour additionner les frais.",
+      "Étant donné un livre rendu avec 3 jours de retard, quand on calcule les frais, alors ils sont de 0,75 $.",
       "L'application doit être performante.",
     ],
     bonne: 2,
     explication: "Un état de départ, une action, un résultat qu'on peut observer : on peut en faire un test. Les autres sont vagues, ou décrivent le « comment ».",
   },
   {
-    question: "Où va la phrase « les choix sont rangés dans une table ChoixStage » ?",
+    question: "Où va la phrase « les codes promo sont rangés dans une table CodesPromo » ?",
     choix: ["Dans la spécification", "Dans le plan", "Dans la constitution", "Dans AGENTS.md"],
     bonne: 1,
     explication: "C'est une décision technique propre à cette fonctionnalité. La spécification dit quoi et pourquoi ; le plan dit comment.",
@@ -121,14 +121,14 @@ const bilan = [
     choix: [
       "Je l'accepte : l'agent a lu tout le code.",
       "Je réponds au hasard pour avancer.",
-      "Je pose la question à la cliente. La recommandation n'est qu'une hypothèse plausible.",
+      "Je pose la question au client. La recommandation n'est qu'une hypothèse plausible.",
       "Je retire la question de la spécification.",
     ],
     bonne: 2,
-    explication: "L'agent connaît le code, pas les priorités de Geneviève. Sa recommandation est la suite la plus probable, pas la bonne réponse.",
+    explication: "L'agent connaît le code, pas les priorités du client. Sa recommandation est la suite la plus probable, pas la bonne réponse.",
   },
   {
-    question: "Pendant l'implémentation, Geneviève change la règle qui départage deux étudiants. Que faites-vous en premier ?",
+    question: "Pendant l'implémentation, le client change une règle de calcul. Que faites-vous en premier ?",
     choix: [
       "Je demande à l'agent de modifier le code.",
       "Je modifie la spécification, puis le plan et les tâches touchés, puis les tests et le code.",
@@ -151,8 +151,8 @@ const bilan = [
 
 - distinguer le code « au feeling » (*vibe coding*) d'un développement **guidé par une spécification**, et savoir quand
   chacun convient ;
+- séparer les décisions **d'affaires**, qui reviennent au client, des décisions **techniques**, qui vous reviennent ;
 - rédiger une spécification : récits utilisateur, **critères d'acceptation**, cas limites, ce qui est hors portée ;
-- séparer les décisions **d'affaires**, qui reviennent à la cliente, des décisions **techniques**, qui vous reviennent ;
 - vous faire **interviewer par l'IA** pour compléter une demande floue ;
 - passer de la spécification au **plan**, puis aux **tâches**, puis au code, avec GitHub Spec Kit.
 
@@ -163,43 +163,52 @@ const bilan = [
 | 25 min | [**Au feeling ou avec une spécification ?**](#_1-au-feeling-ou-avec-une-specification) Qui prend les décisions ? |
 | 25 min | [**Anatomie d'une spécification**](#_2-anatomie-d-une-specification) : récits, critères, cas limites, hors portée. |
 | 10 min | Pause |
-| 20 min | [**Spec Kit**](#_3-spec-kit-de-la-specification-au-code) : interview, spécification, plan et tâches (démonstration). |
-| 90 min | [**Activité en équipe de deux**](#_4-activite-choix-preferes-et-jumelage-automatique) : choix préférés et jumelage automatique. |
+| 20 min | [**Spec Kit**](#_3-spec-kit-de-la-specification-au-code) : spécification, plan et tâches (démonstration). |
+| 90 min | [**Activité en équipe de deux**](#_4-activite-les-frais-de-retard-de-la-bibliotheque) : les frais de retard de la bibliothèque. |
 | 10 min | [**Bilan**](#_5-bilan) |
 
 ## 1. Au feeling ou avec une spécification ?
 
-::: tip Le fil de la séance
-À la séance 2, le plan a fait apparaître **une** décision d'affaires. La demande d'aujourd'hui en cache une dizaine.
-Si vous ne les prenez pas, l'agent les prendra pour vous, une à une, sans vous le dire. La spécification est l'endroit
-où on les écrit avant d'écrire du code.
-:::
-
-Relisez la deuxième demande du courriel de Geneviève, à la fin du README de Jumelo :
-
-> « Et l'an prochain, j'aimerais que les étudiants puissent me donner leurs trois choix préférés, puis que
-> l'application me propose un jumelage pour tout le monde d'un coup. Je ne sais pas trop comment ça devrait marcher
-> quand deux étudiants veulent la même place, on s'en reparlera. »
-
 ### Ce que fait un agent avec une demande floue
 
-Collez cette phrase dans un agent avec « implémente ça » et vous obtiendrez du code qui compile. Il aura répondu à
-toutes les questions que Geneviève n'a pas tranchées : les égalités se régleront par la moyenne, un étudiant sans choix
-compatible restera sans proposition, la proposition sera confirmée d'un bloc. Peut-être que c'est ce qu'elle veut.
-Vous le saurez quand elle verra l'écran, après des heures de travail.
+Vous travaillez sur une boutique en ligne. Le client vous écrit : « Ajoute un code promo au panier. » Vous collez la
+phrase dans un agent, et il produit ceci, qui compile :
+
+```csharp
+public decimal AppliquerCodePromo(string code)
+{
+    CodePromo? promo = _codes.FirstOrDefault(c => c.Code == code); // ①
+    if (promo == null || promo.Expiration < DateTime.Now) // ②
+    {
+        return Total;
+    }
+
+    _rabais += Total * promo.Pourcentage / 100; // ③
+    return Math.Round(Total - _rabais, 2); // ④
+}
+```
+
+Le code a l'air correct. Pourtant, il a répondu à des questions que **personne ne lui a posées** :
+
+| | Ce que le code a décidé | Le client était-il d'accord ? |
+|---|---|---|
+| ① | `ete10` en minuscules est refusé. | Personne ne lui a demandé. |
+| ② | Un code expire à l'heure du serveur, et un code refusé ne donne aucun message. | Personne ne lui a demandé. |
+| ③ | Les codes se cumulent. Le **même** code peut être appliqué deux fois. | Sûrement pas. |
+| ④ | Arrondi au plus proche. Le rabais s'applique sur le total, taxes comprises ou non ? | Personne ne lui a demandé. |
 
 C'est la même mécanique qu'à la séance 1 : devant une question ouverte, le modèle ne laisse pas de trou, il produit la
 suite **la plus probable**. Dans du code, une réponse plausible à une question d'affaires ne se remarque pas : elle
-compile, et les tests que l'agent a écrits la confirment.
+compile, et les tests que l'agent a écrits la confirment. On la découvre quand un client utilise son code trois fois.
 
 ### Deux sortes de décisions
 
 | | Décision d'affaires | Décision technique |
 |---|---|---|
-| Qui la prend | La cliente (avec vous pour l'éclairer) | L'équipe de développement |
+| Qui la prend | Le client (avec vous pour l'éclairer) | L'équipe de développement |
 | Où on l'écrit | La **spécification** | Le **plan** |
-| Comment on la reconnaît | Geneviève verrait la différence à l'écran ou dans les résultats. | Geneviève ne verrait aucune différence. |
-| Exemple | Qui obtient la dernière place ? | Une table ou trois colonnes ? |
+| Comment on la reconnaît | Le client verrait la différence à l'écran ou dans les résultats. | Le client ne verrait aucune différence. |
+| Exemple | Deux codes promo peuvent-ils se cumuler ? | Une table ou un fichier JSON ? |
 
 **Exercice : qui doit trancher ? (5 min)**
 
@@ -214,78 +223,98 @@ Pas toujours. La spécification a un coût : elle prend du temps à écrire et �
 | Vous pouvez décrire le diff en une phrase. | Il y a des règles d'affaires à trancher. |
 | Un prototype que vous allez jeter. | Une fonctionnalité qui va rester, et être modifiée. |
 | Une seule conversation suffit. | Le travail s'étale sur plusieurs conversations, plusieurs jours ou plusieurs personnes. |
-| Vous êtes la seule personne concernée. | Une cliente doit approuver le résultat. |
-| Corriger le bogue 2, renommer une propriété. | Les choix préférés et le jumelage automatique. |
-
-La séance 2 était entre les deux : une phrase de Geneviève, une seule décision, un plan suffisait.
+| Vous êtes la seule personne concernée. | Un client doit approuver le résultat. |
+| Renommer une propriété, corriger un `<` en `<=`. | Un code promo, un calcul de frais, une règle de réservation. |
 
 ## 2. Anatomie d'une spécification
 
-Une spécification décrit **quoi** et **pourquoi**, jamais **comment**. Elle doit pouvoir être relue par la cliente :
-pas de classe, pas de table, pas de WPF.
+Une spécification décrit **quoi** et **pourquoi**, jamais **comment**. Elle doit pouvoir être relue par le client :
+pas de classe, pas de table, pas de nom de méthode.
 
 | Section | Ce qu'on y écrit |
 |---|---|
 | **Récits utilisateur** | Qui veut quoi, et pourquoi. Un récit par résultat utile, par ordre de priorité. |
-| **Critères d'acceptation** | Pour chaque récit, des scénarios **Étant donné / Quand / Alors**, avec de vraies données. |
+| **Critères d'acceptation** | Pour chaque récit, des scénarios **Étant donné / Quand / Alors**, avec de vraies valeurs. |
 | **Cas limites** | Les situations rares, mais possibles : égalités, listes vides, données incohérentes. |
 | **Exigences** | Les règles, numérotées, une par ligne : EF-001, EF-002… |
 | **Hors portée** | Ce que cette fonctionnalité ne fait **pas**. C'est souvent la section qui évite le plus de travail. |
-| **Hypothèses** | Ce qu'on a supposé sans l'avoir fait confirmer. À relire avec la cliente. |
+| **Hypothèses** | Ce qu'on a supposé sans l'avoir fait confirmer. À relire avec le client. |
 | **Questions ouvertes** | Ce qui n'est pas encore tranché. Une spécification qui en contient n'est pas prête pour le plan. |
 
-### Un exemple : la fonctionnalité de la séance 2
+### Un exemple : le code promo
 
-Voici ce qu'aurait pu être la spécification des offres qui conviennent. Elle est courte parce que la fonctionnalité
-l'est.
+Voici le code promo, cette fois avec une spécification. Elle est courte parce que la fonctionnalité l'est.
 
 ```markdown
-# Spécification : les offres qui conviennent à l'étudiant choisi
+# Spécification : code promo au panier
 
-## Récit 1 — Voir les offres qui conviennent (priorité P1)
+## Récit 1 — Appliquer un code promo (priorité P1)
 
-En tant que coordonnatrice des stages, je veux voir les offres qui conviennent à l'étudiant que je choisis, afin de ne
-plus les essayer une par une.
-
-Test indépendant : dans l'écran Jumelage, choisir un étudiant et lire la liste des offres.
+En tant que client de la boutique, je veux entrer un code promo au moment de payer, afin d'obtenir le rabais annoncé
+dans l'infolettre.
 
 Scénarios d'acceptation :
 
-1. Étant donné Amina Diallo (développement, 91 %, anglais), quand Geneviève la choisit, alors « Développement .NET »
-   (Logiciels Dumont) et « Soutien applicatif » (Assurances Lapointe) sont mises en évidence, et elles seules.
-2. Étant donné Léa Morin (75 %) et l'offre de Logiciels Dumont (75 % minimum), quand Geneviève la choisit, alors cette
-   offre est mise en évidence.
-3. Étant donné l'offre « Développement Web » (Agence Web Caron), comblée, quand Geneviève choisit n'importe quel
-   étudiant, alors cette offre n'est jamais mise en évidence.
-4. Étant donné Thomas Gagnon, à qui aucune offre ne convient, quand Geneviève le choisit, alors elle lit « Aucune offre
-   ne convient à Thomas Gagnon pour l'instant ».
+1. Étant donné un panier de 80 $ et le code ETE10 (10 %), quand le client entre ETE10, alors le total avant taxes est
+   de 72 $.
+2. Étant donné un panier de 30 $ et le code ETE10, valide à partir de 50 $ d'achat, quand le client entre ETE10, alors
+   le code est refusé avec le message « Ce code s'applique à partir de 50 $ d'achat ».
+3. Étant donné le code ETE10, valide jusqu'au 31 août inclusivement, quand le client l'entre le 1er septembre, alors
+   le code est refusé avec le message « Ce code est expiré ».
+4. Étant donné un panier où ETE10 est déjà appliqué, quand le client entre le code RENTREE15, alors RENTREE15 remplace
+   ETE10.
 
 ## Cas limites
 
-- Aucun étudiant n'est choisi : toutes les offres sont affichées, aucune n'est mise en évidence.
-- Un jumelage comble une offre : elle n'est plus mise en évidence pour l'étudiant suivant.
+- Le client entre « ete10 » en minuscules : le code est accepté.
+- Le client retire un article et le panier passe sous le minimum : le code est retiré, avec un message.
 
 ## Exigences
 
-- EF-001 : Une offre convient à un étudiant quand il est compatible (profil, moyenne au moins égale au minimum, permis et
-  anglais si exigés) et qu'il reste au moins une place.
-- EF-002 : Les offres qui conviennent sont mises en évidence ; les autres restent visibles. (Décision de Geneviève.)
+- EF-001 : Un seul code promo par commande. (Décision du client)
+- EF-002 : Le rabais s'applique avant les taxes.
+- EF-003 : Le rabais est arrondi au cent, en faveur du client.
 
 ## Hors portée
 
-- Trier les offres selon les préférences de l'étudiant.
+- Créer et modifier les codes promo : le service marketing les fournit.
+
+## Hypothèses
+
+- Tous les codes sont en pourcentage, aucun en montant fixe. (À confirmer avec le client)
 ```
 
 Remarquez :
 
-- **Chaque scénario devient un test.** Le scénario 2 donne
-  `EtudiantSelectionne_MoyenneEgaleAuMinimum_OffreConvient`. Écrits avant le code, ces tests sont ceux du TDD de la
-  séance 2, et la spécification dit **lesquels** écrire.
-- **Les données sont réelles.** « Amina Diallo, 91 % » se vérifie dans l'application ; « un étudiant avec une bonne
-  moyenne », non.
-- **La décision est nommée.** EF-002 dit qui l'a prise. Le jour où quelqu'un voudra filtrer la liste, il saura qu'il
-  doit en parler à Geneviève.
-- **Aucun mot technique.** Ni ViewModel, ni LINQ, ni `ObservableCollection`. Geneviève peut la relire et la signer.
+- **Les quatre décisions cachées du code de tout à l'heure sont maintenant écrites.** Le client peut les lire, et les
+  contredire.
+- **Les valeurs sont réelles.** « Un panier de 80 $ et 10 % donnent 72 $ » se vérifie ; « un rabais correct », non.
+- **Aucun mot technique.** Ni `Dictionary`, ni `Math.Round`, ni table. Le client peut la relire et la signer.
+- **L'hypothèse est signalée.** Si le client a des codes « 5 $ de rabais », on le saura avant d'écrire le code.
+
+### Chaque scénario devient un test
+
+Un bon critère d'acceptation se traduit presque mot à mot en test. Le scénario 1 donne :
+
+```csharp
+[Fact]
+public void AppliquerCode_PanierDe80EtCodeDe10Pourcent_TotalDe72()
+{
+    // Étant donné un panier de 80 $ et le code ETE10 (10 %)
+    var ete10 = new CodePromo("ETE10", pourcentage: 10, minimum: 0m,
+                              fin: new DateOnly(2026, 8, 31));
+    var panier = new Panier(codesValides: [ete10]);
+    panier.Ajouter("Chandail", 80.00m);
+
+    // Quand le client entre ETE10
+    panier.AppliquerCode("ETE10", aujourdhui: new DateOnly(2026, 7, 15));
+
+    // Alors le total avant taxes est de 72 $
+    Assert.Equal(72.00m, panier.TotalAvantTaxes);
+}
+```
+
+Écrits **avant** le code, ces tests sont ceux du TDD de la séance 2. La spécification vous dit **lesquels** écrire.
 
 **Exercice : vérifiable ou pas ? (5 min)**
 
@@ -293,23 +322,31 @@ Remarquez :
 
 ### Se faire interviewer par l'IA
 
-Rédiger une spécification seul, c'est surtout trouver les questions. L'IA est très bonne pour ça : elle a vu des
-milliers de projets semblables et sait où ils se compliquent. Inversez les rôles : au lieu de lui demander une
-réponse, demandez-lui de **vous poser les questions**.
+Rédiger une spécification, c'est surtout trouver les questions. L'IA est très bonne pour ça : elle a vu des milliers
+de projets semblables et sait où ils se compliquent. Inversez les rôles : au lieu de lui demander une réponse,
+demandez-lui de **vous poser les questions**.
 
-> Je veux ajouter une fonctionnalité à Jumelo. Voici ce que la cliente a écrit : « … ». Avant d'écrire quoi que ce
-> soit, interviewe-moi pour bâtir la spécification. Pose une seule question à la fois, en commençant par celles qui
-> changent le plus le résultat pour la cliente. Pour chaque question, propose deux ou trois réponses possibles et leurs
+> Je veux ajouter une fonctionnalité. Voici ce que le client a écrit : « … ». Avant d'écrire quoi que ce soit,
+> interviewe-moi pour bâtir la spécification. Pose une seule question à la fois, en commençant par celles qui changent
+> le plus le résultat pour le client. Pour chaque question, propose deux ou trois réponses possibles et leurs
 > conséquences. Ne propose aucune solution technique et n'écris aucun code. Quand il ne reste plus de question
 > importante, résume les décisions prises, en liste.
 
-Ce prompt fonctionne avec n'importe quel outil. Trois règles pour en tirer quelque chose :
+Ce prompt fonctionne avec n'importe quel outil. Pour le code promo, un échange ressemble à ceci :
+
+> **IA** : Un client peut-il utiliser plusieurs codes dans la même commande ?
+> a) Non : un nouveau code remplace l'ancien. b) Oui, les rabais se cumulent. c) Oui, mais seul le meilleur s'applique.
+> Avec b), deux codes de 50 % rendent la commande gratuite. Je recommande a).
+>
+> **Vous** : Je ne sais pas, je vais le demander au client. Note-le dans les questions ouvertes. Question suivante.
+
+Trois règles pour en tirer quelque chose :
 
 - **Une question à la fois.** Dix questions d'un coup, c'est dix réponses bâclées.
-- **Une question d'affaires se pose à la cliente.** Si vous ne connaissez pas la réponse, ne l'inventez pas : notez-la
+- **Une question d'affaires se pose au client.** Si vous ne connaissez pas la réponse, ne l'inventez pas : notez-la
   dans les questions ouvertes et demandez-la.
 - **La « réponse recommandée » de l'agent n'est qu'une hypothèse.** Elle est plausible, pas forcément juste. Si vous
-  l'acceptez, elle va dans les hypothèses de la spécification, pour que la cliente puisse la contredire.
+  l'acceptez, elle va dans les hypothèses de la spécification, pour que le client puisse la contredire.
 
 ## 3. Spec Kit : de la spécification au code
 
@@ -320,7 +357,7 @@ avant de passer à la suivante.
 ```mermaid
 flowchart LR
   A[Demande floue] --> B[Spécification]
-  B -- Questions ouvertes --> C[Réponses de la cliente]
+  B -- Questions ouvertes --> C[Réponses du client]
   C --> B
   B --> D[Plan]
   D --> E[Tâches]
@@ -333,23 +370,39 @@ flowchart LR
 |---|---|---|
 | `/speckit-constitution` | `.specify/memory/constitution.md` : les principes que tout plan doit respecter. Une fois par projet. | Chaque principe est-il vérifiable ? |
 | `/speckit-specify` | `specs/001-…/spec.md` : récits, scénarios, exigences, hypothèses. | Les décisions prises à votre place, surtout dans les hypothèses. |
-| `/speckit-clarify` | Jusqu'à cinq questions, une à la fois ; les réponses sont ajoutées à la section `Clarifications` de la spec. | Les réponses viennent-elles de la cliente ? |
-| `/speckit-plan` | `plan.md`, `data-model.md`, `research.md` et d'autres : le **comment**. | La vérification de la constitution (*Constitution Check*), les classes et les tables prévues. |
-| `/speckit-tasks` | `tasks.md` : des tâches numérotées, groupées par récit, `[P]` quand elles peuvent se faire en parallèle. | Les tests viennent-ils avant le code ? |
+| `/speckit-clarify` | Jusqu'à cinq questions, une à la fois ; les réponses sont ajoutées à la section `Clarifications` de la spec. | Les réponses viennent-elles du client ? |
+| `/speckit-plan` | `plan.md`, `data-model.md`, `research.md` et d'autres : le **comment**. | La vérification de la constitution (*Constitution Check*), les classes prévues. |
+| `/speckit-tasks` | `tasks.md` : des tâches numérotées, groupées par récit. | Les tests viennent-ils avant le code ? |
 | `/speckit-analyze` | Un rapport, sans rien modifier : ce qui se contredit entre la spec, le plan et les tâches. Facultatif. | Les incohérences signalées. |
-| `/speckit-implement` | Le code, en suivant `tasks.md`. | Le diff, les tests, l'application. |
+| `/speckit-implement` | Le code, en suivant `tasks.md`. | Le diff, les tests. |
 
 Dans des tutoriels plus anciens, vous verrez `/speckit.specify`, avec un point, et l'option `--ai` : c'est le même
 outil, dans une version antérieure.
+
+### À quoi ressemblent les tâches
+
+Pour le code promo, un extrait de `tasks.md` ressemblerait à ceci :
+
+```markdown
+## Phase 3: User Story 1 - Appliquer un code promo (Priority: P1)
+
+- [ ] T004 [P] [US1] Tests de AppliquerCode (rabais, minimum, expiration) dans Boutique.Tests/PanierTests.cs
+- [ ] T005 [P] [US1] Classe CodePromo dans Boutique/CodePromo.cs
+- [ ] T006 [US1] Méthode Panier.AppliquerCode dans Boutique/Panier.cs (fait passer T004)
+```
+
+`T004` est le numéro de la tâche, `[US1]` le récit auquel elle appartient, et `[P]` signale une tâche qui peut se faire
+**en parallèle** d'une autre : elle touche d'autres fichiers et ne dépend d'aucune tâche pas encore faite. Chaque
+tâche est assez petite pour être relue d'un coup d'œil.
 
 ::: info Spec Kit est fait de skills
 Dans Copilot, chaque commande est un **skill** installé dans `.github/skills/speckit-…/SKILL.md`. Vous écrirez les
 vôtres à la séance 4. Ouvrez-en un : ce sont des instructions en Markdown, rien de plus.
 :::
 
-### La constitution et AGENTS.md
+### La constitution et le fichier d'instructions
 
-Vous avez déjà un `AGENTS.md`. La constitution ne le remplace pas : les deux n'ont pas le même rôle.
+La constitution ressemble au fichier d'instructions (`AGENTS.md`) vu à la séance 2, mais elle n'a pas le même rôle.
 
 | | `AGENTS.md` | Constitution |
 |---|---|---|
@@ -366,160 +419,149 @@ Spec Kit ne prend aucune décision à votre place, il les rend visibles. Un plan
 bâclée est un plan bâclé, bien présenté. Les fichiers de Spec Kit sont longs : la tentation de les accepter sans les
 lire est forte. C'est exactement là que les décisions passent inaperçues.
 
-## 4. Activité : choix préférés et jumelage automatique
+## 4. Activité : les frais de retard de la bibliothèque
 
-Vous travaillez **en équipe de deux**, dans le dépôt Jumelo de l'un de vous deux. Ajoutez l'autre comme collaborateur
-(**Settings** › **Collaborators**) pour qu'il puisse pousser.
+Vous travaillez **en équipe de deux**, sur un petit projet neuf : une bibliothèque de classes C# et ses tests, sans
+interface. La responsable de la bibliothèque du cégep vous écrit :
 
-**L'enseignant joue Geneviève.** Les questions d'affaires, posez-les-lui : il répondra comme la cliente, avec ses
-hésitations.
+> « Le système devrait calculer les frais de retard tout seul. En gros, c'est 25 cents par jour, mais il y a des
+> exceptions, je vous expliquerai. Et les portables, c'est pas pareil. »
 
-### Étape 1 : installer Spec Kit dans le dépôt (10 min)
+**L'enseignant joue la responsable.** Les questions d'affaires, posez-les-lui : elle répondra comme une vraie cliente,
+avec ses hésitations.
 
-Spec Kit est installé sur votre poste (voir l'accueil du site). Vérifiez-le, puis ajoutez-le au dépôt, sur `main`,
-après avoir tout commité :
+### Étape 1 : créer le projet et installer Spec Kit (10 min)
+
+Spec Kit est installé sur votre poste (voir l'accueil du site). Dans un terminal, créez le projet :
 
 ```powershell
 specify version
-git switch main
-git status
-specify init --here --force --integration copilot --script ps
+mkdir FraisRetard
+cd FraisRetard
+git init
+dotnet new gitignore
+dotnet new sln
+dotnet new classlib -o FraisRetard
+dotnet new xunit -o FraisRetard.Tests
+dotnet sln add FraisRetard FraisRetard.Tests
+dotnet add FraisRetard.Tests reference FraisRetard
+dotnet test
+git add -A
+git commit -m "Projet de départ"
 ```
 
-`--force` confirme l'installation dans un dossier qui n'est pas vide. Regardez ce qui a été ajouté (`git status`),
-puis commitez et créez la branche de la fonctionnalité :
+Ajoutez ensuite Spec Kit, puis commitez :
 
 ```powershell
+specify init --here --force --integration copilot --script ps
 git add -A
 git commit -m "Ajouter Spec Kit"
-git switch -c choix-preferes
 ```
 
-Dans VS Code, ouvrez une **nouvelle conversation** en mode **Agent** et tapez `/speckit` : les commandes doivent
-apparaître dans la liste.
+`--force` confirme l'installation dans un dossier qui n'est pas vide. Ouvrez le dossier dans VS Code (`code .`),
+ouvrez une **nouvelle conversation** en mode **Agent** et tapez `/speckit` : les commandes doivent apparaître dans la
+liste.
 
 ### Étape 2 : la constitution (10 min)
 
 Lancez `/speckit-constitution` en donnant vos principes. Par exemple :
 
-> /speckit-constitution Jumelo est une application WPF en .NET 10. Principes : MVVM strict avec nos classes maison,
-> sans code dans le code-behind ni règle d'affaires dans un ViewModel ; les règles d'affaires sont dans Model et
-> testées sans base de données ; chaque comportement est couvert par un test écrit avant le code et vu en échec ;
-> aucun nouveau paquet NuGet sans justification dans le plan ; la solution la plus simple qui respecte la
-> spécification. Les documents de spécification sont rédigés en français. Garde le fichier court.
+> /speckit-constitution Bibliothèque de classes C# en .NET 10, testée avec xUnit. Principes : chaque règle de calcul est
+> couverte par un test écrit avant le code et vu en échec ; le code n'utilise jamais DateTime.Now, la date est toujours
+> un paramètre ; aucun paquet NuGet ajouté ; la solution la plus simple qui respecte la spécification ; dotnet test
+> doit réussir avant qu'une tâche soit terminée. Les documents de spécification sont rédigés en français. Garde le
+> fichier court.
 
-Relisez `.specify/memory/constitution.md`. Retirez ce que vous n'avez pas demandé, vérifiez qu'il ne contredit pas
-votre `AGENTS.md`, et commitez.
+Relisez `.specify/memory/constitution.md`. Retirez ce que vous n'avez pas demandé, puis commitez.
 
-### Étape 3 : la spécification (20 min)
+### Étape 3 : la spécification (15 min)
 
-Lancez `/speckit-specify` avec la demande de Geneviève. Donnez le **quoi** et le **pourquoi**, rien sur le comment :
+Lancez `/speckit-specify` avec la demande de la responsable, telle quelle, et ce qu'elle veut obtenir :
 
-> /speckit-specify La coordonnatrice des stages veut que chaque étudiant sans stage puisse donner jusqu'à trois offres
-> préférées, par ordre de préférence, puis que Jumelo lui propose d'un coup un jumelage pour tous les étudiants. Elle
-> veut réviser la proposition avant de la confirmer. Voici son courriel : « … ».
+> /speckit-specify La responsable de la bibliothèque veut que le système calcule les frais de retard d'un document
+> rendu en retard. Voici son message : « … ».
 
-L'agent crée `specs/001-…/spec.md`. Lisez-le **en entier**, crayon à la main, et cherchez :
+L'agent crée `specs/001-…/spec.md`. Lisez-le **en entier** et cherchez :
 
 - les marqueurs `[NEEDS CLARIFICATION]` : les questions que l'agent a vues ;
 - la section des **hypothèses** (*Assumptions*) : les décisions que l'agent a prises **sans vous les poser**. Pour
-  chacune : est-ce une décision d'affaires ? Si oui, elle doit être confirmée par Geneviève ;
-- tout mot technique (classe, table, écran WPF) : il n'a rien à faire là.
+  chacune : est-ce une décision d'affaires ? Si oui, elle doit être confirmée par la responsable ;
+- tout mot technique (classe, méthode, type) : il n'a rien à faire là.
 
-Les décisions que votre spécification doit trancher, au minimum :
+Votre spécification doit trancher au minimum ces questions :
 
-- Qui saisit les choix : les étudiants, ou Geneviève ? (Et donc, qu'est-ce qui est hors portée ?)
-- Un choix sur une offre incompatible ou comblée est-il refusé à la saisie, ou ignoré au moment de la proposition ?
-- Deux étudiants veulent la dernière place : qui l'obtient ?
-- Un étudiant dont aucun choix ne peut être satisfait : que montre la proposition ?
-- Les étudiants qui ont déjà un stage, et ceux qui n'ont donné aucun choix ?
-- Geneviève peut-elle modifier la proposition avant de la confirmer ? Relancer le calcul ?
+- Les fins de semaine et les jours où la bibliothèque est fermée comptent-ils ?
+- Y a-t-il un délai de grâce ? Un maximum de frais par document ?
+- Les portables : par jour, par heure ? Combien ?
+- Tout le monde paie-t-il ? Le personnel ? Les étudiants ?
+- Que vaut un document rendu en avance, ou le jour même ?
 
-### Étape 4 : clarifier avec la cliente (20 min)
+### Étape 4 : clarifier avec la responsable (15 min)
 
 Lancez `/speckit-clarify`. L'agent pose au plus cinq questions, une à la fois, souvent avec une réponse recommandée.
 
 - Une question **technique** : répondez vous-mêmes.
-- Une question **d'affaires** : levez la main, et posez-la à Geneviève. Ne prenez pas la recommandation de l'agent sans
-  la lui soumettre.
+- Une question **d'affaires** : levez la main et posez-la à la responsable. Ne prenez pas la recommandation de l'agent
+  sans la lui soumettre.
 
-Ce cas tiré des données de départ vous servira. Il ne reste qu'**une** place à l'offre « Soutien technique et parc
-informatique » du cégep, et deux à « Technicien réseau en entreprise » chez Technologies Simard, qui exige un permis.
-
-| Étudiant | Moyenne | Exigences | 1er choix | 2e choix |
-|---|---|---|---|---|
-| Gabriel Ouellet | 90 % | permis | Soutien technique (cégep) | Technicien réseau (Simard) |
-| Félix Tremblay | 72 % | permis | Soutien technique (cégep) | Technicien réseau (Simard) |
-| William Pelletier | 77 % | ni permis ni anglais | Soutien technique (cégep) | — |
-
-Si la meilleure moyenne passe en premier, Gabriel obtient le cégep, et William, qui n'est compatible avec aucune autre
-offre, reste sans stage. Pourtant, il existe une proposition qui place les trois. Que veut Geneviève ? Le scénario,
-avec sa réponse, doit être dans votre spécification.
-
-Quand les réponses sont dans la section `Clarifications`, vérifiez que le reste de la spécification a été mis à jour
-en conséquence, puis commitez.
+Pour chaque règle obtenue, ajoutez un scénario chiffré : « Étant donné un livre rendu avec 3 jours de retard, quand on
+calcule les frais, alors ils sont de … ». Quand les réponses sont dans la section `Clarifications`, vérifiez que le
+reste de la spécification a été mis à jour en conséquence, puis commitez.
 
 ### Étape 5 : révision par une autre équipe (10 min)
 
 Changez de poste avec une autre équipe pour 10 minutes. Lisez leur spécification et écrivez vos remarques dans un
 fichier `revision.md`, dans leur dossier `specs/001-…/` :
 
-- Chaque scénario d'acceptation peut-il devenir un test ? Lequel ne le pourrait pas ?
-- Les six décisions de l'étape 3 sont-elles écrites ? Laquelle manque ?
+- Chaque scénario peut-il devenir un test ? Lequel ne le pourrait pas ?
+- Les questions de l'étape 3 sont-elles toutes tranchées ? Laquelle manque ?
 - Reste-t-il un mot technique ?
 - Qu'est-ce qui est hors portée ? Est-ce dit ?
 
+Comparez aussi leurs règles aux vôtres : si elles diffèrent, l'une des deux équipes a pris une décision sans la
+responsable.
+
 De retour à votre poste, corrigez votre spécification à partir de leurs remarques et commitez le tout.
 
-### Étape 6 : le plan et les tâches (20 min)
+### Étape 6 : le plan et les tâches (10 min)
 
 Lancez `/speckit-plan`. C'est maintenant que vous donnez le **comment** :
 
-> /speckit-plan WPF en .NET 10 avec nos classes MVVM maison, EF Core avec SQLite, tests xUnit et Moq. Le calcul de la
-> proposition est dans Model, testable sans base de données, et réutilise VerificateurCompatibilite. La confirmation
-> passe par ServiceJumelage, pour que les règles existantes s'appliquent.
+> /speckit-plan C# .NET 10, bibliothèque de classes FraisRetard, tests xUnit dans FraisRetard.Tests. Aucune interface,
+> aucune base de données. Les jours de fermeture de la bibliothèque sont fournis en paramètre.
 
-Relisez `plan.md` et `data-model.md` :
+Relisez `plan.md` :
 
-- La vérification de la constitution (*Constitution Check*) est-elle réussie ? Si un principe est violé, le plan dit-il
-  pourquoi ?
-- Les nouvelles classes et tables vous semblent-elles nécessaires ? Le plan ajoute-t-il un paquet ?
-- Le plan respecte-t-il **toutes** les décisions de la spécification ? Cherchez celle de William.
+- La vérification de la constitution (*Constitution Check*) est-elle réussie ?
+- Les classes prévues vous semblent-elles nécessaires ? Le plan ajoute-t-il un paquet ?
+- Le plan respecte-t-il **toutes** les décisions de la spécification ?
 
 Lancez ensuite `/speckit-tasks`, puis lisez `tasks.md`. Si vous n'y voyez aucune tâche de test, ou si les tests
-viennent après le code, votre constitution n'a pas fait son travail : corrigez-la, puis régénérez les tâches.
-`/speckit-analyze` peut vous signaler les incohérences entre les trois fichiers. Commitez.
+viennent après le code, votre constitution n'a pas fait son travail : corrigez-la, puis régénérez les tâches. Commitez.
 
-::: tip Une nouvelle table dans la base
-Jumelo crée sa base avec `EnsureCreated`, qui ne modifie jamais une base qui existe déjà. Après un changement du
-modèle, fermez l'application et supprimez le fichier `.db` indiqué dans `Jumelo/appsettings.json` : il sera recréé au
-prochain lancement.
+### Étape 7 : implémenter, tâche par tâche (20 min)
+
+Ne lancez pas `/speckit-implement` sur tout `tasks.md` d'un coup : vous obtiendriez beaucoup de code à relire en une
+fois. Avancez par petits groupes de tâches :
+
+> /speckit-implement Seulement les tâches T001 à T004, puis arrête-toi.
+
+Après chaque groupe : `dotnet test`, relecture du diff, puis un commit. Si les tests ont été commités avant le code,
+vérifiez que l'agent ne les a pas modifiés pour les faire passer :
+
+```powershell
+git diff HEAD -- FraisRetard.Tests
+```
+
+Avant de commiter le code, cette commande ne doit rien afficher.
+
+::: warning Le besoin change
+Vers la fin de l'activité, la responsable vous enverra une nouvelle règle. Ne demandez pas à l'agent de modifier le
+code. Modifiez **d'abord** la spécification, puis le plan et les tâches touchés, puis les tests, puis le code. Sinon, la
+spécification ment, et le prochain agent qui la lira refera l'ancienne règle.
 :::
 
-### Étape 7 : implémenter, tâche par tâche (après la séance)
-
-Ne lancez pas `/speckit-implement` sur tout `tasks.md` d'un coup : vous obtiendriez des centaines de lignes à relire en
-une fois. Avancez par phase, ou par quelques tâches :
-
-> /speckit-implement Seulement les tâches T001 à T005, puis arrête-toi.
-
-Après chaque groupe de tâches : `dotnet test`, relecture du diff, `git diff HEAD -- Jumelo.Tests` si les tests avaient
-été commités avant, puis un commit. Cochez les tâches faites dans `tasks.md` si l'agent ne l'a pas fait.
-
-::: warning Si le besoin change
-Geneviève change d'avis en cours de route ? Ne demandez pas à l'agent de modifier le code. Modifiez **d'abord** la
-spécification, puis le plan et les tâches touchés, puis les tests, puis le code. Sinon, la spécification ment, et le
-prochain agent qui la lira refera l'ancienne règle.
-:::
-
-### Étape 8 : pull request
-
-Ouvrez une pull request vers `main`. Dans la description, donnez le lien vers votre `spec.md`. Dans la section
-« Utilisation de l'IA », notez au moins **une hypothèse de l'agent que vous avez rejetée** et la décision de Geneviève
-qui l'a remplacée.
-
-À terminer avant la séance 4 : la spécification, le plan et les tâches, et au moins le **premier récit utilisateur**
-implémenté.
+Poussez votre projet dans un dépôt GitHub avant de partir.
 
 ## 5. Bilan
 
@@ -529,14 +571,14 @@ implémenté.
 
 - Une spécification oblige à prendre les décisions d'affaires. Sans elle, l'IA les prend à votre place, sans vous le
   dire, et le code compile quand même.
-- Une décision d'affaires revient à la cliente ; une décision technique, à l'équipe. La première va dans la
+- Une décision d'affaires revient au client ; une décision technique, à l'équipe. La première va dans la
   spécification, la seconde dans le plan.
-- La spécification dit **quoi** et **pourquoi**, jamais **comment**. La cliente doit pouvoir la relire.
+- La spécification dit **quoi** et **pourquoi**, jamais **comment**. Le client doit pouvoir la relire.
 - Un critère d'acceptation est vérifiable : on peut en faire un test. Étant donné, quand, alors, avec de vraies
-  données.
+  valeurs.
 - L'IA est meilleure pour poser les questions que pour répondre aux questions d'affaires. Sa réponse recommandée est
   une hypothèse.
 - Spécification, plan, tâches, code : chaque étape se relit avant la suivante, parce qu'une erreur coûte plus cher à
   chaque étape.
-- La spécification est le contrat entre la cliente, vous et l'agent. Quand le besoin change, on modifie la spécification
+- La spécification est le contrat entre le client, vous et l'agent. Quand le besoin change, on modifie la spécification
   d'abord.

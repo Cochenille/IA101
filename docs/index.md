@@ -26,10 +26,6 @@ hero:
     subtitle="À faire de votre côté avant lundi."
     :steps="[
       {
-        title: 'Terminer la pull request de la séance 2',
-        description: 'Les offres qui conviennent, fusionnées dans main, pipeline vert.'
-      },
-      {
         title: 'Installer uv, puis GitHub Spec Kit',
         description: 'Dans un terminal : winget install astral-sh.uv, puis, dans un nouveau terminal, uv tool install specify-cli. Vérifiez avec specify version.',
         links: [
@@ -51,8 +47,8 @@ hero:
         ]
       },
       {
-        title: 'Choix préférés et jumelage automatique, en équipe de deux',
-        description: 'Spécification, plan, tâches et premier récit implémenté avant la séance 4.'
+        title: 'Les frais de retard de la bibliothèque, en équipe de deux',
+        description: 'De la spécification au code, avec Spec Kit.'
       }
     ]"
   />
