@@ -160,30 +160,20 @@ const bilan = [
 
 | Durée | Activité |
 |---|---|
-| 10 min | [**Retour sur la séance 2**](#_1-retour-sur-la-seance-2) |
-| 25 min | [**Au feeling ou avec une spécification ?**](#_2-au-feeling-ou-avec-une-specification) Qui prend les décisions ? |
-| 25 min | [**Anatomie d'une spécification**](#_3-anatomie-d-une-specification) : récits, critères, cas limites, hors portée. |
+| 25 min | [**Au feeling ou avec une spécification ?**](#_1-au-feeling-ou-avec-une-specification) Qui prend les décisions ? |
+| 25 min | [**Anatomie d'une spécification**](#_2-anatomie-d-une-specification) : récits, critères, cas limites, hors portée. |
 | 10 min | Pause |
-| 20 min | [**Spec Kit**](#_4-spec-kit-de-la-specification-au-code) : interview, spécification, plan et tâches (démonstration). |
-| 80 min | [**Activité en équipe de deux**](#_5-activite-choix-preferes-et-jumelage-automatique) : choix préférés et jumelage automatique. |
-| 10 min | [**Bilan**](#_6-bilan) |
+| 20 min | [**Spec Kit**](#_3-spec-kit-de-la-specification-au-code) : interview, spécification, plan et tâches (démonstration). |
+| 90 min | [**Activité en équipe de deux**](#_4-activite-choix-preferes-et-jumelage-automatique) : choix préférés et jumelage automatique. |
+| 10 min | [**Bilan**](#_5-bilan) |
 
-## 1. Retour sur la séance 2
-
-Ouvrez votre pull request « les offres qui conviennent ».
-
-- Avez-vous **filtré** la liste, ou **mis en évidence** les offres qui conviennent ? Qui a pris cette décision : vous,
-  votre coéquipier, l'agent ?
-- Votre voisin a-t-il pris la même ? Si Geneviève avait voulu l'autre, combien de fichiers faudrait-il changer ?
-- Quand aucune offre ne convient à Thomas Gagnon, que dit votre écran ? Qui a écrit ce message ?
+## 1. Au feeling ou avec une spécification ?
 
 ::: tip Le fil de la séance
 À la séance 2, le plan a fait apparaître **une** décision d'affaires. La demande d'aujourd'hui en cache une dizaine.
 Si vous ne les prenez pas, l'agent les prendra pour vous, une à une, sans vous le dire. La spécification est l'endroit
 où on les écrit avant d'écrire du code.
 :::
-
-## 2. Au feeling ou avec une spécification ?
 
 Relisez la deuxième demande du courriel de Geneviève, à la fin du README de Jumelo :
 
@@ -229,7 +219,7 @@ Pas toujours. La spécification a un coût : elle prend du temps à écrire et �
 
 La séance 2 était entre les deux : une phrase de Geneviève, une seule décision, un plan suffisait.
 
-## 3. Anatomie d'une spécification
+## 2. Anatomie d'une spécification
 
 Une spécification décrit **quoi** et **pourquoi**, jamais **comment**. Elle doit pouvoir être relue par la cliente :
 pas de classe, pas de table, pas de WPF.
@@ -321,7 +311,7 @@ Ce prompt fonctionne avec n'importe quel outil. Trois règles pour en tirer quel
 - **La « réponse recommandée » de l'agent n'est qu'une hypothèse.** Elle est plausible, pas forcément juste. Si vous
   l'acceptez, elle va dans les hypothèses de la spécification, pour que la cliente puisse la contredire.
 
-## 4. Spec Kit : de la spécification au code
+## 3. Spec Kit : de la spécification au code
 
 [GitHub Spec Kit](https://github.com/github/spec-kit) est un outil libre qui organise ce travail en étapes. Chaque étape
 est une commande que vous lancez dans le chat de Copilot, et chaque étape produit un fichier Markdown que vous relisez
@@ -376,7 +366,7 @@ Spec Kit ne prend aucune décision à votre place, il les rend visibles. Un plan
 bâclée est un plan bâclé, bien présenté. Les fichiers de Spec Kit sont longs : la tentation de les accepter sans les
 lire est forte. C'est exactement là que les décisions passent inaperçues.
 
-## 5. Activité : choix préférés et jumelage automatique
+## 4. Activité : choix préférés et jumelage automatique
 
 Vous travaillez **en équipe de deux**, dans le dépôt Jumelo de l'un de vous deux. Ajoutez l'autre comme collaborateur
 (**Settings** › **Collaborators**) pour qu'il puisse pousser.
@@ -421,7 +411,7 @@ Lancez `/speckit-constitution` en donnant vos principes. Par exemple :
 Relisez `.specify/memory/constitution.md`. Retirez ce que vous n'avez pas demandé, vérifiez qu'il ne contredit pas
 votre `AGENTS.md`, et commitez.
 
-### Étape 3 : la spécification (15 min)
+### Étape 3 : la spécification (20 min)
 
 Lancez `/speckit-specify` avec la demande de Geneviève. Donnez le **quoi** et le **pourquoi**, rien sur le comment :
 
@@ -445,7 +435,7 @@ Les décisions que votre spécification doit trancher, au minimum :
 - Les étudiants qui ont déjà un stage, et ceux qui n'ont donné aucun choix ?
 - Geneviève peut-elle modifier la proposition avant de la confirmer ? Relancer le calcul ?
 
-### Étape 4 : clarifier avec la cliente (15 min)
+### Étape 4 : clarifier avec la cliente (20 min)
 
 Lancez `/speckit-clarify`. L'agent pose au plus cinq questions, une à la fois, souvent avec une réponse recommandée.
 
@@ -531,7 +521,7 @@ qui l'a remplacée.
 À terminer avant la séance 4 : la spécification, le plan et les tâches, et au moins le **premier récit utilisateur**
 implémenté.
 
-## 6. Bilan
+## 5. Bilan
 
 <QuizRapide titre="Bilan de la séance" :questions="bilan" />
 
