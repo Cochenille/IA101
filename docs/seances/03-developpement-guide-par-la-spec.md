@@ -495,12 +495,29 @@ interface. La responsable de la bibliothèque du cégep vous écrit :
 **L'enseignant joue la responsable.** Les questions d'affaires, posez-les-lui : elle répondra comme une vraie cliente,
 avec ses hésitations.
 
-### Étape 1 : créer le projet et installer Spec Kit (10 min)
+### Étape 1 : installer Spec Kit (5 min)
 
-Spec Kit est installé sur votre poste (voir l'accueil du site). Dans un terminal, créez le projet :
+Spec Kit s'installe avec **uv**, un gestionnaire d'outils Python. Dans un terminal :
 
 ```powershell
+winget install astral-sh.uv
+```
+
+Fermez le terminal et ouvrez-en un nouveau, pour qu'il trouve la commande `uv`. Installez ensuite Spec Kit et
+vérifiez qu'il répond :
+
+```powershell
+uv tool install specify-cli
 specify version
+```
+
+Si `specify version` affiche un numéro de version, Spec Kit est prêt.
+
+### Étape 2 : créer le projet et y ajouter Spec Kit (10 min)
+
+Dans le dossier où vous rangez vos projets, créez le projet :
+
+```powershell
 mkdir FraisRetard
 cd FraisRetard
 git init
@@ -527,7 +544,7 @@ git commit -m "Ajouter Spec Kit"
 ouvrez une **nouvelle conversation** en mode **Agent** et tapez `/speckit` : les commandes doivent apparaître dans la
 liste.
 
-### Étape 2 : la constitution (10 min)
+### Étape 3 : la constitution (10 min)
 
 Lancez `/speckit-constitution` en donnant vos principes. Par exemple :
 
@@ -539,7 +556,7 @@ Lancez `/speckit-constitution` en donnant vos principes. Par exemple :
 
 Relisez `.specify/memory/constitution.md`. Retirez ce que vous n'avez pas demandé, puis commitez.
 
-### Étape 3 : la spécification (15 min)
+### Étape 4 : la spécification (15 min)
 
 Lancez `/speckit-specify` avec la demande de la responsable, telle quelle, et ce qu'elle veut obtenir :
 
@@ -561,7 +578,7 @@ Votre spécification doit trancher au minimum ces questions :
 - Tout le monde paie-t-il ? Le personnel ? Les étudiants ?
 - Que vaut un document rendu en avance, ou le jour même ?
 
-### Étape 4 : clarifier avec la responsable (15 min)
+### Étape 5 : clarifier avec la responsable (15 min)
 
 Lancez `/speckit-clarify`. L'agent pose au plus cinq questions, une à la fois, souvent avec une réponse recommandée.
 
@@ -573,13 +590,13 @@ Pour chaque règle obtenue, ajoutez un scénario chiffré : « Étant donné un 
 calcule les frais, alors ils sont de … ». Quand les réponses sont dans la section `Clarifications`, vérifiez que le
 reste de la spécification a été mis à jour en conséquence, puis commitez.
 
-### Étape 5 : révision par une autre équipe (10 min)
+### Étape 6 : révision par une autre équipe (10 min)
 
 Changez de poste avec une autre équipe pour 10 minutes. Lisez leur spécification et écrivez vos remarques dans un
 fichier `revision.md`, dans leur dossier `specs/001-…/` :
 
 - Chaque scénario peut-il devenir un test ? Lequel ne le pourrait pas ?
-- Les questions de l'étape 3 sont-elles toutes tranchées ? Laquelle manque ?
+- Les questions de l'étape 4 sont-elles toutes tranchées ? Laquelle manque ?
 - Reste-t-il un mot technique ?
 - Qu'est-ce qui est hors portée ? Est-ce dit ?
 
@@ -588,7 +605,7 @@ responsable.
 
 De retour à votre poste, corrigez votre spécification à partir de leurs remarques et commitez le tout.
 
-### Étape 6 : le plan et les tâches (10 min)
+### Étape 7 : le plan et les tâches (10 min)
 
 Lancez `/speckit-plan`. C'est maintenant que vous donnez le **comment** :
 
@@ -604,7 +621,7 @@ Relisez `plan.md` :
 Lancez ensuite `/speckit-tasks`, puis lisez `tasks.md`. Si vous n'y voyez aucune tâche de test, ou si les tests
 viennent après le code, votre constitution n'a pas fait son travail : corrigez-la, puis régénérez les tâches. Commitez.
 
-### Étape 7 : implémenter, tâche par tâche (20 min)
+### Étape 8 : implémenter, tâche par tâche (15 min)
 
 Ne lancez pas `/speckit-implement` sur tout `tasks.md` d'un coup : vous obtiendriez beaucoup de code à relire en une
 fois. Avancez par petits groupes de tâches :

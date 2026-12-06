@@ -22,20 +22,6 @@ hero:
 </div>
 <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
   <WeeklyTodo
-    title="Avant la séance"
-    subtitle="À faire de votre côté avant lundi."
-    :steps="[
-      {
-        title: 'Installer uv, puis GitHub Spec Kit',
-        description: 'Dans un terminal : winget install astral-sh.uv, puis, dans un nouveau terminal, uv tool install specify-cli. Vérifiez avec specify version.',
-        links: [
-          { text: 'Spec Kit sur GitHub', href: 'https://github.com/github/spec-kit', variant: 'secondary' }
-        ]
-      }
-    ]"
-  />
-
-  <WeeklyTodo
     title="En classe"
     subtitle="Activités réalisées pendant la séance."
     :steps="[
