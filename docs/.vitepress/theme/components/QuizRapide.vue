@@ -74,6 +74,9 @@ const fini = computed(() => reponses.value.every((r) => r !== null));
   background: var(--vp-c-brand-1);
   color: var(--vp-c-white);
   font-size: 12px;
+  /* Sans ceci, le chiffre hérite du line-height des paragraphes de VitePress
+     (28 px dans une pastille de 22 px) et se retrouve collé au bas du cercle. */
+  line-height: 1;
   font-weight: 700;
   margin-right: 8px;
 }

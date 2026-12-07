@@ -36,6 +36,15 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Mermaid met ses étiquettes dans des <p>. VitePress donne aux paragraphes un
+   line-height de 28 px, mais Mermaid mesure les étiquettes hors de la page
+   (où le line-height vaut 1.5) pour calculer la taille des boîtes : le texte
+   rendu est plus haut que la boîte prévue et se fait couper. */
+.vp-doc .mermaid p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 /* Illustration à côté d'un texte (pages de séances) */
 .illustration {
   display: flex;
