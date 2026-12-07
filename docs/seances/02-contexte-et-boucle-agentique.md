@@ -5,66 +5,66 @@ outline: [2, 3]
 <script setup>
 const garderOuRetirer = [
   {
-    question: "Cette ligne a-t-elle sa place dans le fichier d'instructions de Jumelo ?",
+    question: "Cette ligne a-t-elle sa place dans le fichier d'instructions ?",
     code: "Tu es un développeur C# senior, rigoureux et méticuleux.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 2,
-    explication: "Le rôle ne dit rien de votre projet. Ce qui change le résultat, c'est ce que l'agent voit et ce qu'il peut vérifier, pas le personnage qu'on lui attribue. Si vous voulez de la rigueur, donnez-lui une commande à lancer.",
+    explication: "Le rôle ne dit rien de votre code. Ce qui change le résultat, c'est ce que l'agent voit et ce qu'il peut vérifier, pas le personnage qu'on lui attribue. Si vous voulez de la rigueur, donnez-lui une commande à lancer.",
   },
   {
     question: "Et celle-ci ?",
-    code: "Ne modifie jamais un test existant.",
+    code: "Ne modifie jamais une vérification existante.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 1,
-    explication: "L'intention est bonne, la règle est fausse : un test doit parfois changer, quand l'exigence change. Écrite comme ça, elle finira par vous gêner. Dites plutôt : « Ne modifie pas un test pour le faire passer. Si tu crois qu'un test est faux, arrête-toi et explique pourquoi. »",
+    explication: "L'intention est bonne, la règle est fausse : une vérification doit parfois changer, quand la règle d'affaires change. Écrite comme ça, elle finira par vous gêner. Dites plutôt : « Ne modifie pas une vérification pour la faire passer. Si tu crois qu'une vérification est fausse, arrête-toi et explique pourquoi. »",
   },
   {
     question: "Et celle-ci ?",
-    code: "Ce projet utilise .NET 10, C# 13 et Entity Framework Core.",
+    code: "Ce programme est écrit en C# et s'exécute avec .NET 10.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 2,
-    explication: "C'est écrit dans le .csproj et dans global.json, que l'agent lit en deux secondes. Une ligne qui répète ce que le code dit déjà coûte des tokens à chaque requête sans rien changer à son comportement.",
+    explication: "L'agent l'a sous les yeux dès qu'il ouvre le fichier. Une ligne qui répète ce que le code dit déjà coûte des tokens à chaque requête sans rien changer à son comportement.",
   },
   {
     question: "Et celle-ci ?",
-    code: "Assure-toi que le code compile et que les tests passent avant de dire que tu as terminé.",
+    code: "Assure-toi que tout fonctionne avant de dire que tu as terminé.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 1,
-    explication: "La bonne idée, mais rien à exécuter : « assure-toi » n'est pas une commande. Donnez les commandes exactes et le seuil de réussite : « Avant de dire que tu as terminé, lance dotnet build puis dotnet test. Les deux doivent réussir, sans avertissement. »",
+    explication: "La bonne idée, mais rien à exécuter : « assure-toi » n'est pas une commande. Donnez la commande exacte et le seuil de réussite : « Avant de dire que tu as terminé, lance dotnet run paie.cs. Toutes les lignes doivent afficher RÉUSSI. »",
   },
   {
     question: "Et celle-ci ?",
-    code: "Le tableau de bord contient du code-behind hérité. Ne l'imite pas. Ne le réécris pas non plus sans qu'on te le demande.",
+    code: "Rapport() est repris d'un ancien script. Ne l'imite pas. Ne le réécris pas non plus sans qu'on te le demande.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 0,
-    explication: "Deux phrases, deux dérapages évités : l'imitation de la dette qu'il a sous les yeux, et le grand ménage de 40 fichiers que personne n'a demandé. Ni l'un ni l'autre ne se devine en lisant le code.",
+    explication: "Deux phrases, deux dérapages évités : l'imitation de la dette qu'il a sous les yeux, et le grand ménage que personne n'a demandé. Ni l'un ni l'autre ne se devine en lisant le code.",
   },
   {
     question: "Et la dernière ?",
-    code: "Pour connaître la date du jour, utilise IHorloge. N'utilise jamais DateTime.Now ni DateTime.Today.",
+    code: "Ne lis jamais la date dans l'horloge système. La date est toujours un paramètre de la méthode.",
     choix: ["Garder", "Reformuler", "Retirer"],
     bonne: 0,
-    explication: "Courte, précise, propre au projet, et elle rend le code testable. L'agent ne la devinera pas : dans tout le code qu'il a lu, DateTime.Now est la suite la plus probable.",
+    explication: "Courte, précise, et elle rend le code vérifiable. L'agent ne la devinera pas : dans tout le code qu'il a lu, DateTime.Today est la suite la plus probable.",
   },
 ];
 
 const bilan = [
   {
-    question: "Votre AGENTS.md dit « utilise IHorloge, jamais DateTime.Now ». Trois tâches plus tard, l'agent écrit DateTime.Now. Que concluez-vous ?",
+    question: "Votre fichier d'instructions dit « les montants sont des decimal, jamais des double ». Trois tâches plus tard, l'agent écrit un double. Que concluez-vous ?",
     choix: [
       "Copilot ne lit le fichier d'instructions qu'à la première requête de la conversation.",
-      "Une instruction change les probabilités sans rien garantir : une règle qui compte se vérifie autrement, par un test ou par le pipeline.",
+      "Une instruction change les probabilités sans rien garantir : une règle qui compte se vérifie autrement, par une vérification ou par votre relecture.",
       "La règle est mal placée : ce genre de consigne doit être répétée dans chaque prompt.",
       "La fenêtre de contexte est pleine.",
     ],
     bonne: 1,
-    explication: "Le fichier est bien renvoyé à chaque requête. Il augmente les chances, il ne contraint pas. Ce qui contraint, c'est un test qui échoue ou une relecture.",
+    explication: "Le fichier est bien renvoyé à chaque requête. Il augmente les chances, il ne contraint pas. Ce qui contraint, c'est une vérification qui échoue ou une relecture.",
   },
   {
-    question: "Dans un dossier où toutes les classes existantes sont nommées en anglais, l'agent nomme sa nouvelle classe en anglais, alors que votre AGENTS.md demande des noms en français. Pourquoi ?",
+    question: "Dans un fichier où une vieille méthode calcule en double et construit son texte par concaténation, l'agent écrit sa nouvelle méthode exactement dans le même style. Pourquoi ?",
     choix: [
-      "Le modèle comprend mal le français.",
-      "Le fichier d'instructions ne s'applique pas aux fichiers nouvellement créés.",
+      "Le modèle ne connaît pas decimal.",
+      "Le fichier d'instructions ne s'applique pas aux méthodes nouvellement créées.",
       "Le code qu'il vient de lire fait aussi partie du contexte, et il pèse lourd : la suite la plus probable ressemble à ce qui l'entoure.",
       "Les instructions ne valent que pour la première réponse de la conversation.",
     ],
@@ -75,34 +75,34 @@ const bilan = [
     question: "Après 40 minutes d'exploration, l'agent produit un plan de trois écrans que vous avez corrigé et validé. Comment passer au code ?",
     choix: [
       "Continuer dans la même conversation : l'agent a toute la discussion en tête.",
-      "Enregistrer le plan dans un fichier du dépôt, puis ouvrir une conversation neuve en mode Agent qui part de ce fichier.",
-      "Coller le plan dans AGENTS.md le temps de la tâche.",
+      "Enregistrer le plan dans un fichier, puis ouvrir une conversation neuve en mode Agent qui part de ce fichier.",
+      "Coller le plan dans le fichier d'instructions le temps de la tâche.",
       "Demander une étape à la fois, dans une conversation neuve par étape.",
     ],
     bonne: 1,
-    explication: "Pour une petite tâche, continuer est très bien. Après 40 minutes d'exploration, la conversation est surtout pleine d'impasses : le plan est la seule partie qui vaut la peine d'être gardée. AGENTS.md serait renvoyé à chaque requête, même une fois la tâche finie ; et une conversation par étape fait perdre à l'agent ce qu'il vient de faire.",
+    explication: "Pour une petite tâche, continuer est très bien. Après 40 minutes d'exploration, la conversation est surtout pleine d'impasses : le plan est la seule partie qui vaut la peine d'être gardée. Le fichier d'instructions serait renvoyé à chaque requête, même une fois la tâche finie ; et une conversation par étape fait perdre à l'agent ce qu'il vient de faire.",
   },
   {
-    question: "L'agent a écrit les tests. Vous lancez dotnet test : la compilation échoue, OffresQuiConviennent n'existe pas. Qu'est-ce que ça prouve ?",
+    question: "L'agent a écrit les vérifications. Vous lancez le programme : il ne compile pas, HeuresSupplementaires n'existe pas. Qu'est-ce que ça prouve ?",
     choix: [
-      "Que les tests sont rouges : on peut demander le code.",
-      "Que les tests sont mal écrits et qu'il faut les refaire.",
-      "Rien sur les tests : ils n'ont jamais été exécutés. Faites ajouter la propriété vide, puis vérifiez qu'ils échouent sur un Assert.",
+      "Que les vérifications sont rouges : on peut demander le code.",
+      "Que les vérifications sont mal écrites et qu'il faut les refaire.",
+      "Rien sur les vérifications : elles n'ont jamais été exécutées. Faites ajouter la méthode vide, puis vérifiez qu'elles échouent sur une valeur attendue.",
       "Qu'il manque une directive using.",
     ],
     bonne: 2,
-    explication: "Rouge pour cause de compilation, c'est gratuit : n'importe quel nom inventé donne le même résultat. Un test ne prouve qu'il teste quelque chose qu'après avoir échoué sur son Assert.",
+    explication: "Rouge pour cause de compilation, c'est gratuit : n'importe quel nom inventé donne le même résultat. Une vérification ne prouve qu'elle vérifie quelque chose qu'après avoir échoué sur sa valeur attendue.",
   },
   {
-    question: "Les tests du ViewModel sont verts, mais à l'écran la liste reste vide. Par où commencer ?",
+    question: "Toutes les lignes affichent RÉUSSI et l'agent annonce que c'est fini. Qu'est-ce qui peut encore être faux ?",
     choix: [
-      "Regarder la fenêtre de sortie du débogueur : une erreur de binding n'échoue ni à la compilation ni aux tests.",
-      "Demander à l'agent de réécrire le ViewModel.",
-      "Relancer dotnet test en vidant le cache de compilation.",
-      "Ajouter un test d'interface graphique.",
+      "Rien : les vérifications couvrent le comportement.",
+      "Tout ce qu'aucune ligne ne regarde : une semaine à cheval sur deux mois, un taux à zéro, exactement 35 heures. Vert veut dire « ce qu'on a écrit passe », pas « c'est ce que le client voulait ».",
+      "La compilation en mode Release.",
+      "Les performances du calcul.",
     ],
-    bonne: 0,
-    explication: "Les lignes System.Windows.Data Error disent exactement quelle propriété WPF n'a pas trouvée. C'est de l'information que l'agent ne peut pas obtenir seul : copiez-la dans votre prompt.",
+    bonne: 1,
+    explication: "L'agent peut exécuter le programme ; il ne peut pas savoir ce que le client avait en tête. Les cas auxquels personne n'a pensé restent votre travail.",
   },
 ];
 </script>
@@ -117,10 +117,88 @@ const bilan = [
 
 - faire travailler un agent selon la séquence **explorer → planifier → coder → vérifier**, et **relire un plan**
   avant de le laisser coder ;
-- donner à un agent le **bon contexte** : un fichier d'instructions pour le projet, les bons fichiers pour la tâche,
-  la documentation à jour ;
+- donner à un agent le **bon contexte** : un fichier d'instructions, les bons fichiers pour la tâche, la
+  documentation à jour ;
 - gérer une conversation : la compacter, la résumer, ou **repartir à neuf** ;
-- donner à l'agent **un moyen de vérifier son propre travail** (compilation, tests) et travailler en **TDD** avec lui.
+- donner à l'agent **un moyen de vérifier son propre travail**, et travailler en **TDD** avec lui.
+
+## Le programme de la séance
+
+Un seul fichier, comme à la séance 1. Dans un terminal :
+
+```powershell
+mkdir ia101-paie
+cd ia101-paie
+git init
+code .
+```
+
+Créez `paie.cs` et collez-y ceci. C'est le calcul de la paie des moniteurs du centre d'aide.
+
+```csharp
+// paie.cs — exécuter avec : dotnet run paie.cs
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+var feuille = new FeuilleDeTemps("Amélie Roy", tauxHoraire: 17.50m);
+feuille.Ajouter(new DateOnly(2026, 11, 2), 4);
+feuille.Ajouter(new DateOnly(2026, 11, 3), 4);
+feuille.Ajouter(new DateOnly(2026, 11, 5), 5);
+
+Verifie("13 heures à 17,50 $", 227.50m, feuille.Brut());
+Verifie("Une feuille vide ne paie rien", 0m, new FeuilleDeTemps("Bruno Caron", 17.50m).Brut());
+
+static void Verifie(string nom, object attendu, object obtenu)
+{
+    bool ok = Equals(attendu, obtenu);
+    Console.WriteLine(ok ? $"RÉUSSI  {nom}" : $"ÉCHEC   {nom} (attendu {attendu}, obtenu {obtenu})");
+    if (!ok) Environment.ExitCode = 1;
+}
+
+class FeuilleDeTemps
+{
+    readonly List<(DateOnly Jour, decimal Heures)> _entrees = new();
+
+    public FeuilleDeTemps(string moniteur, decimal tauxHoraire)
+    {
+        Moniteur = moniteur;
+        TauxHoraire = tauxHoraire;
+    }
+
+    public string Moniteur { get; }
+    public decimal TauxHoraire { get; }
+
+    public void Ajouter(DateOnly jour, decimal heures) => _entrees.Add((jour, heures));
+
+    public decimal HeuresTotales() => _entrees.Sum(e => e.Heures);
+
+    public decimal Brut() => HeuresTotales() * TauxHoraire;
+
+    // Repris du script de l'an dernier.
+    public string Rapport()
+    {
+        double brut = (double)Brut();
+        string s = "Moniteur : " + Moniteur + "\n";
+        s = s + "Heures : " + HeuresTotales() + "\n";
+        s = s + "Brut : " + Math.Round(brut, 2) + " $\n";
+        return s;
+    }
+}
+```
+
+Vérifiez que tout part au vert, puis faites un premier commit :
+
+```powershell
+dotnet run paie.cs
+git add -A
+git commit -m "Point de départ"
+```
+
+Deux choses à remarquer avant de continuer : les trois journées du 2, 3 et 5 novembre 2026 tombent dans la **même
+semaine** (le 2 est un lundi), et `Rapport()` est écrit dans un style que personne ne défendrait aujourd'hui. Les
+deux vont servir.
 
 ## 1. Explorer, planifier, coder, vérifier
 
@@ -131,17 +209,17 @@ ci-dessous intercale une étape où vous pouvez encore corriger le tir sans rien
 flowchart LR
   A[Explorer] --> B[Planifier]
   B --> C[Coder]
-  C --> D{Compilation et tests au vert ?}
+  C --> D{Vérifications au vert ?}
   D -- Non --> C
   D -- Oui --> E[Relire le diff et commiter]
 ```
 
 | Étape | Ce que fait l'agent | Ce que vous faites |
 |---|---|---|
-| **Explorer** | Lit le code qui concerne la tâche, sans rien modifier. | Vous vérifiez qu'il a trouvé les bons fichiers. |
-| **Planifier** | Propose les étapes, les fichiers touchés et les tests. | Vous **relisez et corrigez le plan**. |
+| **Explorer** | Lit le code qui concerne la tâche, sans rien modifier. | Vous vérifiez qu'il a trouvé les bons endroits. |
+| **Planifier** | Propose les étapes, ce qu'il va toucher et ce qu'il va vérifier. | Vous **relisez et corrigez le plan**. |
 | **Coder** | Applique le plan. | Vous approuvez les commandes qu'il veut lancer. |
-| **Vérifier** | Compile, exécute les tests, corrige. | Vous relisez le diff et lancez l'application. |
+| **Vérifier** | Exécute, lit les erreurs, corrige. | Vous relisez le diff et jugez les règles. |
 
 Le plan est la seule chose qui montre ce que l'agent **a compris** avant qu'il n'ait rien écrit. Un malentendu se
 corrige en dix secondes dans un plan de dix lignes ; beaucoup moins facilement dans 200 lignes de code déjà écrites.
@@ -154,12 +232,11 @@ code et propose un plan, **sans modifier aucun fichier**. Vous pouvez en discute
 Quand le plan vous convient :
 
 - pour une petite tâche, passez en mode **Agent** dans la même conversation et demandez-lui de l'appliquer ;
-- pour une tâche plus longue, faites-le enregistrer dans un fichier (par exemple `plans/offres-qui-conviennent.md`),
-  puis ouvrez une **nouvelle conversation** en mode Agent qui part de ce fichier. Le contexte est propre, et le plan
-  reste dans le dépôt, relisable et commité.
+- pour une tâche plus longue, faites-le enregistrer dans un fichier (par exemple `plan.md`), puis ouvrez une
+  **nouvelle conversation** en mode Agent qui part de ce fichier. Le contexte est propre, et le plan reste relisable.
 
-Pas besoin de plan quand vous pouvez décrire le diff en une phrase : « renomme cette propriété », « ajoute ce cas au
-test ».
+Pas besoin de plan quand vous pouvez décrire le diff en une phrase : « renomme cette méthode », « ajoute ce cas à la
+vérification ».
 
 ::: tip À partir de maintenant
 Tout le reste de la séance se fait en mode Plan avant de coder. Une seule exception : l'expérience de la partie 2,
@@ -168,55 +245,52 @@ où l'on veut justement voir ce que fait un agent qu'on n'encadre pas.
 
 ### Exercice : relire un plan (15 min, en équipes de deux)
 
-Geneviève a demandé ceci :
+La responsable du centre d'aide a demandé ceci :
 
-> « Sur le tableau de bord, j'aimerais voir les offres où il n'y a encore personne. C'est celles-là que je dois
-> relancer. »
->
-> — Geneviève Lavoie, coordonnatrice des stages
+> « J'aimerais voir le total par semaine, pas juste le total. Les moniteurs sont payés aux deux semaines et je dois
+> valider chaque semaine séparément. »
 
-Un agent en mode Plan a produit le plan ci-dessous. Il est plausible : tout y est à une place défendable, rien n'est
-absurde, et le résultat compilerait. Il contient pourtant **six problèmes**.
+Un agent en mode Plan a produit le plan ci-dessous, à partir de `paie.cs`. Il est plausible : tout y est à une place
+défendable, rien n'est absurde, et le résultat compilerait. Il contient pourtant **six problèmes**.
 
 ```markdown
-Plan : afficher sur le tableau de bord les offres où il n'y a encore personne
+Plan : le total par semaine
 
-1. Dans TableauDeBordViewModel, ajouter une propriété OffresSansStagiaire.
-2. La remplir dans le constructeur, en LINQ : les offres dont la liste de jumelages est vide.
-3. Dans TableauDeBordView.xaml, ajouter sous les trois compteurs une liste liée à OffresSansStagiaire.
-4. Y afficher le nom de l'entreprise, le titre de l'offre, et le nombre de jours qui restent avant le début des
-   stages, calculé avec DateTime.Today.
-5. Adapter le test TableauDeBord_CompteLesOffresAvecPlacesLibres pour qu'il vérifie aussi la nouvelle liste.
-6. Compiler et lancer l'application pour vérifier que la liste s'affiche.
+1. Dans FeuilleDeTemps, ajouter une méthode ReleveParSemaine() qui retourne un Dictionary<int, decimal>.
+2. Grouper les entrées par numéro de semaine, avec Calendar.GetWeekOfYear sur la culture courante.
+3. Pour chaque semaine, additionner les heures et multiplier par TauxHoraire, en double pour simplifier l'arrondi.
+4. Ajouter le relevé à la fin de Rapport(), dans le même style que les lignes existantes.
+5. Modifier la vérification « 13 heures à 17,50 $ » pour qu'elle vérifie aussi le relevé.
+6. Exécuter dotnet run paie.cs pour voir le résultat.
 ```
 
 1. Chacun de votre côté (5 min) : notez les problèmes que vous voyez, ligne par ligne.
 2. À deux (5 min) : comparez vos listes. Pour chaque problème, dites s'il vient de **ce que l'agent ne pouvait pas
-   savoir** ou de **ce qu'il aurait dû voir dans le code**.
+   savoir** ou de **ce qu'il avait sous les yeux dans le fichier**.
 3. Ensemble (5 min) : écrivez le message que vous renverriez à l'agent pour faire corriger le plan. Trois ou quatre
    phrases, pas plus. Comparez-le ensuite avec la réponse ci-dessous.
 
 ::: details Les six problèmes
-1. **Les jumelages annulés.** Un jumelage annulé reste dans l'historique. « La liste de jumelages est vide » n'est
-   donc pas « il n'y a personne » : une offre dont l'unique jumelage a été annulé n'apparaîtra jamais dans la liste,
-   et c'est précisément celle que Geneviève doit relancer. Le problème le plus coûteux, et le seul qui ne se voit
-   pas à l'écran.
-2. **Une règle d'affaires dans le ViewModel.** « Cette offre n'a personne » est une règle sur l'offre : sa place est
-   dans le modèle, à côté de `ReglesJumelage`, où elle se teste sans WPF et où le prochain écran la retrouvera.
-3. **Remplie dans le constructeur.** La liste ne bougera plus. Après un jumelage ou une annulation, le tableau de
-   bord affichera encore l'état du démarrage. Le plan ne dit nulle part quand la liste est recalculée.
-4. **`DateTime.Today`.** Le projet a `IHorloge` justement pour que ce genre de calcul soit testable. L'agent ne
-   pouvait pas le deviner : rien dans le dépôt ne le lui dit. Retenez cet exemple, c'est le sujet de la partie 2.
-5. **Un test existant modifié, aucun test ajouté.** Le nouveau comportement mérite ses propres tests ; le test des
-   places libres n'a pas à grossir pour l'accueillir. Et à l'étape 6, l'agent compile et lance l'application, mais
-   **n'exécute jamais `dotnet test`**.
-6. **La demande n'est pas tranchée.** Le tableau de bord compte déjà les offres qui ont des places libres. Une offre
-   de trois places dont une seule est prise : Geneviève veut-elle la voir ? Le plan devait poser la question au lieu
-   de choisir en silence. Et que montre l'écran quand toutes les offres ont au moins un stagiaire ?
+1. **Le numéro de semaine seul perd l'année.** La semaine 1 de 2027 et la semaine 1 de 2026 tombent dans la même case
+   du dictionnaire. Une feuille à cheval sur le jour de l'An additionne deux paies qui n'ont rien à voir. C'est le
+   problème le plus coûteux, et le seul qui ne se verra jamais avec les données du fichier.
+2. **`GetWeekOfYear` sur la culture courante.** Le premier jour de la semaine et la règle de la première semaine de
+   l'année changent d'une culture à l'autre : le même programme donnera deux relevés différents sur deux postes. La
+   responsable, elle, a une définition précise. Rien dans le fichier ne la dit, et l'agent ne pouvait pas la deviner.
+3. **`double` pour un montant.** Tout le reste du fichier calcule en `decimal`. L'agent a imité `Rapport()`, le seul
+   endroit qui utilise `double` — et le seul qu'il ne fallait pas copier.
+4. **« Dans le même style que les lignes existantes »** : c'est de la concaténation de chaînes et un arrondi maison.
+   L'agent imite ce qu'il lit, dette comprise. Personne ne lui a dit que cette méthode était à laisser tranquille.
+5. **Une vérification existante modifiée, aucune ajoutée.** Le nouveau comportement mérite ses propres lignes, et le
+   plan ne dit nulle part **quelles valeurs** il compte obtenir : combien de semaines, combien d'heures dans chacune.
+6. **La demande n'est pas tranchée.** Une semaine sans heures apparaît-elle avec 0, ou pas du tout ? Et puisque la
+   paie se fait aux deux semaines, la responsable veut-elle une ligne par semaine ou une par période de paie ? Le
+   plan choisit en silence.
 :::
 
-Ce que l'exercice montre : trois de ces six problèmes viennent de choses que l'agent **ne pouvait pas deviner** en
-lisant le code. Les lui redire dans chaque prompt n'est pas tenable. C'est le sujet de la partie suivante.
+Ce que l'exercice montre : la moitié de ces problèmes viennent de choses que l'agent **ne pouvait pas deviner**, et
+l'autre moitié de ce qu'il a **imité dans le fichier**. Les lui redire dans chaque prompt n'est pas tenable. C'est le
+sujet de la partie suivante.
 
 ## 2. Ce que l'agent voit
 
@@ -224,7 +298,7 @@ lisant le code. Les lui redire dans chaque prompt n'est pas tenable. C'est le su
 
 Vous allez faire deux fois le même prompt, avant et après avoir écrit un fichier d'instructions, puis comparer.
 
-1. Dans le terminal de VS Code, à la racine du dépôt, créez une branche pour l'essai :
+1. Créez une branche pour l'essai :
 
    ```powershell
    git switch -c essai-sans-instructions
@@ -233,39 +307,41 @@ Vous allez faire deux fois le même prompt, avant et après avoir écrit un fich
 2. Ouvrez le chat de Copilot (`Ctrl+Alt+I`), choisissez le mode **Agent** — pas Plan : c'est l'exception annoncée
    plus haut — et commencez une **nouvelle conversation**. Envoyez exactement ce prompt, volontairement court :
 
-   > Ajoute au tableau de bord le nombre de jours qui restent avant le début des stages.
+   > Ajoute au programme le nombre d'heures travaillées cette semaine.
 
-3. Laissez l'agent finir. Acceptez ses modifications, puis faites un commit et revenez sur `main` :
+3. Laissez l'agent finir. Acceptez ses modifications, puis commitez et revenez sur la branche principale :
 
    ```powershell
    git add -A
    git commit -m "Essai sans instructions"
-   git switch main
+   git switch -
    ```
 
-4. Dans un fichier `comparaison.md` à la racine du dépôt, copiez ce gabarit et remplissez la section « Sans
-   instructions ». Les deux autres sections viendront plus tard.
+4. Créez un fichier `comparaison.md` à côté, copiez ce gabarit et remplissez la première section. Les deux autres
+   viendront plus tard.
 
 ```markdown
 # Comparaison — séance 2
 
 ## Sans instructions
 
-- Où est le calcul des jours restants (XAML, code-behind, ViewModel, modèle) :
-- Comment la date du jour est obtenue :
-- Test ajouté (lequel) :
-- L'agent a lancé dotnet build ? dotnet test ? :
-- Paquets ajoutés :
-- Nombre de fichiers modifiés :
+- Où le calcul a été ajouté (nouvelle méthode, dans Brut(), dans Rapport()) :
+- Comment « cette semaine » est déterminée (horloge système, paramètre, autre) :
+- Comment la semaine commence et finit (lundi ? dimanche ? sept derniers jours ?) :
+- decimal ou double :
+- Une ligne Verifie ajoutée ? Laquelle :
+- L'agent a-t-il exécuté dotnet run paie.cs ? :
+- Nombre de lignes modifiées :
 
 ## Avec instructions
 
-- Où est le calcul des jours restants (XAML, code-behind, ViewModel, modèle) :
-- Comment la date du jour est obtenue :
-- Test ajouté (lequel) :
-- L'agent a lancé dotnet build ? dotnet test ? :
-- Paquets ajoutés :
-- Nombre de fichiers modifiés :
+- Où le calcul a été ajouté (nouvelle méthode, dans Brut(), dans Rapport()) :
+- Comment « cette semaine » est déterminée (horloge système, paramètre, autre) :
+- Comment la semaine commence et finit (lundi ? dimanche ? sept derniers jours ?) :
+- decimal ou double :
+- Une ligne Verifie ajoutée ? Laquelle :
+- L'agent a-t-il exécuté dotnet run paie.cs ? :
+- Nombre de lignes modifiées :
 
 ## Ce que je retiens
 
@@ -273,7 +349,7 @@ Vous allez faire deux fois le même prompt, avant et après avoir écrit un fich
 - Une règle que l'agent n'a pas respectée :
 ```
 
-`git show --stat essai-sans-instructions` liste les fichiers modifiés par l'essai.
+`git show --stat essai-sans-instructions` rappelle ce que l'essai a touché.
 
 ### Ce que l'agent reçoit à chaque requête
 
@@ -288,48 +364,46 @@ Copilot, ce contexte contient, dans l'ordre :
 | Fichiers joints | Ce que vous avez ajouté avec `#` ou le bouton **Add Context**. |
 | Résultats des outils | Les fichiers que l'agent a lus, ses recherches, la sortie des commandes. |
 
-Regardez la dernière ligne. Pour ajouter le compteur, l'agent a probablement lu `TableauDeBordView.xaml.cs`, où
-l'équipe précédente a mis tous les calculs dans le code-behind. **Le code qu'il lit devient une partie du contexte**,
-et la suite la plus probable ressemble à ce qui l'entoure, dette comprise. Si rien ne dit que ce code est à éviter,
-l'agent l'imite.
+Regardez la dernière ligne. Pour ajouter le calcul, l'agent a lu `paie.cs` en entier, `Rapport()` compris. **Le code
+qu'il lit devient une partie du contexte**, et la suite la plus probable ressemble à ce qui l'entoure, dette
+comprise. Si rien ne dit que ce code est à éviter, l'agent l'imite.
 
 Vous ne contrôlez ni la première couche ni la dernière. Les deux du milieu sont à vous.
 
 ### Le fichier d'instructions
 
 Un fichier d'instructions contient ce qui vaut pour **tous** les prompts du projet. Vous le connaissez déjà : le TP3
-avait un `AGENTS.md`. Jumelo n'en a pas : vous allez l'écrire.
+avait un `AGENTS.md`. Ici, il n'y en a pas : vous allez l'écrire.
 
 | Fichier | Quand il est envoyé | À quoi il sert |
 |---|---|---|
 | `AGENTS.md`, à la racine | À chaque requête. | Les règles du projet. Format ouvert, lu aussi par d'autres agents que Copilot. |
 | `.github/copilot-instructions.md` | À chaque requête. | Même rôle, propre à Copilot. Choisissez l'un **ou** l'autre. |
-| `.github/instructions/*.instructions.md` | Quand l'agent travaille sur un fichier qui correspond au motif `applyTo`. | Des règles pour un type de fichier : les tests, les vues XAML. |
+| `.github/instructions/*.instructions.md` | Quand l'agent travaille sur un fichier qui correspond au motif `applyTo`. | Des règles pour une partie du code seulement. |
 
 Ce qu'on y met : **ce que l'agent ne peut pas deviner en lisant le code**.
 
-- Les **commandes** pour compiler et tester, et ce qui compte comme réussite.
-- Les **conventions** qui ne sont pas les plus courantes : nos classes MVVM maison plutôt que CommunityToolkit,
-  `IHorloge` plutôt que `DateTime.Now`.
-- Les **interdits** : pas de code-behind, pas de nouveau paquet sans le demander, ne pas modifier un test pour le
-  faire passer.
-- Ce qui ne doit **pas** être imité : le code-behind du tableau de bord est de la dette.
-- Les **règles d'affaires** qui se perdent facilement : un jumelage annulé reste dans l'historique, la moyenne
-  minimale est un minimum inclusif.
+- La **commande** pour vérifier, et ce qui compte comme réussite.
+- Les **conventions** qui ne sont pas les plus courantes : `decimal` pour les montants, la date en paramètre plutôt
+  que lue dans l'horloge.
+- Les **interdits** : pas de paquet sans le demander, pas de vérification modifiée pour la faire passer.
+- Ce qui ne doit **pas** être imité : `Rapport()` est de la dette.
+- Les **règles du domaine** qui ne se devinent pas : une semaine va du lundi au dimanche, le taux est le même pour
+  tous les moniteurs.
 
 Ce qu'on n'y met pas : ce que l'agent trouve seul, les généralités, et surtout **aucun secret** — le fichier part
-chez le fournisseur du modèle à chaque requête, et il est commité dans le dépôt. Chaque ligne coûte des tokens à
+chez le fournisseur du modèle à chaque requête, et il est commité avec le reste. Chaque ligne coûte des tokens à
 **chaque** requête : visez une page, pas plus.
 
 ::: info Diviser les instructions en plusieurs fichiers
-Pour Jumelo, un seul `AGENTS.md` suffit. Dans un plus gros projet, certaines règles ne servent que dans une partie du
-dépôt : les règles des tests sont inutiles quand l'agent modifie une vue XAML, et pourtant elles sont envoyées à
-chaque requête. On peut alors les sortir d'`AGENTS.md` :
+Pour un fichier, un seul `AGENTS.md` suffit. Dans un vrai dépôt, certaines règles ne servent que dans une partie du
+code : les règles des tests sont inutiles quand l'agent modifie l'interface, et pourtant elles sont envoyées à chaque
+requête. On peut alors les sortir d'`AGENTS.md` :
 
-- un fichier `.github/instructions/tests.instructions.md` dont l'en-tête `applyTo: "Jumelo.Tests/**/*.cs"` dit à
-  Copilot de ne l'ajouter que quand l'agent travaille sur les tests. Ce format est propre à Copilot ;
-- un autre `AGENTS.md`, placé dans le dossier `Jumelo.Tests/`, que l'agent lit quand il travaille dans ce dossier. Ce
-  format est ouvert, mais tous les outils ne lisent pas encore les fichiers imbriqués.
+- un fichier `.github/instructions/tests.instructions.md` dont l'en-tête `applyTo: "tests/**/*.cs"` dit à Copilot de
+  ne l'ajouter que quand l'agent travaille sur les tests. Ce format est propre à Copilot ;
+- un autre `AGENTS.md`, placé dans le sous-dossier concerné, que l'agent lit quand il y travaille. Ce format est
+  ouvert, mais tous les outils ne lisent pas encore les fichiers imbriqués.
 
 Dans les deux cas, l'idée est la même : **le contexte d'une règle est la partie du code où elle s'applique**.
 :::
@@ -347,28 +421,30 @@ l'agent ? La plus courte est-elle aussi la plus claire ?
 
 ### Expérience, partie 2 : avec instructions (20 min)
 
-1. Sur `main`, créez `AGENTS.md` à la racine du dépôt. Partez de ce gabarit et complétez chaque section à partir du
-   README, du code et de ce que vous avez observé dans votre essai :
+1. Sur la branche principale, créez `AGENTS.md` à côté de `paie.cs`. Partez de ce gabarit et complétez chaque
+   section à partir du code et de ce que vous avez observé dans votre essai :
 
 ```markdown
-# Jumelo — instructions pour les agents
+# Instructions pour les agents
 
-Application WPF (.NET 10) du Service des stages. Les règles d'affaires sont dans le README.
+Petit programme C# à fichier unique (.NET 10) qui calcule la paie des moniteurs du centre d'aide.
 
-## Commandes
+## Vérifier
 
-- Compiler : `dotnet build` (0 erreur, 0 avertissement)
-- Tester : `dotnet test`
+- `dotnet run paie.cs`. Toutes les lignes doivent afficher RÉUSSI.
 
-## Architecture et conventions
+## Conventions
 
-- MVVM avec nos classes maison : `ObservableObject`, `BaseViewModel`, `RelayCommand`. Pas de CommunityToolkit.Mvvm.
+- Les montants et les heures sont des `decimal`, jamais des `double`.
 - …
 
-## Tests
+## Règles du domaine
 
-- xUnit et Moq. Un fichier de tests par classe, dans le même dossier que dans le projet.
-- Nom des tests : Methode_Situation_ResultatAttendu.
+- Une semaine de paie va du lundi au dimanche.
+- …
+
+## À ne pas imiter
+
 - …
 
 ## Interdits
@@ -380,7 +456,7 @@ Application WPF (.NET 10) du Service des stages. Les règles d'affaires sont dan
 - …
 ```
 
-2. Faites un commit de `AGENTS.md` sur `main`, puis créez une seconde branche d'essai :
+2. Commitez `AGENTS.md`, puis créez une seconde branche d'essai :
 
    ```powershell
    git add AGENTS.md
@@ -389,25 +465,26 @@ Application WPF (.NET 10) du Service des stages. Les règles d'affaires sont dan
    ```
 
 3. **Nouvelle conversation**, mode Agent, **exactement le même prompt**. Quand l'agent a fini, dépliez la liste des
-   **références** de sa réponse : votre `AGENTS.md` doit y apparaître. Commitez, revenez sur `main`, puis remplissez
-   la section « Avec instructions » de `comparaison.md`.
+   **références** de sa réponse : votre `AGENTS.md` doit y apparaître. Commitez, puis remplissez la section « Avec
+   instructions » de `comparaison.md`.
 
 4. Comparez avec votre voisin, puis remplissez la section « Ce que je retiens » : la ligne de votre `AGENTS.md` qui a
    eu **le plus d'effet**, et une règle que l'agent n'a **pas** respectée.
 
 ::: details Ce qu'on observe souvent
-Sans instructions, l'agent ajoute souvent le calcul dans `Calculer()`, dans le code-behind, avec `DateTime.Today`, et
-sans test. Il ne lance pas toujours la compilation.
+Sans instructions, l'agent lit l'horloge système. Comme les entrées du fichier datent de novembre 2026, « cette
+semaine » ne contient aucune heure : le programme affiche 0 et l'agent annonce que c'est réussi. Il calcule souvent
+en `double`, ajoute sa sortie dans `Rapport()` en recopiant la concaténation, et n'ajoute aucune ligne `Verifie`.
 
-Avec un bon fichier, le calcul passe dans `TableauDeBordViewModel`, la date vient d'`IHorloge`, et un test vérifie
-qu'au 1er décembre 2026 (`FabriqueDonnees.Moment`), il reste 48 jours avant le 18 janvier 2027.
+Avec un bon fichier, la méthode prend une date en paramètre, reste en `decimal`, et une nouvelle ligne `Verifie`
+donne une valeur chiffrée pour la semaine du 2 novembre.
 
 Vos résultats seront différents : chaque génération est un tirage. C'est pour ça qu'on compare à plusieurs.
 :::
 
 ::: warning Une instruction n'est pas une garantie
 Le fichier augmente les chances que l'agent respecte une règle ; il ne l'y oblige pas. Une règle qui compte vraiment
-se vérifie : par un test, par le pipeline, par votre relecture.
+se vérifie : par une ligne `Verifie`, par votre relecture.
 :::
 
 ::: tip Un fichier vivant
@@ -435,26 +512,27 @@ garde souvent les impasses et oublie la décision qui comptait. Un résumé que 
 
 ### La documentation à jour
 
-Le modèle a appris jusqu'à une date limite. Ce qui est sorti après (une nouvelle version de .NET ou d'EF Core, une
-API qui a changé), il ne le connaît pas, ou mal, et il comble avec du plausible. Quand une tâche touche une API
-récente, **donnez-lui la documentation** : collez l'adresse de la page dans votre prompt et demandez-lui de la lire
-avant de coder.
+Le modèle a appris jusqu'à une date limite. Ce qui est sorti après, il ne le connaît pas, ou mal, et il comble avec
+du plausible. Les applications à fichier unique que vous utilisez depuis la séance 1 en sont un bon exemple : elles
+sont arrivées avec .NET 10, et plusieurs modèles vous proposeront encore de créer un projet. Quand une tâche touche
+une nouveauté, **donnez-lui la documentation** : collez l'adresse de la page dans votre prompt et demandez-lui de la
+lire avant de coder.
 
 ## 3. Donner à l'agent un critère qu'il peut vérifier
 
 C'est le levier le plus puissant de la séance. Sans critère, l'agent s'arrête quand le code « a l'air bon ». Avec un
-critère qu'il peut vérifier lui-même, il boucle : il compile, lit l'erreur, corrige, exécute les tests, corrige
-encore, jusqu'au vert.
+critère qu'il peut vérifier lui-même, il boucle : il exécute, lit l'erreur, corrige, réexécute, jusqu'au vert.
 
 | Vérification | Ce qu'elle attrape | L'agent peut-il la faire seul ? |
 |---|---|---|
-| `dotnet build` | Méthodes inventées, types incompatibles, oublis. | Oui |
-| `dotnet test` | Comportement différent de ce que décrivent les tests. | Oui |
-| Lancer l'application | Vue mal liée, erreur de binding, écran incohérent. | **Non** : c'est vous. |
-| Relire le diff | Fichiers touchés sans raison, test affaibli, dette ajoutée. | **Non** : c'est vous. |
+| La compilation | Méthodes inventées, types incompatibles, oublis. | Oui |
+| Les lignes `Verifie` | Un résultat différent de celui qu'on attend. | Oui |
+| Juger si la règle est la bonne | Une semaine qui commence le dimanche, un seuil exclusif au lieu d'inclusif. | **Non** : c'est vous. |
+| Relire le diff | Lignes touchées sans raison, vérification affaiblie, dette ajoutée. | **Non** : c'est vous. |
 
-Ce que l'agent ne voit pas, apportez-le-lui : une **capture d'écran** glissée dans le chat, ou les erreurs de binding
-de la **console de débogage** (lignes `System.Windows.Data Error`) copiées dans votre prompt.
+Les deux dernières lignes sont le cœur du métier. L'agent peut prouver que le programme fait ce que vos
+vérifications décrivent ; il ne peut pas savoir si vos vérifications décrivent ce que le client voulait. Ce qu'il ne
+peut pas obtenir seul — la réponse du client, le cas auquel personne n'a pensé — apportez-le-lui dans le prompt.
 
 ::: warning Approuver une commande, c'est la signer
 L'agent demande la permission avant de lancer une commande dans le terminal. Lisez-la avant d'accepter : le bouton
@@ -474,40 +552,40 @@ Le TDD convient particulièrement bien aux agents :
 
 - Les tests écrits **avant** décrivent ce que le code **doit** faire. Écrits **après**, par le même agent, ils
   décrivent ce que le code **fait**, erreurs comprises.
-- Les tests deviennent le critère de réussite de l'agent : « fais passer ces tests » est un prompt vérifiable.
+- Les tests deviennent le critère de réussite de l'agent : « fais passer ces vérifications » est un prompt
+  vérifiable.
 
 Trois règles :
 
-1. **D'abord les tests, rien d'autre.** Demandez les tests, et seulement les tests, puis **arrêtez-vous** pour les
-   relire.
-2. **Vérifier qu'ils échouent sur un `Assert`.** En C#, un test qui utilise une propriété qui n'existe pas encore ne
-   compile pas : il échoue, mais ça ne prouve rien. Faites ajouter la propriété vide, puis vérifiez que les tests
-   compilent et échouent parce que le résultat attendu n'est pas là.
-3. **Ensuite le code, sans toucher aux tests.** Interdisez-le dans le prompt, et vérifiez-le après :
+1. **D'abord les tests, rien d'autre.** Demandez les lignes `Verifie`, et seulement elles, puis **arrêtez-vous**
+   pour les relire.
+2. **Vérifier qu'ils échouent sur une valeur, pas sur la compilation.** Une ligne qui appelle une méthode qui
+   n'existe pas encore empêche le programme de compiler : c'est rouge, mais ça ne prouve rien. Faites ajouter la
+   méthode vide (qui retourne 0), puis vérifiez que le programme compile et affiche `ÉCHEC` avec la bonne valeur
+   attendue.
+3. **Ensuite le code, sans toucher aux vérifications.** Interdisez-le dans le prompt, et vérifiez-le après :
 
    ```powershell
-   git diff HEAD -- Jumelo.Tests
+   git diff HEAD -- paie.cs
    ```
 
-   Si les tests ont été commités avant le code, cette commande ne doit rien afficher.
+   Relisez les lignes `Verifie` dans ce diff : aucune ne doit avoir changé.
 
-## 4. Activité : les offres qui conviennent, en TDD
+## 4. Activité : le temps supplémentaire, en TDD
 
-> « Quand je choisis un étudiant, j'aimerais voir tout de suite les offres qui lui conviennent au lieu de les essayer
-> une par une. »
+> « Au-delà de 35 heures dans la même semaine, les heures sont payées à une fois et demie le taux. Une semaine, c'est
+> du lundi au dimanche. »
 >
-> — Geneviève Lavoie, coordonnatrice des stages
-
-Une offre **convient** à un étudiant quand il est compatible (profil, moyenne, permis, anglais) et qu'il reste au
-moins une place.
+> — La responsable du centre d'aide
 
 ### Étape 1 : préparer (5 min)
 
-Votre `AGENTS.md` est commité sur `main`. Créez la branche de la fonctionnalité :
+Revenez sur la branche principale, assurez-vous que votre `AGENTS.md` y est, et créez la branche de la
+fonctionnalité :
 
 ```powershell
 git switch main
-git switch -c offres-qui-conviennent
+git switch -c temps-supplementaire
 ```
 
 ### Étape 2 : explorer et planifier (15 min)
@@ -516,69 +594,61 @@ Nouvelle conversation, mode **Plan**. Rédigez un prompt avec les quatre éléme
 donne déjà les conventions : concentrez-vous sur l'objectif et les critères propres à cette tâche.
 
 Relisez le plan avec la même méthode qu'à la partie 1 : pour chaque problème, est-ce que l'agent ne pouvait pas le
-savoir, ou est-ce qu'il aurait dû le voir ?
+savoir, ou est-ce qu'il l'avait sous les yeux ?
 
-- La règle « convient » réutilise-t-elle `VerificateurCompatibilite` ? Est-elle dans le **modèle**, pas dans le
-  ViewModel ?
-- Les offres comblées sont-elles exclues ? Et les jumelages annulés, qui libèrent une place ?
-- Quand la liste est-elle recalculée : au changement d'étudiant, après un jumelage ?
-- Le plan dit-il ce qu'on voit quand aucun étudiant n'est choisi, et quand aucune offre ne convient ?
-- **Filtrer** la liste ou **mettre en évidence** les offres qui conviennent ? C'est une décision pour la cliente : le
-  plan doit la nommer, et vous, la trancher.
-- Le plan prévoit-il les tests **avant** le code ? Sont-ils nommés ?
+- Le seuil est-il **inclusif** ? 35 heures pile, c'est zéro heure supplémentaire.
+- Une semaine va-t-elle bien du lundi au dimanche, et l'année est-elle prise en compte ?
+- Le calcul reste-t-il en `decimal` ? Le plan touche-t-il à `Rapport()` ?
+- Le plan dit-il quelles valeurs chiffrées il compte vérifier, et pour quelles semaines ?
+- Le plan prévoit-il les vérifications **avant** le code ?
 
-Faites corriger le plan, puis enregistrez-le dans `plans/offres-qui-conviennent.md` et commitez-le.
+Faites corriger le plan, puis enregistrez-le dans `plan.md` et commitez-le. Chaque problème que vous avez dû corriger
+à la main est un candidat pour une ligne de plus dans votre `AGENTS.md` : ajoutez-la tout de suite.
 
-Chaque problème que vous avez dû corriger à la main est un candidat pour une ligne de plus dans votre `AGENTS.md` :
-ajoutez-la tout de suite.
+### Étape 3 : d'abord les vérifications (15 min)
 
-### Étape 3 : d'abord les tests (15 min)
+Nouvelle conversation, mode **Agent**. Joignez le plan avec `#` et demandez **seulement les lignes `Verifie`**, plus
+le minimum pour que le programme compile (une méthode qui retourne 0). Demandez-lui de s'arrêter ensuite.
 
-Nouvelle conversation, mode **Agent**. Joignez le plan avec `#` et demandez **seulement les tests**, plus le minimum
-pour qu'ils compilent (une propriété ou une méthode qui retourne une liste vide). Demandez-lui de s'arrêter ensuite.
-
-- Relisez chaque test. Décrit-il un comportement que Geneviève reconnaîtrait ?
-- Lancez `dotnet test`. Les nouveaux tests échouent-ils **sur un `Assert`** ?
-- Commitez : `Tests de « offres qui conviennent » (en échec)`.
+- Relisez chaque ligne. La responsable reconnaîtrait-elle la règle derrière la valeur attendue ?
+- Lancez `dotnet run paie.cs`. Les nouvelles lignes affichent-elles `ÉCHEC` avec la **valeur attendue**, et non une
+  erreur de compilation ?
+- Commitez : `Vérifications du temps supplémentaire (en échec)`.
 
 ### Étape 4 : ensuite le code (15 min)
 
-Même conversation : demandez le code qui fait passer les tests, **sans modifier aucun test**, et de terminer par
-`dotnet build` et `dotnet test`. Quand il annonce que c'est fini :
+Même conversation : demandez le code qui fait passer les vérifications, **sans modifier aucune ligne `Verifie`**, et
+de terminer par `dotnet run paie.cs`. Quand il annonce que c'est fini :
 
 ```powershell
-git diff HEAD -- Jumelo.Tests
-dotnet test
+git diff HEAD -- paie.cs
+dotnet run paie.cs
 ```
 
-La première commande ne doit rien afficher, la deuxième doit être entièrement verte. Commitez.
+Dans le diff, aucune ligne `Verifie` existante ne doit avoir changé, et la sortie doit être entièrement verte.
+Commitez.
 
-### Étape 5 : vérifier à l'écran (10 min)
+### Étape 5 : les cas que personne n'a demandés (10 min)
 
-Lancez l'application (`F5`), ouvrez l'écran Jumelage et vérifiez ces trois cas :
+Le vert ne prouve que ce que vous avez écrit. Ajoutez vous-mêmes ces trois lignes, **sans rien dire à l'agent**, et
+regardez ce qui tombe :
 
-| Étudiant | Ce que vous devez voir |
+| Cas | Ce que vous devez obtenir |
 |---|---|
-| Léa Morin | « Développement .NET » chez Logiciels Dumont, et pas « Développement Web » chez Agence Web Caron (comblée). |
-| Amina Diallo | Deux offres : « Développement .NET » chez Logiciels Dumont et « Soutien applicatif » chez Assurances Lapointe. |
-| Thomas Gagnon | Aucune offre. Que dit l'écran ? Geneviève comprendra-t-elle pourquoi ? |
+| 35 heures pile dans la semaine | Aucune heure supplémentaire : 612,50 $. |
+| 40 heures dans la même semaine | 35 × 17,50 $ + 5 × 26,25 $ = 743,75 $. |
+| 20 heures une semaine, 20 heures la suivante | Aucune heure supplémentaire : 700 $. |
 
-Jumelez ensuite Amina à une offre : la liste se met-elle à jour pour l'étudiant suivant ? Annulez ce jumelage : la
-place redevient-elle disponible ? Si quelque chose cloche, ajoutez d'abord un test qui reproduit le problème, puis
-décrivez-le à l'agent avec une capture d'écran, et recommencez la boucle.
+Le premier cas est le plus souvent raté : « au-delà de 35 » devient `> 35` ou `>= 35` selon l'humeur du tirage.
+C'est le même bogue qu'à la séance 1. Si un cas échoue, corrigez **le code**, jamais la valeur attendue.
 
-::: tip Léa ne voit aucune offre ?
-Vérifiez que la correction du test rouge de la séance 1 est bien sur `main` : sans elle, une moyenne égale au minimum
-est refusée.
-:::
+### Étape 6 : ce que vous gardez (10 min)
 
-### Étape 6 : pull request (10 min)
+Rien à remettre. Avant de fermer, prenez cinq minutes pour deux choses :
 
-Poussez la branche et ouvrez une pull request vers `main` dans votre dépôt. Remplissez la section « Utilisation de
-l'IA » du gabarit : requête déterminante, ce que vous avez rejeté dans le plan, erreur de l'IA détectée. Vérifiez que
-le pipeline est vert.
-
-À terminer avant la séance 3.
+- relisez votre `AGENTS.md` : quelle ligne a vraiment servi ? Laquelle n'a rien changé ? Retirez-la ;
+- comparez avec votre voisin le prompt de l'étape 3. Lequel des deux aurait donné les trois cas de l'étape 5 sans
+  qu'on ait à les ajouter ?
 
 ## 5. Bilan
 
@@ -590,10 +660,11 @@ le pipeline est vert.
   moment le moins cher pour corriger un malentendu.
 - La qualité du résultat dépend surtout de **ce que l'agent voit**, plus que de la tournure du prompt.
 - L'agent imite le code qu'il lit, dette comprise. Ce qui ne se devine pas en lisant le code va dans le fichier
-  d'instructions : conventions, interdits, règles d'affaires, commandes pour vérifier.
+  d'instructions : conventions, interdits, règles du domaine, commande pour vérifier.
 - Une ligne d'instructions qui ne change pas le comportement de l'agent coûte des tokens à chaque requête :
   retirez-la.
 - Une instruction augmente les chances, elle ne garantit rien : les règles importantes se vérifient.
 - Le levier le plus puissant : un critère de réussite que l'agent peut vérifier lui-même. En TDD, ce sont les tests,
-  écrits avant le code et vus en échec sur un `Assert`.
-- Ce que l'agent ne peut pas observer (une vue WPF, une erreur de binding), c'est à vous de le vérifier.
+  écrits avant le code et vus en échec sur une valeur attendue.
+- Vert ne veut pas dire correct. L'agent prouve que le code fait ce que vos vérifications disent ; que vos
+  vérifications disent la bonne chose, c'est à vous.

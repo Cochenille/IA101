@@ -8,7 +8,7 @@ const parties = [
     question: "Quoi, et pourquoi ?",
     couleur: "#2563eb",
     texte:
-      "Dans l'écran Jumelage de Jumelo, je veux que les offres comblées affichent « Complet » au lieu de « 0 place(s) restante(s) », pour que la coordonnatrice les repère d'un coup d'œil.",
+      "Dans la classe Bulletin, je veux que Resume() affiche « Réussite » ou « Échec » à côté de chaque cours, pour que l'étudiant voie d'un coup d'œil ce qu'il doit reprendre.",
   },
   {
     id: "contexte",
@@ -16,7 +16,7 @@ const parties = [
     question: "Qu'est-ce que l'IA doit savoir ?",
     couleur: "#16a34a",
     texte:
-      "Le projet est en WPF MVVM avec nos classes maison (ObservableObject, BaseViewModel, RelayCommand). Le texte est dans View/JumelageView.xaml et le nombre vient de Offre.PlacesRestantes. Lis ces fichiers avant de proposer quoi que ce soit.",
+      "C'est une bibliothèque de classes C# .NET 10, testée avec xUnit. Les notes sont dans Bulletin.Notes, un Dictionary<string, int> qui associe un cours à sa note. La note de passage est 60. Lis Bulletin.cs avant de proposer quoi que ce soit.",
   },
   {
     id: "contraintes",
@@ -24,7 +24,7 @@ const parties = [
     question: "Qu'est-ce qui est interdit ou imposé ?",
     couleur: "#d97706",
     texte:
-      "Pas de code-behind. N'ajoute aucun paquet NuGet. Garde les noms en français comme le reste du projet. Ne modifie pas les tests existants.",
+      "N'ajoute aucun paquet NuGet. Garde les noms en français comme le reste du code. Ne modifie pas les tests existants.",
   },
   {
     id: "criteres",
@@ -32,7 +32,7 @@ const parties = [
     question: "Comment saura-t-on que c'est réussi ?",
     couleur: "#9333ea",
     texte:
-      "La solution compile, tous les tests passent, et un nouveau test vérifie le texte pour une offre avec des places et pour une offre comblée.",
+      "Le projet compile, dotnet test passe, et un nouveau test vérifie le résumé pour une note de 59, une de 60 et une de 85.",
   },
 ];
 

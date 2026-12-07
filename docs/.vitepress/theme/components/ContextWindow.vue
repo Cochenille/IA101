@@ -6,9 +6,9 @@ type Element = { nom: string; tokens: number; couleur: string };
 const catalogue: Element[] = [
   { nom: "Votre question", tokens: 60, couleur: "#3b82f6" },
   { nom: "Message d'erreur collé", tokens: 400, couleur: "#ef4444" },
-  { nom: "JumelageViewModel.cs", tokens: 800, couleur: "#10b981" },
+  { nom: "Un fichier de code", tokens: 800, couleur: "#10b981" },
   { nom: "Réponse du modèle", tokens: 1500, couleur: "#8b5cf6" },
-  { nom: "Toute la solution Jumelo", tokens: 20500, couleur: "#059669" },
+  { nom: "Tout le dossier du projet", tokens: 20500, couleur: "#059669" },
   { nom: "Documentation d'EF Core collée", tokens: 20000, couleur: "#f59e0b" },
   { nom: "Journal d'exécution complet", tokens: 60000, couleur: "#64748b" },
 ];
@@ -131,8 +131,8 @@ const pct = (n: number) => Math.min(100, (n / taille.value) * 100) + "%";
       </div>
     </div>
     <p class="note">
-      Nombres approximatifs. La solution Jumelo complète fait environ 20 500 tokens. La taille réelle de la fenêtre varie
-      selon le modèle, de quelques dizaines de milliers à plus d'un million de tokens.
+      Nombres approximatifs. Un projet de session d'une vingtaine de fichiers fait environ 20 500 tokens. La taille
+      réelle de la fenêtre varie selon le modèle, de quelques dizaines de milliers à plus d'un million de tokens.
     </p>
   </div>
 </template>

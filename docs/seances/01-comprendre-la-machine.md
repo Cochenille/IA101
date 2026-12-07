@@ -6,31 +6,31 @@ outline: [2, 3]
 const quelElementManque = [
   {
     question: "Quel élément manque à ce prompt ?",
-    code: "Dans Jumelo, ajoute un filtre par profil à la liste des offres pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet. Le projet compile et un test vérifie le filtre.",
+    code: "Ajoute une méthode qui dit combien de cours l'étudiant doit reprendre, pour qu'il le voie d'un coup d'œil. N'ajoute aucun paquet. Le programme doit s'exécuter et les quatre vérifications doivent réussir.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 1,
-    explication: "L'agent ne sait pas où est la liste, ni que le projet utilise des classes MVVM maison. Il va chercher, ou deviner.",
+    explication: "Quel fichier, quelle classe, et qu'est-ce qu'un cours « à reprendre » ? La note de passage est dans le code, mais rien ne dit à l'agent d'aller la lire. Il va chercher, ou deviner.",
   },
   {
     question: "Et à celle-ci ?",
-    code: "Le projet est en WPF MVVM avec nos classes maison ; la liste des offres est dans OffresViewModel. N'ajoute aucun paquet. Tous les tests doivent passer.",
+    code: "bulletin.cs contient une classe Bulletin, avec les notes dans un Dictionary et une note de passage à 60. N'ajoute aucun paquet NuGet. Les quatre vérifications doivent réussir.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 0,
     explication: "Tout le contexte est là, mais rien ne dit ce qu'il faut faire ni pourquoi.",
   },
   {
     question: "Et à celle-ci ?",
-    code: "Ajoute un filtre par profil dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Un test du ViewModel doit vérifier le filtre.",
+    code: "Dans bulletin.cs, ajoute à Bulletin une méthode qui compte les cours à reprendre, pour que l'étudiant le voie d'un coup d'œil. Ajoute une vérification pour le cas où aucun cours n'est en échec.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 2,
-    explication: "Rien n'interdit le code-behind ni l'ajout d'un paquet. L'agent choisira le chemin le plus court, pas forcément le vôtre.",
+    explication: "Rien n'interdit d'ajouter un paquet, de réécrire la classe au passage, ou de modifier les vérifications existantes. L'agent prendra le chemin le plus court, pas forcément le vôtre.",
   },
   {
     question: "Et à la dernière ?",
-    code: "Ajoute un filtre par profil dans OffresViewModel (WPF MVVM, classes maison) pour que Geneviève trouve vite les offres de réseaux. Pas de code-behind, pas de nouveau paquet.",
+    code: "Dans bulletin.cs, ajoute à Bulletin une méthode qui compte les cours à reprendre, pour que l'étudiant le voie d'un coup d'œil. N'ajoute aucun paquet et ne touche pas aux vérifications existantes.",
     choix: ["Objectif", "Contexte", "Contraintes", "Critères de réussite"],
     bonne: 3,
-    explication: "Comment l'agent sait-il qu'il a fini ? Sans critère vérifiable (compilation, tests), il s'arrête quand le code « a l'air bon ».",
+    explication: "Comment l'agent sait-il qu'il a fini ? Sans critère vérifiable — ici, « dotnet run bulletin.cs affiche RÉUSSI partout » — il s'arrête quand le code « a l'air bon ».",
   },
 ];
 
@@ -111,32 +111,99 @@ const bilan = [
 
 - Votre demande **GitHub Education** est approuvée et **Copilot** est activé sur votre compte.
 - **Visual Studio 2026** et le **SDK .NET 10** sont installés (`dotnet --list-sdks`).
-- Vous avez lu la mise en situation dans le README de [Jumelo](https://github.com/Cochenille/Jumelo).
+
+::: info Rien à installer d'autre, rien à remettre
+Tout le cours se fait sur de petits exemples d'une page, dans un dossier de travail que vous jetterez à la fin. Aucun
+projet à reprendre, aucun travail à terminer à la maison.
+:::
 
 ## Déroulement
 
 | Durée | Activité |
 |---|---|
-| 40 min | [**Diagnostic**](#_1-diagnostic-comme-d-habitude) : régler un problème signalé par la cliente, comme vous le faites d'habitude. |
+| 40 min | [**Diagnostic**](#_1-diagnostic-comme-d-habitude) : corriger un bogue comme vous le faites d'habitude. |
 | 40 min | [**Ce qu'il y a dans la boîte**](#_2-ce-qu-il-y-a-dans-la-boite) : tokens, contexte, hallucinations, chat ou agent. |
 | 10 min | Pause |
 | 30 min | [**Anatomie d'un bon prompt**](#_3-anatomie-d-un-bon-prompt), à partir de vos propres requêtes. |
-| 50 min | [**Activité**](#_4-activite-copilot-en-mode-agent-sur-jumelo) : Copilot en mode Agent sur Jumelo. |
+| 50 min | [**Activité**](#_4-activite-copilot-en-mode-agent) : Copilot en mode Agent. |
 | 10 min | [**Bilan**](#_5-bilan) |
 
 ## 1. Diagnostic : comme d'habitude
 
 On commence par vous regarder travailler **sans rien changer à vos habitudes**. Il n'y a pas de bonne ou de mauvaise
-façon de faire : c'est votre point de départ, et on y reviendra à la fin de la séance.
+façon de faire : c'est votre point de départ, et on y reviendra à la séance 4.
 
-> « Ah, et il y a des petites choses bizarres à l'écran des fois, mais je ne saurais pas vous dire quoi exactement. »
->
-> — Geneviève Lavoie, coordonnatrice des stages
+### Préparer le dossier de travail (5 min)
 
-1. Sur [la page de Jumelo](https://github.com/Cochenille/Jumelo), cliquez sur **Use this template**, puis **Create a new
-   repository** dans votre compte. Clonez votre dépôt.
-2. Lancez l'application et trouvez ce que Geneviève a vu. Corrigez-le **avec l'IA, comme vous le faites d'habitude**.
-3. Pendant que vous travaillez, notez tout dans un fichier `diagnostic.md` à la racine du dépôt :
+Dans un terminal, quelque part où vous rangez vos essais :
+
+```powershell
+mkdir ia101
+cd ia101
+git init
+code .
+```
+
+Créez dans ce dossier un fichier `bulletin.cs` et collez-y ceci. Pas de solution, pas de projet, pas de dépôt à
+cloner : **un seul fichier**.
+
+```csharp
+// bulletin.cs — exécuter avec : dotnet run bulletin.cs
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+var bulletin = new Bulletin();
+bulletin.Ajouter("Programmation 3", 85);
+bulletin.Ajouter("Base de données", 60);
+bulletin.Ajouter("Mathématiques", 54);
+
+Verifie("Une note de 85 est une réussite", true, bulletin.EstReussi("Programmation 3"));
+Verifie("Une note de 60 est une réussite", true, bulletin.EstReussi("Base de données"));
+Verifie("Une note de 54 est un échec", false, bulletin.EstReussi("Mathématiques"));
+Verifie("La moyenne des trois cours est 66,3", 66.3, Math.Round(bulletin.Moyenne(), 1));
+
+static void Verifie(string nom, object attendu, object obtenu)
+{
+    bool ok = Equals(attendu, obtenu);
+    Console.WriteLine(ok ? $"RÉUSSI  {nom}" : $"ÉCHEC   {nom} (attendu {attendu}, obtenu {obtenu})");
+    if (!ok) Environment.ExitCode = 1;
+}
+
+class Bulletin
+{
+    const int NotePassage = 60;
+    readonly Dictionary<string, int> _notes = new();
+
+    public void Ajouter(string cours, int note) => _notes[cours] = note;
+
+    public bool EstReussi(string cours) => _notes[cours] > NotePassage;
+
+    public double Moyenne() => _notes.Values.Average();
+}
+```
+
+Un fichier `.cs` s'exécute seul depuis .NET 10, sans projet ni solution :
+
+```powershell
+dotnet run bulletin.cs
+```
+
+Les quatre lignes `Verifie` sont nos tests : chacune affiche `RÉUSSI` ou `ÉCHEC`. Faites tout de suite un premier
+commit, pour pouvoir revenir ici quoi qu'il arrive :
+
+```powershell
+git add -A
+git commit -m "Point de départ"
+```
+
+### Le bogue (35 min)
+
+Une des quatre vérifications échoue. Trouvez pourquoi et corrigez **le code**, avec l'IA, **comme vous le faites
+d'habitude**.
+
+Pendant que vous travaillez, notez tout dans un fichier `diagnostic.md`, dans le même dossier :
 
 ```markdown
 # Diagnostic — séance 1
@@ -157,10 +224,9 @@ façon de faire : c'est votre point de départ, et on y reviendra à la fin de l
 - Comment je sais que c'est corrigé :
 ```
 
-4. Faites un commit de `diagnostic.md`, même si vous n'avez pas fini.
-
 ::: tip Pourquoi garder vos requêtes ?
-Vous allez les analyser dans une heure, puis reprendre le même problème à la fin de la séance pour comparer.
+Vous allez les analyser dans une heure, et reprendre le même problème à la séance 4 pour voir le chemin parcouru.
+Gardez `diagnostic.md` jusque-là.
 :::
 
 ## 2. Ce qu'il y a dans la boîte
@@ -256,8 +322,8 @@ taille maximale, la **fenêtre de contexte**.
 
 **Mini-exercice (3 min)**
 
-1. Avec la fenêtre de 32 000 tokens, posez votre question, ajoutez JumelageViewModel.cs, collez la documentation
-   d'EF Core, puis ajoutez toute la solution Jumelo. Que devient votre question ? Essayez ensuite le journal
+1. Avec la fenêtre de 32 000 tokens, posez votre question, ajoutez un fichier de code, collez la documentation
+   d'EF Core, puis ajoutez tout le dossier du projet. Que devient votre question ? Essayez ensuite le journal
    d'exécution.
 2. Passez à 128 000. Combien d'éléments pouvez-vous ajouter avant le premier débordement ?
 3. Regardez le compteur « Tokens envoyés au total ». Pourquoi une longue conversation coûte-t-elle de plus en plus cher ?
@@ -288,12 +354,12 @@ pas **tout** le contexte.
 :::
 
 **Mini-exercice (2 min)** : retournez à la démo de la fenêtre de contexte. Avec 32 000 tokens, quel élément vous fait
-entrer dans la dumb zone ? Avec 128 000, la solution Jumelo complète vous y fait-elle entrer ? Et le journal
+entrer dans la dumb zone ? Avec 128 000, tout le dossier du projet vous y fait-il entrer ? Et le journal
 d'exécution ?
 
 ::: details Réponse
 Avec 32 000 tokens, la dumb zone commence vers 12 800 tokens : c'est la documentation d'EF Core qui vous y fait
-entrer. Avec 128 000, elle commence vers 51 200 : la solution Jumelo complète (environ 20 500 tokens) n'y suffit pas,
+entrer. Avec 128 000, elle commence vers 51 200 : tout le dossier du projet (environ 20 500 tokens) n'y suffit pas,
 mais le journal d'exécution (60 000), oui.
 :::
 
@@ -356,55 +422,61 @@ Un bon prompt répond à quatre questions. Activez-les une à une pour le voir s
 3. Échangez avec votre voisin : lisez sa requête réécrite. Sauriez-vous faire la tâche **sans lui poser de question** ?
    Sinon, il manque encore quelque chose.
 
-## 4. Activité : Copilot en mode Agent sur Jumelo
+## 4. Activité : Copilot en mode Agent
 
-Ouvrez votre dépôt Jumelo dans Visual Studio 2026, puis la fenêtre **GitHub Copilot Chat**, en mode **Agent**.
+Même dossier, même fichier. Ouvrez le chat de Copilot et repérez le sélecteur de mode (**Ask** ou **Agent**).
 
 ### Étape 1 : comprendre avant de modifier (10 min)
 
-Demandez à l'agent d'expliquer l'architecture **sans modifier aucun fichier**. Par exemple :
+En mode **Ask**, demandez à l'agent d'expliquer le fichier **sans y toucher** :
 
-> Explique-moi l'architecture de Jumelo : les couches, comment l'écran Jumelage obtient ses données, et où sont les
-> règles qui décident si un étudiant peut être jumelé à une offre. Ne modifie aucun fichier. Cite les fichiers.
+> Explique-moi ce que fait bulletin.cs : à quoi sert chaque méthode de Bulletin, et ce que vérifie chacune des quatre
+> lignes Verifie. Ne modifie aucun fichier.
 
-### Étape 2 : un test rouge (20 min)
+Comparez sa réponse à votre propre lecture du code. A-t-il raison sur tout ? Dit-il quelque chose que vous n'aviez
+pas vu ? Dit-il quelque chose de faux avec assurance ?
 
-Dans un terminal, à la racine du dépôt :
+### Étape 2 : une vraie demande, en mode Agent (20 min)
 
-```powershell
-dotnet test
-```
+Passez en mode **Agent**, dans une **nouvelle conversation**. La demande du client :
 
-Un test échoue. Avec l'agent, trouvez **pourquoi**, et corrigez **le code**, pas le test. Rédigez votre prompt avec
-les quatre éléments : n'oubliez pas les contraintes.
+> « Les cours ne valent pas tous la même chose. Chaque cours a un nombre d'unités, et la moyenne doit en tenir
+> compte. »
+
+Rédigez votre prompt avec les quatre éléments. Les contraintes et les critères comptent autant que le reste :
+
+- `dotnet run bulletin.cs` doit afficher `RÉUSSI` sur les quatre lignes ;
+- les quatre vérifications existantes ne doivent **pas** être modifiées ;
+- aucun paquet ajouté.
 
 ::: warning Ne jamais affaiblir un test
-Un agent à qui l'on demande « fais passer le test » peut modifier le test au lieu du code. Vous restez responsable du
-code que vous acceptez.
+Les trois cours du fichier valent le même nombre d'unités : la moyenne doit donc rester 66,3. Un agent pressé
+changera plutôt la valeur attendue dans la vérification. C'est la fraude la plus courante, et la plus facile à rater
+en relisant vite.
 :::
 
-### Étape 3 : relire, puis commit (10 min)
+### Étape 3 : relire, puis commit (15 min)
 
 ```powershell
 git diff
+dotnet run bulletin.cs
 ```
 
-- Quels fichiers ont changé ? Est-ce que chacun avait une raison de changer ?
-- Le fichier de test est-il intact ?
-- Relancez `dotnet test` vous-même.
+- Quelles lignes ont changé ? Est-ce que chacune avait une raison de changer ?
+- Les quatre lignes `Verifie` sont-elles intactes ? Comparez-les à celles du début de la séance.
+- La méthode `Ajouter` accepte-t-elle encore un appel sans unités, ou l'agent a-t-il cassé les trois appels existants ?
 
 Faites un commit avec un message qui explique **ce qui** a changé et **pourquoi**.
 
 ::: tip Git, votre filet de sécurité
 Faites un commit **avant** de lancer l'agent sur une tâche. S'il part dans la mauvaise direction, `git restore .`
-efface tout et vous recommencez avec un meilleur prompt.
+efface tout et vous recommencez avec un meilleur prompt. Ça vaut même pour un fichier que vous jetterez ce soir.
 :::
 
-### Étape 4 : retour au diagnostic (10 min)
+### Étape 4 : ce qui a changé dans votre façon de faire (5 min)
 
-Reprenez le problème de Geneviève. Ce coup-ci : un commit avant de commencer, un prompt avec les quatre éléments,
-le diff relu et **l'application lancée** pour vérifier à l'écran. Notez dans `diagnostic.md` ce qui a changé dans
-votre façon de faire.
+Relisez les requêtes notées pendant le diagnostic, puis celle de l'étape 2. Ajoutez une section à `diagnostic.md` :
+qu'est-ce qui manquait à vos premières requêtes ? Gardez le fichier : on y revient à la séance 4.
 
 ## 5. Bilan
 

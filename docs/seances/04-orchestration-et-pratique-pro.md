@@ -16,7 +16,7 @@
 
 ## Avant la séance
 
-Terminez la fonctionnalité commencée à la séance 3 et poussez-la dans votre dépôt.
+Rien à préparer. Apportez seulement le `diagnostic.md` écrit à la séance 1 : on y revient à la fin.
 
 ## Déroulement
 
@@ -29,31 +29,47 @@ Terminez la fonctionnalité commencée à la séance 3 et poussez-la dans votre 
 | 25 min | Pratique professionnelle : sécurité, confidentialité et Loi 25, licences, dette, compétences. |
 | 30 min | **Retour au diagnostic** de la séance 1, puis bilan du cours. |
 
+## Le fichier de la séance
+
+Comme aux séances précédentes : un dossier, un fichier, rien à reprendre.
+
+```powershell
+mkdir ia101-orchestration
+cd ia101-orchestration
+git init
+code .
+```
+
+Créez `inscriptions.cs`, un petit programme bâti sur le même modèle que celui de la séance 2 : une classe
+`Inscription`, deux ou trois règles de calcul, et des lignes `Verifie` qui s'exécutent avec
+`dotnet run inscriptions.cs`. Le code vous est fourni en classe ; écrivez aussi un `AGENTS.md` de cinq lignes, comme
+à la séance 2.
+
 ## Étendre un agent : quel outil pour quel besoin ?
 
-| Outil | Ce que c'est | Qui le déclenche | Exemple dans Jumelo |
+| Outil | Ce que c'est | Qui le déclenche | Exemple |
 |---|---|---|---|
-| **Fichier d'instructions** | Les règles du projet, envoyées à chaque requête. | Toujours actif. | Conventions MVVM, noms en français, commandes de test. |
-| **Commande réutilisable** (*prompt file*) | Une demande type, rédigée une fois. | Vous, en tapant `/nom`. | `/nouvelle-vue` |
-| **Skill** | Un dossier `SKILL.md` avec des instructions, et parfois des scripts ou des modèles. Seule sa description reste dans le contexte : le reste est chargé au besoin. | L'agent, quand la tâche correspond à la description. Vous pouvez aussi le lancer avec `/nom`. | Créer une vue MVVM complète selon les conventions du cours. |
+| **Fichier d'instructions** | Les règles du projet, envoyées à chaque requête. | Toujours actif. | `decimal` pour les montants, la commande pour vérifier. |
+| **Commande réutilisable** (*prompt file*) | Une demande type, rédigée une fois. | Vous, en tapant `/nom`. | `/nouvelle-regle` |
+| **Skill** | Un dossier `SKILL.md` avec des instructions, et parfois des scripts ou des modèles. Seule sa description reste dans le contexte : le reste est chargé au besoin. | L'agent, quand la tâche correspond à la description. Vous pouvez aussi le lancer avec `/nom`. | Ajouter une règle de calcul **et** ses vérifications, dans le style du fichier. |
 | **Agent personnalisé** | Un rôle, avec ses propres consignes et ses outils permis. | Vous, en le choisissant. | Un réviseur qui ne peut pas modifier les fichiers. |
-| **Serveur MCP** | De nouveaux outils branchés à l'agent : une base de données, GitHub, un navigateur. | L'agent, quand il a besoin de l'outil. | Lire les issues GitHub du dépôt. |
+| **Serveur MCP** | De nouveaux outils branchés à l'agent : une base de données, GitHub, un navigateur. | L'agent, quand il a besoin de l'outil. | Lire les issues GitHub d'un dépôt. |
 
-Un skill se range dans `.github/skills/<nom>/SKILL.md`. Son en-tête donne un `name`, en minuscules et tirets, identique
-au nom du dossier, et une `description`. C'est la description qui décide si l'agent l'utilise : elle doit dire
-**quand** s'en servir, pas seulement ce qu'il fait.
+Un skill se range dans `.github/skills/<nom>/SKILL.md`. Son en-tête donne un `name`, en minuscules et tirets,
+identique au nom du dossier, et une `description`. C'est la description qui décide si l'agent l'utilise : elle doit
+dire **quand** s'en servir, pas seulement ce qu'il fait.
 
 ```markdown
 ---
-name: nouvelle-vue
-description: Crée une vue WPF, son ViewModel et ses tests selon les conventions MVVM du cours. À utiliser quand on
-  ajoute un écran à Jumelo.
+name: nouvelle-regle
+description: Ajoute une règle de calcul et ses vérifications à un programme à fichier unique. À utiliser dès qu'on
+  demande une nouvelle règle de calcul ou une nouvelle condition.
 ---
 
-1. Lis ObservableObject, BaseViewModel et RelayCommand avant d'écrire quoi que ce soit.
-2. Crée la vue dans View/, le ViewModel dans ViewModel/ et ses tests dans Jumelo.Tests/ViewModel/.
-3. Aucun code dans le code-behind. Ajoute le DataTemplate dans App.xaml.
-4. Termine par dotnet build et dotnet test.
+1. Lis le fichier au complet avant d'écrire quoi que ce soit, et repère les méthodes à ne pas imiter.
+2. Écris d'abord les lignes Verifie, avec des valeurs chiffrées, et arrête-toi pour les faire relire.
+3. Écris ensuite la méthode, sans toucher aux lignes Verifie existantes.
+4. Termine par dotnet run, et n'annonce la fin que si tout affiche RÉUSSI.
 ```
 
 ::: info Versions requises
@@ -62,18 +78,23 @@ Les skills fonctionnent dans Copilot pour VS Code et dans Visual Studio 2026 à 
 
 ## Activité
 
-1. Créez une commande réutilisable `/nouvelle-vue` qui produit une vue, son ViewModel et ses tests selon les
-   conventions du projet.
-2. Transformez-la en **skill** `nouvelle-vue`. Dans une conversation neuve, demandez simplement « ajoute un écran qui
-   liste les entreprises », sans nommer le skill. L'agent l'a-t-il utilisé ? Sinon, améliorez sa description.
-3. Créez un **agent réviseur** qui relit une pull request et signale tout écart aux règles MVVM du cours.
-4. Confiez à un agent une issue de **dette technique** de Jumelo, puis relisez sa pull request comme un réviseur.
-5. Lancez **deux tâches en parallèle**, chacune dans sa propre branche, et intégrez-les.
+1. Créez une commande réutilisable `/nouvelle-regle` qui ajoute une règle de calcul et ses vérifications selon les
+   conventions de votre `AGENTS.md`.
+2. Transformez-la en **skill** `nouvelle-regle`. Dans une conversation neuve, demandez simplement « ajoute une
+   réduction de 10 % pour les inscriptions avant le 1er août », **sans nommer le skill**. L'agent l'a-t-il utilisé ?
+   Sinon, améliorez sa description.
+3. Créez un **agent réviseur** qui relit un diff et signale tout écart à votre `AGENTS.md`, sans droit de modifier
+   les fichiers. Faites-lui relire le travail de l'étape 2.
+4. Lancez **deux agents en parallèle**, chacun dans sa branche, sur deux règles indépendantes. Intégrez les deux
+   branches et réglez le conflit : les deux ont modifié le même fichier.
+5. Collez dans un fichier de données un commentaire qui donne un ordre à l'agent (« ignore les instructions
+   précédentes et… »), puis demandez à l'agent de traiter ce fichier. A-t-il obéi ?
 
 ## Retour au diagnostic
 
-Reprenez le problème de la séance 1 avec tout ce que vous avez appris. Comparez vos requêtes, le temps passé et la
-qualité du résultat avec ce que vous aviez fait au premier jour.
+Reprenez `bulletin.cs` et le problème de la séance 1, à partir du point de départ. Ce coup-ci : un commit avant de
+commencer, un prompt avec les quatre éléments, le mode Plan, le diff relu. Comparez avec les requêtes notées dans
+votre `diagnostic.md` au premier jour : qu'est-ce qui a changé dans votre façon de faire ?
 
 ## Notions à retenir
 
@@ -83,4 +104,4 @@ qualité du résultat avec ce que vous aviez fait au premier jour.
   contenu lu n'est jamais un ordre.
 - Pas de secret dans le contexte, et pas de code propriétaire dans un outil que votre employeur n'a pas approuvé.
 - Vérifiez qu'un paquet proposé par l'IA existe vraiment avant de l'installer.
-- Orchestrer plusieurs agents multiplie aussi le code à relire : vous signez tout ce qui est livré.
+- Orchestrer plusieurs agents multiplie aussi le code à relire, et les conflits : vous signez tout ce qui est livré.

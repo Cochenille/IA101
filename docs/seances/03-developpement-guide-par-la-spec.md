@@ -643,7 +643,8 @@ code. Modifiez **d'abord** la spécification, puis le plan et les tâches touch�
 spécification ment, et le prochain agent qui la lira refera l'ancienne règle.
 :::
 
-Poussez votre projet dans un dépôt GitHub avant de partir.
+Rien à remettre : tout se termine en classe. Si vous voulez garder votre travail, poussez le dossier dans un dépôt
+GitHub avant de partir.
 
 ## 6. Bilan
 

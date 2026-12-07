@@ -4,14 +4,11 @@ title: IA101 — Développer avec l'IA
 hero:
   name: IA101
   text: Développer avec l'IA, de façon professionnelle
-  tagline: Bien utiliser un agent d'IA, sur un vrai projet.
+  tagline: Bien utiliser un agent d'IA, sur de vrais petits problèmes.
   actions:
     - theme: brand
       text: Séance 3
       link: /seances/03-developpement-guide-par-la-spec
-    - theme: alt
-      text: Jumelo
-      link: https://github.com/Cochenille/Jumelo
 ---
 
 <section id="seance-3">
@@ -60,8 +57,8 @@ hero:
         ]
       },
       {
-        title: 'Les offres qui conviennent, en TDD',
-        description: 'Pull request à terminer avant la séance 3.'
+        title: 'La paie des moniteurs, en TDD',
+        description: 'Un fichier d\'instructions, puis la boucle agentique de bout en bout.'
       }
     ]"
   />
@@ -93,12 +90,6 @@ hero:
           { text: 'Visual Studio', href: 'https://visualstudio.microsoft.com/', variant: 'secondary' },
           { text: 'SDK .NET', href: 'https://dotnet.microsoft.com/download', variant: 'secondary' }
         ]
-      },
-      {
-        title: 'Lire la mise en situation de Jumelo',
-        links: [
-          { text: 'Jumelo sur GitHub', href: 'https://github.com/Cochenille/Jumelo', variant: 'secondary' }
-        ]
       }
     ]"
   />
@@ -115,10 +106,8 @@ hero:
         ]
       },
       {
-        title: 'Créer votre dépôt à partir du template Jumelo',
-        links: [
-          { text: 'Use this template', href: 'https://github.com/Cochenille/Jumelo', variant: 'primary' }
-        ]
+        title: 'Diagnostic : le bulletin qui refuse un 60',
+        description: 'Tout se fait en classe, rien à remettre.'
       }
     ]"
   />

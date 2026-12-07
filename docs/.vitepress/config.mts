@@ -29,7 +29,6 @@ export default withMermaid(
           text: "Séances",
           items: publiees.map((s) => ({ text: s.court, link: `/seances/${s.fichier}` })),
         },
-        { text: "Jumelo", link: "https://github.com/Cochenille/Jumelo" },
       ],
 
       sidebar: [
@@ -37,10 +36,6 @@ export default withMermaid(
           text: "Séances",
           collapsed: false,
           items: publiees.map((s) => ({ text: s.long, link: `/seances/${s.fichier}` })),
-        },
-        {
-          text: "Projet du cours",
-          items: [{ text: "Jumelo sur GitHub", link: "https://github.com/Cochenille/Jumelo" }],
         },
       ],
 

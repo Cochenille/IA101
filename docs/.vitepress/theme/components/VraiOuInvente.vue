@@ -15,7 +15,7 @@ const cartes: { code: string; reponse: Reponse; explication: string }[] = [
     explication: "List<T>.RemoveAll existe depuis longtemps et retourne le nombre d'éléments retirés.",
   },
   {
-    code: "var titre = offre.Titre.Truncate(30);",
+    code: "var titre = cours.Titre.Truncate(30);",
     reponse: "invente",
     explication:
       "Aucune méthode Truncate sur string dans .NET. Le nom est plausible parce qu'il existe dans d'autres langages et dans des bibliothèques tierces.",
@@ -38,9 +38,9 @@ const cartes: { code: string; reponse: Reponse; explication: string }[] = [
       "RemoveWhere existe sur HashSet<T> et SortedSet<T>, pas sur List<T>. Le modèle a mélangé deux types qui se ressemblent.",
   },
   {
-    code: "CommandManager.InvalidateRequerySuggested();",
+    code: "var numero = DateOnly.FromDateTime(DateTime.Today).DayNumber;",
     reponse: "existe",
-    explication: "Méthode WPF qui force la réévaluation de CanExecute de toutes les commandes.",
+    explication: "DateOnly.DayNumber existe depuis .NET 6 : le nombre de jours écoulés depuis le 1er janvier de l'an 1.",
   },
   {
     code: "var lea = etudiants.FirstOrNull(e => e.Prenom == \"Léa\");",
