@@ -117,6 +117,17 @@ const bilan = [
     explication: "L'arrondi a l'air technique, et c'est le piège : « en faveur du client » change ce que le client paie, donc c'est lui qui tranche. La façon de l'écrire en C# — quel MidpointRounding — va dans le plan. La constitution porte des principes qui servent à juger n'importe quel plan ; AGENTS.md, la façon de travailler dans le dépôt.",
   },
   {
+    question: "Vous voulez que tout plan généré soit refusé s'il prévoit d'écrire le code avant les tests. Où écrivez-vous cette règle ?",
+    choix: [
+      "Dans AGENTS.md, qui est lu à chaque requête.",
+      "Dans la constitution, vérifiée par chaque plan.",
+      "Dans la spécification, que le client approuve.",
+      "Dans les tâches, où l'ordre est déjà visible.",
+    ],
+    bonne: 1,
+    explication: "AGENTS.md serait bien lu à chaque requête, mais rien ne vérifie qu'il a été suivi : vous le découvririez en relisant le plan, ou jamais. La constitution, elle, est une barrière — le Constitution Check du plan échoue, ou la dérogation doit être justifiée par écrit. La spécification, elle, dit ce que le logiciel fait, pas comment on le construit.",
+  },
+  {
     question: "L'agent vous interviewe, propose une « réponse recommandée » à une question d'affaires, et vous ne connaissez pas la réponse du client. Que faites-vous ?",
     choix: [
       "Je l'accepte et je la note dans les hypothèses.",
@@ -444,6 +455,40 @@ flowchart LR
 Dans des tutoriels plus anciens, vous verrez `/speckit.specify`, avec un point, et l'option `--ai` : c'est le même
 outil, dans une version antérieure.
 
+### Un plan par fonctionnalité, pas un plan par projet
+
+C'est la question qui revient le plus souvent. La constitution est écrite **une seule fois pour le projet**. Tout le
+reste — la spécification, le plan, les tâches — existe **en un exemplaire par fonctionnalité**, dans son propre
+dossier numéroté :
+
+```
+mon-projet/
+├── .specify/
+│   └── memory/
+│       └── constitution.md        ← une seule, pour tout le projet
+├── specs/
+│   ├── 001-code-promo/
+│   │   ├── spec.md                ← quoi et pourquoi, pour CETTE fonctionnalité
+│   │   ├── plan.md                ← comment, pour CETTE fonctionnalité
+│   │   └── tasks.md               ← les tâches, pour CETTE fonctionnalité
+│   └── 002-frais-de-retard/
+│       ├── spec.md                ← une autre fonctionnalité, son propre trio
+│       ├── plan.md
+│       └── tasks.md
+├── AGENTS.md                      ← hors de Spec Kit (voir plus bas)
+└── …                              ← le code
+```
+
+Autrement dit : vous lancez `/speckit-constitution` une fois, puis vous reprenez le cycle
+**specify → clarify → plan → tasks → implement** pour chaque nouvelle fonctionnalité. Le numéro (`001`, `002`, …)
+est attribué tout seul, et Spec Kit crée en même temps une branche Git du même nom.
+
+::: tip Pourquoi pas un seul gros plan ?
+Pour la même raison qu'on ne fait pas une seule grosse pull request. Un plan par fonctionnalité se relit d'un coup,
+se jette si la fonctionnalité est abandonnée, et reste lisible six mois plus tard à côté de la spécification qui l'a
+produit. Un plan global redeviendrait le cahier des charges de 1975.
+:::
+
 ### À quoi ressemblent les tâches
 
 Pour le code promo, un extrait de `tasks.md` ressemblerait à ceci :
@@ -467,13 +512,41 @@ vôtres à la séance 4. Ouvrez-en un : ce sont des instructions en Markdown, ri
 
 ### La constitution et le fichier d'instructions
 
-La constitution ressemble au fichier d'instructions (`AGENTS.md`) vu à la séance 2, mais elle n'a pas le même rôle.
+Les deux fichiers se ressemblent : une liste de règles, en Markdown, à la racine du projet. Ce sont pourtant deux
+objets de nature différente, et les confondre coûte cher.
+
+**Ils ne viennent pas du même monde.** `AGENTS.md` est une convention des agents de codage : Copilot le lit parce
+que c'est son habitude, dans ce dépôt comme dans n'importe quel autre, que Spec Kit soit installé ou non. La
+constitution, elle, n'existe que parce que Spec Kit la crée et s'en sert. Cherchez « AGENTS.md » dans la
+documentation de Spec Kit : vous ne trouverez rien. Spec Kit ignore jusqu'à son existence.
+
+**Et surtout : la constitution est vérifiée, `AGENTS.md` ne l'est pas.** C'est la différence qui compte en
+pratique. Ouvrez n'importe quel `plan.md` produit par Spec Kit : il contient une section **Constitution Check**,
+marquée comme une barrière à franchir *avant* la phase de recherche, puis *revérifiée* après la conception. Et si
+le plan enfreint quand même un principe, il doit le justifier par écrit dans une section **Complexity Tracking**.
+
+Rien de tel pour `AGENTS.md`. Son contenu est envoyé à l'agent, qui en fait ce qu'il veut — c'est tout le propos de
+la séance 2 : une instruction déplace les probabilités, elle ne contraint rien. La constitution, elle, est une
+question posée à chaque plan, avec une réponse écrite dans le dépôt.
 
 | | `AGENTS.md` | Constitution |
 |---|---|---|
-| Quand l'agent la lit | À chaque requête. | Aux étapes de Spec Kit, surtout pendant le plan. |
-| Ce qu'elle contient | Comment travailler dans ce dépôt : commandes, conventions, interdits. | Les principes qui servent à **juger un plan**. |
-| Exemple | « Avant de terminer, lance `dotnet test`. » | « Chaque comportement est couvert par un test écrit avant le code. » |
+| D'où ça vient | L'agent de codage. Existe sans Spec Kit. | Spec Kit. N'existe pas sans lui. |
+| Qui le lit, quand | L'agent, à **chaque requête**, même pour corriger une faute de frappe. | Spec Kit, quand il **produit ou vérifie un plan**. |
+| Ce que ça répond | « Comment je travaille dans ce dépôt ? » | « Ce plan est-il acceptable ? » |
+| Ce qui arrive si c'est enfreint | Rien. Vous le découvrez en relisant le diff. | Le *Constitution Check* échoue, ou la dérogation est écrite noir sur blanc. |
+| Portée | Mécanique, propre au dépôt. | Des principes, qui survivraient à une réécriture complète du code. |
+
+**Pour trancher où va une ligne**, posez-vous une seule question : *est-ce que cette phrase pourrait me faire
+refuser un plan ?*
+
+| La ligne | Où elle va | Pourquoi |
+|---|---|---|
+| « Compiler : `dotnet build`, tester : `dotnet test`. » | `AGENTS.md` | Ça ne juge aucun plan. C'est de la mécanique, et l'agent en a besoin tout le temps. |
+| « Chaque règle de calcul est couverte par un test écrit avant le code. » | Constitution | Un plan qui met les tests après échoue à ce principe. C'est un critère de jugement. |
+| « Les montants sont des `decimal`, jamais des `double`. » | `AGENTS.md` | Une convention d'écriture. Un plan ne descend pas à ce niveau de détail. |
+| « La solution la plus simple qui respecte la spécification. » | Constitution | Sert précisément à refuser un plan qui ajoute trois couches d'abstraction. |
+| « Ne réécris pas le vieux module sans qu'on te le demande. » | `AGENTS.md` | Une consigne de comportement, pas un principe de conception. |
 
 Ne recopiez pas l'un dans l'autre, et surtout, qu'ils ne se contredisent pas : un agent qui reçoit deux règles
 contraires en choisit une, et pas forcément la bonne.
