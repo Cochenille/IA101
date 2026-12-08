@@ -119,7 +119,7 @@ const bilan = [
 - écrire un **skill** dont la description déclenche au bon moment, et un **agent personnalisé** aux outils limités ;
 - reconnaître les **risques** d'une pratique avec l'IA : injection de prompt, secrets, paquets inventés,
   confidentialité, licences, dette, perte de compétences ;
-- dire ce qui a changé dans **votre** façon de travailler depuis la séance 1.
+- décrire en quelques lignes **votre** méthode de travail avec un agent.
 
 ## Déroulement
 
@@ -133,12 +133,12 @@ La séance est volontairement courte : la dernière heure est consacrée à la *
 | 10 min | [**Un agent personnalisé n'est pas un skill**](#_3-un-agent-personnalise-n-est-pas-un-skill) |
 | 40 min | [**Activité**](#_4-activite-un-skill-un-reviseur-un-fichier-piege) : un skill, un réviseur, un fichier piégé. |
 | 15 min | [**Pratique professionnelle**](#_5-pratique-professionnelle) : sécurité, confidentialité, licences, dette. |
-| 10 min | [**Retour au diagnostic et bilan du cours**](#_6-retour-au-diagnostic-et-bilan-du-cours) |
+| 10 min | [**Bilan du cours**](#_6-bilan-du-cours) : une idée par séance, quiz, votre méthode en trois lignes. |
 | 60 min | **Révision pour l'examen** |
 
 ## Avant la séance
 
-Rien à installer. Apportez le `diagnostic.md` écrit à la séance 1 : on y revient à la fin.
+Rien à installer.
 
 ## Le fichier de la séance
 
@@ -260,24 +260,74 @@ gabarits et les scripts dont la procédure a besoin.
 
 ```
 .github/skills/
-└── nouvelle-regle/
+└── nettoyer-dette/
     └── SKILL.md
 ```
 
 L'en-tête donne un `name`, en minuscules et tirets, **identique au nom du dossier**, et une `description`.
 
-```markdown
+### Que mettre dans un skill ?
+
+Écrivez ce que vous expliqueriez à un collègue qui arrive dans le projet et doit faire cette tâche pour la première
+fois. Pas ce que l'agent sait déjà (ce qu'est un `decimal`, comment écrire une boucle), mais ce qui est **propre à
+votre projet** et qu'il devinerait mal :
+
+1. **La description** : ce que fait le skill, puis « À utiliser quand… » avec les mots qu'on emploierait pour le
+   demander.
+2. **Quoi lire avant d'écrire** : les fichiers qui servent de modèle, et ce qu'il ne faut pas imiter.
+3. **Les étapes, dans l'ordre**, avec les endroits où l'agent doit s'arrêter pour vous laisser relire.
+4. **Les règles** : ce qui est interdit ou obligatoire.
+5. **Un exemple court** du résultat attendu.
+6. **Comment finir** : la commande à lancer et ce que l'agent doit montrer avant d'annoncer la fin.
+
+Voici un skill complet qui suit ce plan, sur le fichier de la séance. Il réécrit une méthode endettée, comme
+`Liste()`, sans changer ce qu'elle affiche.
+
+````markdown
 ---
-name: nouvelle-regle
-description: Ajoute une règle de calcul et ses vérifications à un programme C# à fichier unique.
-  À utiliser dès qu'on demande une nouvelle règle de calcul, un nouveau tarif ou une nouvelle condition.
+name: nettoyer-dette
+description: Réécrit une méthode marquée « à ne pas imiter » sans changer ce qu'elle produit. À utiliser quand on
+  demande de nettoyer, de refactoriser ou de moderniser du code, ou de rembourser de la dette technique.
 ---
 
-1. Lis le fichier au complet avant d'écrire quoi que ce soit, et repère les méthodes marquées « à ne pas imiter ».
-2. Écris d'abord les lignes `Verifie`, avec des valeurs chiffrées, et arrête-toi pour les faire relire.
-3. Écris ensuite la méthode, sans toucher aux lignes `Verifie` existantes.
-4. Termine par `dotnet run`, et n'annonce la fin que si tout affiche RÉUSSI.
+# Nettoyer une méthode endettée
+
+## Avant d'écrire
+
+- Lis le fichier au complet, et AGENTS.md.
+- Lance dotnet run : toutes les lignes doivent afficher RÉUSSI avant de commencer.
+
+## Étapes
+
+1. Ajoute une ligne Verifie qui fige le résultat actuel de la méthode, au caractère près. Lance dotnet run : elle
+   doit afficher RÉUSSI avant que tu touches à la méthode.
+2. Réécris la méthode : decimal plutôt que double, interpolation plutôt que concaténation, des noms qui disent ce
+   qu'ils contiennent.
+3. Relance dotnet run. Si la nouvelle ligne échoue, c'est la méthode qui a tort, pas la ligne.
+4. Retire le commentaire « À ne pas imiter » au-dessus de la méthode.
+
+## Exemple de ligne qui fige le résultat
+
+```csharp
+Verifie("Liste() ne change pas", "1. Amélie Roy — 162 $\n2. Bruno Caron — 180 $\n", camp.Liste());
 ```
+
+## Règles
+
+- Ne change pas ce que la méthode affiche, même si un autre format te semble meilleur. Si c'est inévitable (un
+  montant qui gagne des décimales, par exemple), arrête-toi et demande.
+- Ne modifie aucune autre méthode et aucune ligne Verifie existante.
+
+## Pour finir
+
+- Montre la sortie de dotnet run et résume le diff en trois lignes au plus.
+````
+
+Rien dans ce skill n'est savant. Chaque ligne est une erreur que l'agent ferait sans elle : partir sans filet,
+« améliorer » le format au passage, retoucher une vérification pour la faire passer.
+
+Un skill peut aussi contenir d'autres fichiers à côté de `SKILL.md`, par exemple un gabarit. Le `SKILL.md` y renvoie
+(« copie `gabarit.cs` ») et l'agent ne le lit que s'il en a besoin.
 
 ### La description est le seul morceau toujours chargé
 
@@ -292,13 +342,23 @@ Deux conséquences :
   jusqu'au moment où ça sert.
 - **Une description bâclée rend le skill inutile.** C'est elle, et elle seule, que l'agent compare à votre demande.
   Elle doit dire **quand** s'en servir, pas seulement ce que le skill fait. « Aide à écrire du code de qualité » ne
-  correspond à rien. « À utiliser dès qu'on demande une nouvelle règle de calcul, un nouveau tarif ou une nouvelle
-  condition » nomme les situations.
+  correspond à rien. « À utiliser quand on demande de nettoyer, de refactoriser ou de moderniser du code » nomme les
+  situations.
 
 ::: tip Écrivez la description en dernier
 Rédigez la procédure d'abord, puis demandez-vous : si je ne lisais que la description, saurais-je dans quels cas
 l'employer ? Nommez les mots que vous emploieriez vous-même en formulant la demande.
 :::
+
+### Commande ou skill : même contenu, autre emballage
+
+Le corps est le même. Ce qui change, c'est l'endroit et l'en-tête, donc qui le déclenche.
+
+| | Commande réutilisable | Skill |
+|---|---|---|
+| Fichier | `.github/prompts/nouvelle-regle.prompt.md` | `.github/skills/nouvelle-regle/SKILL.md` |
+| En-tête | `description` | `name` et `description` |
+| Déclenchement | Vous tapez `/nouvelle-regle`, suivi de votre demande. | L'agent le choisit seul d'après la description, ou vous tapez `/nouvelle-regle`. |
 
 ::: info Versions requises
 Les skills fonctionnent dans Copilot pour VS Code et dans Visual Studio 2026 à partir de la version 18.5. Le dossier
@@ -324,8 +384,35 @@ Sur le projet `ia101-inscriptions`. Commitez après chaque étape.
 ### Étape 1 : une commande réutilisable (10 min)
 
 Créez `.github/prompts/nouvelle-regle.prompt.md` : la demande type que vous referiez à chaque nouvelle règle, en
-respectant votre `AGENTS.md`. Essayez-la en tapant `/nouvelle-regle` dans une conversation en mode **Agent**, avec
-la règle suivante :
+respectant votre `AGENTS.md`. Partez de ce squelette et remplacez chaque commentaire par vos consignes :
+
+```markdown
+---
+description: <!-- Ce que fait la commande, en une phrase. -->
+---
+
+# Nouvelle règle de calcul
+
+## Avant d'écrire
+<!-- Que doit lire l'agent ? Qu'est-ce qu'il ne doit pas imiter ? -->
+
+## Étapes
+<!-- Dans quel ordre : les lignes Verifie, la méthode, la vérification ? Où s'arrêter pour vous laisser relire ? -->
+
+## Règles
+<!-- Ce qui est interdit ou obligatoire : types, dates, lignes Verifie existantes… -->
+
+## Pour finir
+<!-- Quelle commande lancer ? Que doit montrer l'agent avant d'annoncer la fin ? -->
+```
+
+::: tip Pour trouver quoi écrire
+Repensez à ce que vous avez dû corriger ou répéter à l'agent depuis la séance 1 : un `double` à la place d'un
+`decimal`, un test modifié pour passer, une fin annoncée sans avoir rien lancé. Chaque correction est une ligne de
+votre commande.
+:::
+
+Essayez-la en tapant `/nouvelle-regle` dans une conversation en mode **Agent**, avec la règle suivante :
 
 > Les inscriptions reçues avant le 1er mai ont 15 $ de réduction, cumulable avec le rabais des membres.
 
@@ -402,23 +489,31 @@ séquentielle. Deux questions avant d'orchestrer : **est-ce que je peux encore v
 de temps vais-je passer à intégrer trois branches qui touchent le même fichier ?** Quand la réponse n'est pas
 confortable, un agent à la fois va plus vite.
 
-## 6. Retour au diagnostic et bilan du cours
+## 6. Bilan du cours
 
-Ouvrez le `diagnostic.md` de la séance 1 et relisez vos requêtes du premier jour, telles que vous les avez copiées.
-Répondez ensuite à trois questions, à l'écrit, dans le même fichier :
+### Une idée par séance
 
-- Où, exactement, la conversation du premier jour a-t-elle déraillé ? À quelle requête ?
-- Quel geste du cours — un commit de départ, les quatre éléments du prompt, le mode Plan, une ligne `Verifie`, une
-  ligne d'`AGENTS.md` — aurait réglé ce problème-là à lui seul ?
-- Qu'est-ce que vous faites maintenant **avant** d'écrire un prompt, et que vous ne faisiez pas le premier jour ?
-
-::: tip À faire avant l'examen
-Reprenez `bulletin.cs` au point de départ et refaites le problème en entier, chez vous : un commit avant de
-commencer, un prompt avec les quatre éléments, le mode Plan, le diff relu avant d'accepter. Comptez vos requêtes et
-comparez au premier jour. C'est la meilleure révision possible.
-:::
+| Séance | L'idée à garder |
+|---|---|
+| 1 — Comprendre la machine | Un modèle produit du plausible, pas du vrai. Le compilateur, les tests et vos yeux vérifient. |
+| 2 — Contexte et boucle agentique | Le résultat dépend de ce que l'agent voit et de ce qu'il peut vérifier : un plan relu, un `AGENTS.md`, des tests écrits avant le code. |
+| 3 — Guidé par la spécification | Les décisions d'affaires se prennent dans la spécification, pas dans le code généré. |
+| 4 — Étendre l'agent | Une consigne réduit la probabilité, une permission fixe la limite. Et vous signez tout ce qui est livré. |
 
 <QuizRapide titre="Bilan du cours" :questions="bilan" />
+
+### Votre méthode en trois lignes
+
+Créez `ma-methode.md` dans votre projet et complétez ces phrases. Écrivez ce que **vous** ferez en stage, pas ce
+que la page dit.
+
+```markdown
+# Ma méthode de travail avec un agent
+
+- Avant d'écrire un prompt, je…
+- Avant d'accepter le code d'un agent, je vérifie toujours…
+- Je n'utilise pas l'IA quand…
+```
 
 ## Notions à retenir
 
