@@ -7,7 +7,7 @@ const seances = [
   { fichier: "01-comprendre-la-machine", court: "1 — Comprendre la machine", long: "1 — Comprendre la machine et bien formuler son prompt", publiee: true },
   { fichier: "02-contexte-et-boucle-agentique", court: "2 — Contexte et boucle agentique", long: "2 — Contexte et boucle agentique", publiee: true },
   { fichier: "03-developpement-guide-par-la-spec", court: "3 — Développement guidé par la spec", long: "3 — Développement guidé par la spécification", publiee: true },
-  { fichier: "04-orchestration-et-pratique-pro", court: "4 — Orchestration et pratique pro", long: "4 — Orchestration et pratique professionnelle", publiee: false },
+  { fichier: "04-etendre-lagent-et-pratique-pro", court: "4 — Étendre l'agent et pratique pro", long: "4 — Étendre l'agent et pratique professionnelle", publiee: true },
 ];
 const publiees = seances.filter((s) => s.publiee);
 
